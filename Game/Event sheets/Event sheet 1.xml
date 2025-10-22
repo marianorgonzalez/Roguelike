@@ -1,0 +1,321 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>Event sheet 1</name>
+    <events>
+        <event-block sid="342152116817641">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="654462245410697" type="System" />
+            </conditions>
+            <actions>
+                <action id="1" name="Request project file" sid="137146370736990" type="AJAX">
+                    <param id="0" name="Tag">&quot;Level_Data&quot;</param>
+                    <param id="1" name="File">Level_Data.json</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="183888787976049">
+            <conditions>
+                <condition id="0" name="On completed" sid="505820055303500" type="AJAX">
+                    <param id="0" name="Tag">&quot;Level_Data&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="4" name="Load" sid="103003026589997" type="Level_Data">
+                    <param id="0" name="JSON">AJAX.LastData</param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="526950312913450">
+                    <conditions>
+                        <condition id="-10" name="For" sid="752915360644759" type="System">
+                            <param id="0" name="Name">&quot;room_row&quot;</param>
+                            <param id="1" name="Start index">0</param>
+                            <param id="2" name="End index">3</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="345636891857049">
+                            <conditions>
+                                <condition id="-10" name="For" sid="747014441861719" type="System">
+                                    <param id="0" name="Name">&quot;room_column&quot;</param>
+                                    <param id="1" name="Start index">0</param>
+                                    <param id="2" name="End index">3</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-3" name="Create object" sid="391415112100793" type="System">
+                                    <param id="0" name="Object to create">Room_Data</param>
+                                    <param id="1" name="Layer">0</param>
+                                    <param id="2" name="X"> 32 * 8 * loopindex(&quot;room_column&quot;)</param>
+                                    <param id="3" name="Y">32 * 8 * loopindex(&quot;room_row&quot;)</param>
+                                </action>
+                                <action id="-7" name="Set size" sid="497487822005292" type="Room_Data">
+                                    <param id="0" name="Width">32 * 8</param>
+                                    <param id="1" name="Height">32 * 8</param>
+                                </action>
+                                <action id="4" name="Load" sid="612745739364748" type="Room_Data">
+                                    <param id="0" name="JSON">Function.Call(&quot;GetRandomRoomData&quot;)</param>
+                                </action>
+                                <action id="0" name="Call function" sid="520867879484124" type="Function">
+                                    <param id="0" name="Name">&quot;BakeRoomTileMap&quot;</param>
+                                    <param id="1" name="Parameter {n}">Room_Data.UID</param>
+                                </action>
+                            </actions>
+                            <sub-events>
+                                <event-block sid="335341441304191">
+                                    <conditions>
+                                        <condition id="-12" name="Repeat" sid="406939244450394" type="System">
+                                            <param id="0" name="Count">2</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions />
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="884779789837948">
+            <conditions>
+                <condition id="0" name="On function" sid="883127960361000" type="Function">
+                    <param id="0" name="Name">&quot;BakeRoomTileMap&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="960285827663496">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="706978925216345" type="Room_Data">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="114745161328001">
+                            <conditions>
+                                <condition id="-10" name="For" sid="792917248466123" type="System">
+                                    <param id="0" name="Name">&quot;tile_x&quot;</param>
+                                    <param id="1" name="Start index">0</param>
+                                    <param id="2" name="End index">Room_Data.Width / 32</param>
+                                </condition>
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="371688144069666">
+                                    <conditions>
+                                        <condition id="-10" name="For" sid="990352361164886" type="System">
+                                            <param id="0" name="Name">&quot;tile_y&quot;</param>
+                                            <param id="1" name="Start index">0</param>
+                                            <param id="2" name="End index">Room_Data.Height / 32</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions />
+                                    <sub-events>
+                                        <event-block sid="920198905336983">
+                                            <conditions>
+                                                <condition id="0" name="Compare tile at" sid="897022387668102" type="Room_Data">
+                                                    <param id="0" name="Tile X">loopindex(&quot;tile_x&quot;)</param>
+                                                    <param id="1" name="Tile Y">loopindex(&quot;tile_y&quot;)</param>
+                                                    <param id="2" name="Comparison">0</param>
+                                                    <param id="3" name="Tile">0</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="0" name="Call function" sid="326182135076210" type="Function">
+                                                    <param id="0" name="Name">&quot;PlaceWallTile&quot;</param>
+                                                    <param id="1" name="Parameter {n}">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;)){###}Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="693311090631058">
+                                            <conditions>
+                                                <condition id="0" name="Compare tile at" sid="546607973543272" type="Room_Data">
+                                                    <param id="0" name="Tile X">loopindex(&quot;tile_x&quot;)</param>
+                                                    <param id="1" name="Tile Y">loopindex(&quot;tile_y&quot;)</param>
+                                                    <param id="2" name="Comparison">0</param>
+                                                    <param id="3" name="Tile">8</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="0" name="Call function" sid="864766735484396" type="Function">
+                                                    <param id="0" name="Name">&quot;PlaceEnemyTile&quot;</param>
+                                                    <param id="1" name="Parameter {n}">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;)){###}Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="791700412967118">
+                                            <conditions>
+                                                <condition id="0" name="Compare tile at" sid="404972274694103" type="Room_Data">
+                                                    <param id="0" name="Tile X">loopindex(&quot;tile_x&quot;)</param>
+                                                    <param id="1" name="Tile Y">loopindex(&quot;tile_y&quot;)</param>
+                                                    <param id="2" name="Comparison">0</param>
+                                                    <param id="3" name="Tile">16</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="0" name="Call function" sid="395331741166413" type="Function">
+                                                    <param id="0" name="Name">&quot;PlaceObjectTile&quot;</param>
+                                                    <param id="1" name="Parameter {n}">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;)){###}Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <comment>Aca iria el codigo de las puertas</comment>
+                                        <event-block sid="454672359848571">
+                                            <conditions>
+                                                <condition id="0" name="Compare tile at" sid="696277414697930" type="Room_Data">
+                                                    <param id="0" name="Tile X">loopindex(&quot;tile_x&quot;)</param>
+                                                    <param id="1" name="Tile Y">loopindex(&quot;tile_y&quot;)</param>
+                                                    <param id="2" name="Comparison">0</param>
+                                                    <param id="3" name="Tile">16</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions />
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="238310789873682">
+            <conditions>
+                <condition id="0" name="On function" sid="609015604866108" type="Function">
+                    <param id="0" name="Name">&quot;PlaceWallTile&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="1" name="Set tile" sid="727535441990727" type="Room_Visuals">
+                    <param id="0" name="Tile X">Room_Visuals.PositionToTileX(Function.Param(0))</param>
+                    <param id="1" name="Tile Y">Room_Visuals.PositionToTileY(Function.Param(1))</param>
+                    <param id="2" name="Tile">348</param>
+                    <param id="3" name="State">0</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="131447497034946">
+            <conditions>
+                <condition id="0" name="On function" sid="518241444873275" type="Function">
+                    <param id="0" name="Name">&quot;PlaceEnemyTile&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="1" name="Set tile" sid="493629338064806" type="Room_Visuals">
+                    <param id="0" name="Tile X">Room_Visuals.PositionToTileX(Function.Param(0))</param>
+                    <param id="1" name="Tile Y">Room_Visuals.PositionToTileY(Function.Param(1))</param>
+                    <param id="2" name="Tile">439</param>
+                    <param id="3" name="State">0</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="335893471572444">
+            <conditions>
+                <condition id="0" name="On function" sid="913895987617635" type="Function">
+                    <param id="0" name="Name">&quot;PlaceObjectTile&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="1" name="Set tile" sid="513904805095302" type="Room_Visuals">
+                    <param id="0" name="Tile X">Room_Visuals.PositionToTileX(Function.Param(0))</param>
+                    <param id="1" name="Tile Y">Room_Visuals.PositionToTileY(Function.Param(1))</param>
+                    <param id="2" name="Tile">407</param>
+                    <param id="3" name="State">0</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="205037437548639">
+            <conditions>
+                <condition id="0" name="On function" sid="682487885732733" type="Function">
+                    <param id="0" name="Name">&quot;GetRandomRoomData&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <variable constant="0" name="Last_Generated_Room" sid="822286869858047" static="1" type="number">-1</variable>
+                <variable constant="0" name="Random_Key_Index" sid="224839671655942" static="0" type="number">0</variable>
+                <variable constant="0" name="Current_Key_Index" sid="845667450399164" static="0" type="number">0</variable>
+                <event-block sid="532041485142574">
+                    <conditions>
+                        <condition id="4" name="Is empty" sid="570179699559196" type="Level_Data" />
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Alert" sid="274828222180328" type="Browser">
+                            <param id="0" name="Message">&quot;ERROR: Level_Data was empty&quot;</param>
+                        </action>
+                        <action id="1" name="Set return value" sid="538872381343390" type="Function">
+                            <param id="0" name="Value">0</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="278723755883602">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="602018826974376" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="586532649714992" type="System">
+                            <param id="0" name="Variable">Random_Key_Index</param>
+                            <param id="1" name="Value">floor(random(0, Level_Data.KeyCount))</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="198554609690972">
+                            <conditions>
+                                <condition id="-23" name="While" sid="959859701830860" type="System" />
+                                <condition id="-8" name="Compare two values" sid="243975031111873" type="System">
+                                    <param id="0" name="First value">Random_Key_Index</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Second value">Last_Generated_Room</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="764429445199166" type="System">
+                                    <param id="0" name="Variable">Random_Key_Index</param>
+                                    <param id="1" name="Value">floor(random(0, Level_Data.KeyCount))</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="625258539339667">
+                            <conditions>
+                                <condition id="1" name="For each key" sid="242237191630664" type="Level_Data" />
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="108911978571958">
+                                    <conditions>
+                                        <condition id="-8" name="Compare two values" sid="694736783385515" type="System">
+                                            <param id="0" name="First value">Current_Key_Index</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Second value">Random_Key_Index</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="1" name="Set return value" sid="985406597719649" type="Function">
+                                            <param id="0" name="Value">Level_Data.CurrentValue</param>
+                                        </action>
+                                        <action id="-9" name="Set value" sid="432231762122247" type="System">
+                                            <param id="0" name="Variable">Last_Generated_Room</param>
+                                            <param id="1" name="Value">Current_Key_Index</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="206612801111399">
+                                    <conditions />
+                                    <actions>
+                                        <action id="-10" name="Add to" sid="591994809470720" type="System">
+                                            <param id="0" name="Variable">Current_Key_Index</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+    </events>
+</c2eventsheet>
