@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>MainLevel</name>
+    <events>
+        <include>Left_Right_Enemy</include>
+        <include>Up_Down_Enemy</include>
+        <include>Player</include>
+        <include>LevelGeneration</include>
+        <event-block sid="917738057365739">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="266118144248079" type="System" />
+            </conditions>
+            <actions>
+                <action id="0" name="Call function" sid="260139469430727" type="Function">
+                    <param id="0" name="Name">&quot;GenerateLevel&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="104483000931322">
+                    <conditions>
+                        <condition id="-4" name="Trigger once while true" sid="267001622118500" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-41" name="Wait for signal" sid="347622637016450" type="System">
+                            <param id="0" name="Tag">&quot;LevelFinishedGenerating&quot;</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="677992061293203">
+                            <conditions>
+                                <condition id="-14" name="Pick by unique ID" sid="492881076043972" type="Room_Data">
+                                    <param id="0" name="Unique ID">Function.Call(&quot;GetStartingRoomUID&quot;)</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-3" name="Create object" sid="260452071218266" type="System">
+                                    <param id="0" name="Object to create">Player</param>
+                                    <param id="1" name="Layer">&quot;Player&quot;</param>
+                                    <param id="2" name="X">Room_Data.TileToPositionX(1)</param>
+                                    <param id="3" name="Y">Room_Data.TileToPositionY(1)</param>
+                                </action>
+                                <action id="-3" name="Create object" sid="200166025915409" type="System">
+                                    <param id="0" name="Object to create">Camera_Follow</param>
+                                    <param id="1" name="Layer">&quot;Player&quot;</param>
+                                    <param id="2" name="X">0</param>
+                                    <param id="3" name="Y">0</param>
+                                </action>
+                                <action id="-4" name="Set position to another object" sid="955148587171817" type="Camera_Follow">
+                                    <param id="0" name="Object">Player</param>
+                                    <param id="1" name="Image point (optional)">0</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block any="1" sid="993598749476147">
+            <conditions>
+                <condition id="-8" name="Is boolean instance variable set" sid="618580548649874" type="Player">
+                    <param id="0" name="Instance variable">Collided_This_Tick</param>
+                </condition>
+                <condition id="-8" name="Is boolean instance variable set" sid="173228150584031" type="Player">
+                    <param id="0" name="Instance variable">Moved_This_Tick</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-3" name="Create object" sid="680361127650546" type="System">
+                    <param id="0" name="Object to create">Turn</param>
+                    <param id="1" name="Layer">0</param>
+                    <param id="2" name="X">0</param>
+                    <param id="3" name="Y">0</param>
+                </action>
+            </actions>
+        </event-block>
+    </events>
+</c2eventsheet>

@@ -1,11 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <c2eventsheet>
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
-    <name>Event sheet 1</name>
+    <name>LevelGeneration</name>
     <events>
         <event-block sid="342152116817641">
             <conditions>
-                <condition id="-2" name="On start of layout" sid="654462245410697" type="System" />
+                <condition id="0" name="On function" sid="654462245410697" type="Function">
+                    <param id="0" name="Name">&quot;GenerateLevel&quot;</param>
+                </condition>
             </conditions>
             <actions>
                 <action id="1" name="Request project file" sid="137146370736990" type="AJAX">
@@ -25,7 +27,7 @@
                     <param id="0" name="JSON">AJAX.LastData</param>
                 </action>
                 <action id="0" name="Call function" sid="504312724702578" type="Function">
-                    <param id="0" name="Name">&quot;GenerateLevel&quot;</param>
+                    <param id="0" name="Name">&quot;GenerateLevelWithData&quot;</param>
                     <param id="1" name="Parameter {n}"></param>
                 </action>
             </actions>
@@ -35,7 +37,7 @@
         <event-block sid="175377687036497">
             <conditions>
                 <condition id="0" name="On function" sid="799187804623730" type="Function">
-                    <param id="0" name="Name">&quot;GenerateLevel&quot;</param>
+                    <param id="0" name="Name">&quot;GenerateLevelWithData&quot;</param>
                 </condition>
             </conditions>
             <actions>
@@ -90,6 +92,14 @@
                                 <action id="-9" name="Set value" sid="371252079265424" type="System">
                                     <param id="0" name="Variable">Current_Room</param>
                                     <param id="1" name="Value">Room_Data.UID</param>
+                                </action>
+                                <action id="-10" name="Set value" sid="507355968978721" type="Room_Data">
+                                    <param id="0" name="Instance variable">Row</param>
+                                    <param id="1" name="Value">loopindex(&quot;room_row&quot;)</param>
+                                </action>
+                                <action id="-10" name="Set value" sid="474350037376050" type="Room_Data">
+                                    <param id="0" name="Instance variable">Column</param>
+                                    <param id="1" name="Value">loopindex(&quot;room_column&quot;)</param>
                                 </action>
                             </actions>
                             <sub-events>
@@ -195,6 +205,20 @@
                                     </actions>
                                 </event-block>
                             </sub-events>
+                        </event-block>
+                        <event-block sid="157871814130099">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="227548059068471" type="System">
+                                    <param id="0" name="First value">loopindex(&quot;room_row&quot;)</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Second value">LEVEL_ROW_AMOUNT - 1</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-42" name="Signal" sid="300735680845775" type="System">
+                                    <param id="0" name="Tag">&quot;LevelFinishedGenerating&quot;</param>
+                                </action>
+                            </actions>
                         </event-block>
                     </sub-events>
                 </event-block>
@@ -390,6 +414,12 @@
                     <param id="2" name="Tile">348</param>
                     <param id="3" name="State">0</param>
                 </action>
+                <action id="-3" name="Create object" sid="915734560861747" type="System">
+                    <param id="0" name="Object to create">32xSolid</param>
+                    <param id="1" name="Layer">&quot;Level_Geometry&quot;</param>
+                    <param id="2" name="X">Function.Param(0)</param>
+                    <param id="3" name="Y">Function.Param(1)</param>
+                </action>
             </actions>
         </event-block>
         <event-block sid="131447497034946">
@@ -410,11 +440,11 @@
                         </condition>
                     </conditions>
                     <actions>
-                        <action id="1" name="Set tile" sid="821854722763234" type="Room_Visuals">
-                            <param id="0" name="Tile X">Room_Visuals.PositionToTileX(Function.Param(0))</param>
-                            <param id="1" name="Tile Y">Room_Visuals.PositionToTileY(Function.Param(1))</param>
-                            <param id="2" name="Tile">439</param>
-                            <param id="3" name="State">0</param>
+                        <action id="-3" name="Create object" sid="158120739962830" type="System">
+                            <param id="0" name="Object to create">Enemy</param>
+                            <param id="1" name="Layer">&quot;Player&quot;</param>
+                            <param id="2" name="X">Function.Param(0)</param>
+                            <param id="3" name="Y">Function.Param(1)</param>
                         </action>
                     </actions>
                 </event-block>
@@ -470,9 +500,6 @@
                         <condition id="4" name="Is empty" sid="570179699559196" type="Level_Data" />
                     </conditions>
                     <actions>
-                        <action id="0" name="Alert" sid="274828222180328" type="Browser">
-                            <param id="0" name="Message">&quot;ERROR: Level_Data was empty&quot;</param>
-                        </action>
                         <action id="1" name="Set return value" sid="538872381343390" type="Function">
                             <param id="0" name="Value">0</param>
                         </action>
@@ -777,6 +804,52 @@
                             <param id="0" name="Value">Current_Column</param>
                         </action>
                     </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="774646220583389">
+            <conditions>
+                <condition id="0" name="On function" sid="303454374035880" type="Function">
+                    <param id="0" name="Name">&quot;GetStartingRoomUID&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="203176736843507">
+                    <conditions>
+                        <condition id="3" name="For each element" sid="150492412123030" type="Room_Directions">
+                            <param id="0" name="Axes">1</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="292028432349755">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="796027923914591" type="System">
+                                    <param id="0" name="First value">find(Room_Directions.CurValue, &quot;S&quot;)</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Second value">-1</param>
+                                </condition>
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="465393947439749">
+                                    <conditions>
+                                        <condition id="-34" name="Pick by evaluate" sid="509496176832239" type="System">
+                                            <param id="0" name="Object">Room_Data</param>
+                                            <param id="1" name="Expression">Room_Data.Row = Room_Directions.CurX &amp; Room_Data.Column = Room_Directions.CurY</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="1" name="Set return value" sid="536742650453178" type="Function">
+                                            <param id="0" name="Value">Room_Data.UID</param>
+                                        </action>
+                                        <action id="-24" name="Stop loop" sid="801486386921583" type="System" />
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
                 </event-block>
             </sub-events>
         </event-block>

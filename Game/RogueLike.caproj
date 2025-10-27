@@ -15,13 +15,17 @@
         <plugin author="Scirra" id="Browser" version="1">Browser</plugin>
         <plugin author="Scirra" id="Dictionary" version="1">Dictionary</plugin>
         <plugin author="Scirra" id="Function" version="1">Function</plugin>
+        <plugin author="Scirra" id="Keyboard" version="1">Keyboard</plugin>
         <plugin author="Scirra" id="Sprite" version="1">Sprite</plugin>
         <plugin author="Scirra" id="Tilemap" version="1">Tilemap</plugin>
     </used-plugins>
     <used-behaviors>
-        <behavior author="Scirra" id="EightDir" version="1">8 Direction</behavior>
+        <behavior author="Scirra" id="Fade" version="1">Fade</behavior>
+        <behavior author="Scirra" id="LOS" version="1">Line Of Sight</behavior>
         <behavior author="Scirra" id="bound" version="1">Bound to layout</behavior>
         <behavior author="Scirra" id="scrollto" version="1">Scroll To</behavior>
+        <behavior author="Scirra" id="shadowcaster" version="1">Shadow Caster</behavior>
+        <behavior author="Scirra" id="solid" version="1">Solid</behavior>
     </used-behaviors>
     <used-effects />
     <configurations>
@@ -66,6 +70,8 @@
                 <instance-variable name="Right_Open" sid="800811626849496" type="boolean" />
                 <instance-variable name="Top_Open" sid="621990239664946" type="boolean" />
                 <instance-variable name="Bottom_Open" sid="325082838121341" type="boolean" />
+                <instance-variable name="Row" sid="523992987623577" type="number" />
+                <instance-variable name="Column" sid="448412568499107" type="number" />
             </instance-variables>
             <texture original-source="C:\Users\PC\Downloads\RogueLike\Level_Designer\Textures\Tilemap.png" />
             <tiles />
@@ -78,17 +84,11 @@
             <texture original-source="C:\Users\PC\Downloads\Aurora Tileset.png" />
             <tiles />
         </object-type>
-        <object-type name="Camera_Follow" sid="750286798593202">
+        <object-type name="Player" sid="750286798593202">
             <plugin id="Sprite" />
             <behaviors>
-                <behavior-type name="ScrollTo" sid="324063215219075">
-                    <behavior id="scrollto" />
-                </behavior-type>
                 <behavior-type name="BoundToLayout" sid="686772377767337">
                     <behavior id="bound" />
-                </behavior-type>
-                <behavior-type name="8Direction" sid="210020289006692">
-                    <behavior id="EightDir" />
                 </behavior-type>
             </behaviors>
             <animation-folder>
@@ -119,18 +119,124 @@
         <object-type global="1" name="Room_Directions" sid="504447027112377">
             <plugin id="Arr" />
         </object-type>
+        <object-type name="32xSolid" sid="297248500298988">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="Solid" sid="527875433133604">
+                    <behavior id="solid" />
+                </behavior-type>
+                <behavior-type name="ShadowCaster" sid="446645740082503">
+                    <behavior id="shadowcaster" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="902692371090746" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Keyboard" sid="265268132664362">
+            <plugin id="Keyboard" />
+        </object-type>
+        <object-type name="Camera_Follow" sid="722408887406840">
+            <plugin id="Sprite" />
+            <instance-variables>
+                <instance-variable name="Follow_Speed" sid="416826516375361" type="number" />
+            </instance-variables>
+            <behaviors>
+                <behavior-type name="ScrollTo" sid="815706568447074">
+                    <behavior id="scrollto" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="269164879910587" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Up_Down_Enemy" sid="827720026993374">
+            <plugin id="Sprite" />
+            <instance-variables>
+                <instance-variable name="Moving_Up" sid="988701562642927" type="boolean" />
+            </instance-variables>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="766779039834755" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Left_Right_Enemy" sid="634151021906893">
+            <plugin id="Sprite" />
+            <instance-variables>
+                <instance-variable name="Moving_Right" sid="257218170547776" type="boolean" />
+            </instance-variables>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="288292283630062" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Turn" sid="524095070099768">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="Fade" sid="790322500212649">
+                    <behavior id="Fade" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="922792092382885" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
     </object-folder>
-    <families />
+    <families>
+        <family name="TileMovableSprites" plugin-id="Sprite" sid="507460995887860">
+            <members>
+                <member>Left_Right_Enemy</member>
+                <member>Player</member>
+                <member>Up_Down_Enemy</member>
+            </members>
+            <instance-variables>
+                <instance-variable name="New_X" sid="625074653307174" type="number" />
+                <instance-variable name="New_Y" sid="348060877155793" type="number" />
+                <instance-variable name="Collided_This_Tick" sid="790599690947176" type="boolean" />
+                <instance-variable name="Moved_This_Tick" sid="508048070512818" type="boolean" />
+            </instance-variables>
+            <behaviors>
+                <behavior-type name="CollisionRaycast" sid="540402499441687">
+                    <behavior id="LOS" />
+                </behavior-type>
+            </behaviors>
+        </family>
+        <family name="Enemy" plugin-id="Sprite" sid="215352548309856">
+            <members>
+                <member>Left_Right_Enemy</member>
+                <member>Up_Down_Enemy</member>
+            </members>
+        </family>
+    </families>
     <layout-folder>
-        <layout>Layout 1.xml</layout>
+        <layout>Level.xml</layout>
+        <layout>Layout for Instantiating Objects.xml</layout>
+        <layout>Tests.xml</layout>
     </layout-folder>
     <event-folder>
-        <event-sheet>Event sheet 1.xml</event-sheet>
+        <event-folder name="Enemies">
+            <event-sheet>Left_Right_Enemy.xml</event-sheet>
+            <event-sheet>Up_Down_Enemy.xml</event-sheet>
+        </event-folder>
+        <event-sheet>LevelGeneration.xml</event-sheet>
+        <event-sheet>Player.xml</event-sheet>
+        <event-sheet>MainLevel.xml</event-sheet>
+        <event-sheet>TileMovement.xml</event-sheet>
+        <event-sheet>Tests.xml</event-sheet>
     </event-folder>
     <global-instances>
         <global-instance type="AJAX" uid="1" />
         <global-instance type="Browser" uid="2" />
         <global-instance type="Function" uid="4" />
+        <global-instance type="Keyboard" uid="10" />
     </global-instances>
     <sounds-folder />
     <music-folder />

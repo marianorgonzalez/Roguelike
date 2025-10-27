@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>Left_Right_Enemy</name>
+    <events>
+        <event-block sid="125918076347120">
+            <conditions>
+                <condition id="-18" name="On created" sid="293958730700072" type="Turn" />
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="382513546520659">
+                    <conditions>
+                        <condition id="-11" name="For Each" sid="488631727997558" type="System">
+                            <param id="0" name="Object">Left_Right_Enemy</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="984867559780328">
+                            <conditions>
+                                <condition id="-8" name="Is boolean instance variable set" sid="754383807251252" type="Left_Right_Enemy">
+                                    <param id="0" name="Instance variable">Moving_Right</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="340217027489855" type="Function">
+                                    <param id="0" name="Name">&quot;MoveRight&quot;</param>
+                                    <param id="1" name="Parameter {n}">Left_Right_Enemy.UID</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="436536507011830">
+                            <conditions>
+                                <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="318530662495470" type="Left_Right_Enemy">
+                                    <param id="0" name="Instance variable">Moving_Right</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="398777877855239" type="Function">
+                                    <param id="0" name="Name">&quot;MoveLeft&quot;</param>
+                                    <param id="1" name="Parameter {n}">Left_Right_Enemy.UID</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="619737512237599">
+            <conditions>
+                <condition id="-8" name="Is boolean instance variable set" sid="773152667157207" type="Left_Right_Enemy">
+                    <param id="0" name="Instance variable">Collided_This_Tick</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-14" name="Toggle boolean" sid="388580600593706" type="Left_Right_Enemy">
+                    <param id="0" name="Instance variable">Moving_Right</param>
+                </action>
+            </actions>
+        </event-block>
+    </events>
+</c2eventsheet>

@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>Tests</name>
+    <events>
+        <include>Left_Right_Enemy</include>
+        <include>Up_Down_Enemy</include>
+        <include>Player</include>
+        <event-block sid="245718222559662">
+            <conditions>
+                <condition id="0" name="On key pressed" sid="184610176466876" type="Keyboard">
+                    <param id="0" name="Key">32</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-3" name="Create object" sid="135571910640990" type="System">
+                    <param id="0" name="Object to create">Turn</param>
+                    <param id="1" name="Layer">0</param>
+                    <param id="2" name="X">0</param>
+                    <param id="3" name="Y">0</param>
+                </action>
+            </actions>
+        </event-block>
+    </events>
+</c2eventsheet>
