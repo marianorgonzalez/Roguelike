@@ -55,8 +55,9 @@
                                                                 </condition>
                                                             </conditions>
                                                             <actions>
-                                                                <action id="0" name="Alert" sid="892962192240275" type="Browser">
-                                                                    <param id="0" name="Message">&quot;Player Hit&quot;</param>
+                                                                <action id="-12" name="Subtract from" sid="389559569989718" type="Player">
+                                                                    <param id="0" name="Instance variable">Current_Health</param>
+                                                                    <param id="1" name="Value">Enemy.Damage</param>
                                                                 </action>
                                                             </actions>
                                                         </event-block>

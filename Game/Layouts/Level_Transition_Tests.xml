@@ -44,6 +44,8 @@
                         <Last_Collision_X>0</Last_Collision_X>
                         <Last_Collision_Y>0</Last_Collision_Y>
                         <Damage>1</Damage>
+                        <Max_Health>3</Max_Health>
+                        <Current_Health>0</Current_Health>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="CollisionRaycast">

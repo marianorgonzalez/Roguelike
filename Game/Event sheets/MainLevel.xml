@@ -3,6 +3,7 @@
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
     <name>MainLevel</name>
     <events>
+        <include>PlayerHealthDisplay</include>
         <include>EnemyHealthDisplay</include>
         <include>LevelTransitions</include>
         <include>EnemyGlobal</include>
@@ -34,6 +35,10 @@
                 <action id="-41" name="Wait for signal" sid="218558199929233" type="System">
                     <param id="0" name="Tag">&quot;LevelFinishedGenerating&quot;</param>
                 </action>
+                <action id="0" name="Call function" sid="729982637979208" type="Function">
+                    <param id="0" name="Name">&quot;DrawPlayerHealthDisplay&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
                 <action id="0" name="Call function" sid="944291296139190" type="Function">
                     <param id="0" name="Name">&quot;BlackScreenDetransition&quot;</param>
                     <param id="1" name="Parameter {n}"></param>
@@ -44,29 +49,36 @@
                 <action id="0" name="Alert" sid="186335929898086" type="Browser">
                     <param id="0" name="Message">&quot;Level &quot; &amp; Current_Level</param>
                 </action>
-            </actions>
-        </event-block>
-        <event-block any="1" sid="993598749476147">
-            <conditions>
-                <condition id="-8" name="Is boolean instance variable set" sid="618580548649874" type="Player">
-                    <param id="0" name="Instance variable">Collided_This_Tick</param>
-                </condition>
-                <condition id="-8" name="Is boolean instance variable set" sid="173228150584031" type="Player">
-                    <param id="0" name="Instance variable">Moved_This_Tick</param>
-                </condition>
-                <condition id="0" name="On key pressed" sid="108908447085370" type="Keyboard">
-                    <param id="0" name="Key">32</param>
-                </condition>
-            </conditions>
-            <actions>
-                <action id="-3" name="Create object" sid="680361127650546" type="System">
-                    <param id="0" name="Object to create">Turn</param>
-                    <param id="1" name="Layer">0</param>
-                    <param id="2" name="X">0</param>
-                    <param id="3" name="Y">0</param>
+                <action id="-16" name="Wait" sid="538696835467484" type="System">
+                    <param id="0" name="Seconds">0</param>
                 </action>
             </actions>
         </event-block>
+        <event-group description="" sid="368735833885275" title="Turn_Handling">
+            <sub-events>
+                <event-block any="1" sid="993598749476147">
+                    <conditions>
+                        <condition id="-8" name="Is boolean instance variable set" sid="618580548649874" type="Player">
+                            <param id="0" name="Instance variable">Collided_This_Tick</param>
+                        </condition>
+                        <condition id="-8" name="Is boolean instance variable set" sid="173228150584031" type="Player">
+                            <param id="0" name="Instance variable">Moved_This_Tick</param>
+                        </condition>
+                        <condition id="0" name="On key pressed" sid="108908447085370" type="Keyboard">
+                            <param id="0" name="Key">32</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-3" name="Create object" sid="680361127650546" type="System">
+                            <param id="0" name="Object to create">Turn</param>
+                            <param id="1" name="Layer">0</param>
+                            <param id="2" name="X">0</param>
+                            <param id="3" name="Y">0</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-group>
         <event-block sid="879487137915939">
             <conditions>
                 <condition id="0" name="On function" sid="448598498308893" type="Function">

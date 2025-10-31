@@ -52,7 +52,7 @@
         <prop name="Physics engine">Box2D asm.js</prop>
         <prop name="Preload sounds">Yes</prop>
         <prop name="Preview browser">(default)</prop>
-        <prop name="Sampling">Linear</prop>
+        <prop name="Sampling">Point</prop>
         <prop name="Use high-DPI display">Yes</prop>
     </configuration-settings>
     <object-folder>
@@ -92,6 +92,8 @@
             <plugin id="Sprite" />
             <instance-variables>
                 <instance-variable name="Damage" sid="925784416216013" type="number" />
+                <instance-variable name="Max_Health" sid="845594046318432" type="number" />
+                <instance-variable name="Current_Health" sid="922305180814983" type="number" />
             </instance-variables>
             <behaviors>
                 <behavior-type name="BoundToLayout" sid="686772377767337">
@@ -263,6 +265,33 @@
             </behaviors>
             <texture />
         </object-type>
+        <object-type name="UI_Heart_Container" sid="869860871963520">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Full" pingpong="0" repeatcount="1" repeatto="0" sid="343526197462492" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\RogueLike\Game\Textures\Health_Display.png">
+                        <collision-poly>
+                            <point x="0.34375" y="0.34375" />
+                            <point x="0.65625" y="0.34375" />
+                            <point x="0.6875" y="0.5" />
+                            <point x="0.5" y="0.6875" />
+                            <point x="0.3125" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+                <animation framecount="1" loop="0" name="Empty" pingpong="0" repeatcount="1" repeatto="0" sid="540144022922421" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\RogueLike\Game\Textures\Health_Display.png">
+                        <collision-poly>
+                            <point x="0.1875" y="0.1875" />
+                            <point x="0.8125" y="0.1875" />
+                            <point x="0.875" y="0.5" />
+                            <point x="0.5" y="0.875" />
+                            <point x="0.125" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
     </object-folder>
     <families>
         <family name="TileMovableSprites" plugin-id="Sprite" sid="507460995887860">
@@ -292,6 +321,7 @@
             </members>
             <instance-variables>
                 <instance-variable name="Health" sid="697622690820504" type="number" />
+                <instance-variable name="Damage" sid="204689706705652" type="number" />
             </instance-variables>
             <behaviors>
                 <behavior-type name="Solid" sid="824018969671197">
@@ -324,6 +354,7 @@
         <event-sheet>EnemyGlobal.xml</event-sheet>
         <event-sheet>LevelTransitions.xml</event-sheet>
         <event-sheet>EnemyHealthDisplay.xml</event-sheet>
+        <event-sheet>PlayerHealthDisplay.xml</event-sheet>
     </event-folder>
     <global-instances>
         <global-instance type="AJAX" uid="1" />

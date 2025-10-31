@@ -72,7 +72,7 @@
                 </event-block>
             </sub-events>
         </event-group>
-        <event-group description="" sid="598558326184031" title="Camera_Follow">
+        <event-group description="" sid="598558326184031" title="Player_Camera_Follow">
             <sub-events>
                 <variable constant="1" name="CAMERA_FOLLOW_THRESHOLD" sid="145016195090402" static="0" type="number">0.01</variable>
                 <event-block sid="741868118774765">
@@ -103,7 +103,7 @@
                 </event-block>
             </sub-events>
         </event-group>
-        <event-group description="" sid="247516733632762" title="Collision_With_Enemies">
+        <event-group description="" sid="247516733632762" title="Player_Collision_With_Enemies">
             <sub-events>
                 <event-block sid="735062805876126">
                     <conditions />
@@ -129,6 +129,9 @@
                                     <param id="0" name="Instance variable">Health</param>
                                     <param id="1" name="Value">Player.Damage</param>
                                 </action>
+                                <action id="-16" name="Wait" sid="666461730655022" type="System">
+                                    <param id="0" name="Seconds">0</param>
+                                </action>
                                 <action id="0" name="Call function" sid="637609488281762" type="Function">
                                     <param id="0" name="Name">&quot;OnEnemyHit&quot;</param>
                                     <param id="1" name="Parameter {n}">Enemy.UID</param>
@@ -136,6 +139,41 @@
                             </actions>
                         </event-block>
                     </sub-events>
+                </event-block>
+            </sub-events>
+        </event-group>
+        <event-group description="" sid="255261841199211" title="Player_Health">
+            <sub-events>
+                <event-block any="1" sid="528221170849786">
+                    <conditions>
+                        <condition id="-18" name="On created" sid="951503139875402" type="Player" />
+                        <condition id="-2" name="On start of layout" sid="917374927776791" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Set value" sid="386699002769271" type="Player">
+                            <param id="0" name="Instance variable">Current_Health</param>
+                            <param id="1" name="Value">Player.Max_Health</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="155948723266574">
+                    <conditions>
+                        <condition id="-7" name="Compare instance variable" sid="943464007529023" type="Player">
+                            <param id="0" name="Instance variable">Current_Health</param>
+                            <param id="1" name="Comparison">3</param>
+                            <param id="2" name="Value">0</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-12" name="Set group active" sid="431094355864636" type="System">
+                            <param id="0" name="Group name">&quot;Player_Movement&quot;</param>
+                            <param id="1" name="State">0</param>
+                        </action>
+                        <action id="-16" name="Wait" sid="815056745531317" type="System">
+                            <param id="0" name="Seconds">2</param>
+                        </action>
+                        <action id="-26" name="Restart layout" sid="834571441171907" type="System" />
+                    </actions>
                 </event-block>
             </sub-events>
         </event-group>
