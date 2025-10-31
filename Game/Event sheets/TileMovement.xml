@@ -157,6 +157,14 @@
                                 </condition>
                             </conditions>
                             <actions>
+                                <action id="-10" name="Set value" sid="801187084001990" type="TileMovableSprites">
+                                    <param id="0" name="Instance variable">Last_Collision_X</param>
+                                    <param id="1" name="Value">TileMovableSprites.New_X</param>
+                                </action>
+                                <action id="-10" name="Set value" sid="632816246888532" type="TileMovableSprites">
+                                    <param id="0" name="Instance variable">Last_Collision_Y</param>
+                                    <param id="1" name="Value">TileMovableSprites.New_Y</param>
+                                </action>
                                 <action id="-10" name="Set value" sid="438411287706732" type="TileMovableSprites">
                                     <param id="0" name="Instance variable">New_X</param>
                                     <param id="1" name="Value">TileMovableSprites.X</param>
@@ -187,6 +195,14 @@
                             </actions>
                         </event-block>
                     </sub-events>
+                </event-block>
+                <event-block sid="134714017455646">
+                    <conditions />
+                    <actions>
+                        <action id="-42" name="Signal" sid="329255633305938" type="System">
+                            <param id="0" name="Tag">&quot;MovementTickFinished&quot; &amp; TileMovableSprites.UID</param>
+                        </action>
+                    </actions>
                 </event-block>
             </sub-events>
         </event-block>

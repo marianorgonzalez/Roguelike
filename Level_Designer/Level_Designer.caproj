@@ -62,6 +62,7 @@
         <layout>Layout 2.xml</layout>
         <layout>Layout 3.xml</layout>
         <layout>Layout 4.xml</layout>
+        <layout>Layout 5.xml</layout>
         <layout>End.xml</layout>
     </layout-folder>
     <event-folder>

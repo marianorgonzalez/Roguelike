@@ -17,11 +17,13 @@
         <plugin author="Scirra" id="Function" version="1">Function</plugin>
         <plugin author="Scirra" id="Keyboard" version="1">Keyboard</plugin>
         <plugin author="Scirra" id="Sprite" version="1">Sprite</plugin>
+        <plugin author="Scirra" id="TiledBg" version="1">Tiled Background</plugin>
         <plugin author="Scirra" id="Tilemap" version="1">Tilemap</plugin>
     </used-plugins>
     <used-behaviors>
         <behavior author="Scirra" id="Fade" version="1">Fade</behavior>
         <behavior author="Scirra" id="LOS" version="1">Line Of Sight</behavior>
+        <behavior author="Scirra" id="Pin" version="1">Pin</behavior>
         <behavior author="Scirra" id="bound" version="1">Bound to layout</behavior>
         <behavior author="Scirra" id="scrollto" version="1">Scroll To</behavior>
         <behavior author="Scirra" id="shadowcaster" version="1">Shadow Caster</behavior>
@@ -72,8 +74,10 @@
                 <instance-variable name="Bottom_Open" sid="325082838121341" type="boolean" />
                 <instance-variable name="Row" sid="523992987623577" type="number" />
                 <instance-variable name="Column" sid="448412568499107" type="number" />
+                <instance-variable name="Start_Room" sid="947462320310793" type="boolean" />
+                <instance-variable name="End_Room" sid="201360410888887" type="boolean" />
             </instance-variables>
-            <texture original-source="C:\Users\PC\Downloads\RogueLike\Level_Designer\Textures\Tilemap.png" />
+            <texture original-source="C:\Users\Alumno\Downloads\RogueLike\RogueLike\Game\Textures\Room_Data.png" />
             <tiles />
         </object-type>
         <object-type name="Function" sid="196629527092253">
@@ -86,14 +90,31 @@
         </object-type>
         <object-type name="Player" sid="750286798593202">
             <plugin id="Sprite" />
+            <instance-variables>
+                <instance-variable name="Damage" sid="925784416216013" type="number" />
+            </instance-variables>
             <behaviors>
                 <behavior-type name="BoundToLayout" sid="686772377767337">
                     <behavior id="bound" />
                 </behavior-type>
+                <behavior-type name="Solid" sid="649281641172386">
+                    <behavior id="solid" />
+                </behavior-type>
             </behaviors>
+            <container>
+                <type>Player</type>
+                <type>Camera_Follow</type>
+            </container>
             <animation-folder>
                 <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="140057961667447" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="0.03125" y="0.03125" />
+                            <point x="0.96875" y="0.03125" />
+                            <point x="0.96875" y="0.96875" />
+                            <point x="0.03125" y="0.96875" />
+                        </collision-poly>
+                    </frame>
                 </animation>
             </animation-folder>
         </object-type>
@@ -148,6 +169,10 @@
                     <behavior id="scrollto" />
                 </behavior-type>
             </behaviors>
+            <container>
+                <type>Player</type>
+                <type>Camera_Follow</type>
+            </container>
             <animation-folder>
                 <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="269164879910587" speed="5">
                     <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
@@ -189,6 +214,55 @@
                 </animation>
             </animation-folder>
         </object-type>
+        <object-type name="Warning" sid="254048595731443">
+            <plugin id="Sprite" />
+            <instance-variables>
+                <instance-variable name="Enemy_Parent" sid="797126511940690" type="number" />
+            </instance-variables>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="452080966971559" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type global="1" name="PossibleStartPositions" sid="577466233050271">
+            <plugin id="Arr" />
+        </object-type>
+        <object-type global="1" name="PossibleEndPositions" sid="787785761005808">
+            <plugin id="Arr" />
+        </object-type>
+        <object-type name="Level_End" sid="160532353701402">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="803507725945438" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Level_Transition" sid="413384540077644">
+            <plugin id="Sprite" />
+            <instance-variables>
+                <instance-variable name="Transitioning" sid="947107434241845" type="boolean" />
+                <instance-variable name="Detransitioning" sid="295403915669729" type="boolean" />
+            </instance-variables>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="662092876881461" speed="5">
+                    <frame duration="1" hotspotX="-0" hotspotY="-0" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Health_Display" sid="878617636630779">
+            <plugin id="TiledBg" />
+            <instance-variables>
+                <instance-variable name="ParentEnemyUID" sid="494383148589871" type="number" />
+            </instance-variables>
+            <behaviors>
+                <behavior-type name="Pin" sid="518410667729624">
+                    <behavior id="Pin" />
+                </behavior-type>
+            </behaviors>
+            <texture />
+        </object-type>
     </object-folder>
     <families>
         <family name="TileMovableSprites" plugin-id="Sprite" sid="507460995887860">
@@ -202,6 +276,8 @@
                 <instance-variable name="New_Y" sid="348060877155793" type="number" />
                 <instance-variable name="Collided_This_Tick" sid="790599690947176" type="boolean" />
                 <instance-variable name="Moved_This_Tick" sid="508048070512818" type="boolean" />
+                <instance-variable name="Last_Collision_X" sid="318448710491638" type="number" />
+                <instance-variable name="Last_Collision_Y" sid="906473581468541" type="number" />
             </instance-variables>
             <behaviors>
                 <behavior-type name="CollisionRaycast" sid="540402499441687">
@@ -214,23 +290,40 @@
                 <member>Left_Right_Enemy</member>
                 <member>Up_Down_Enemy</member>
             </members>
+            <instance-variables>
+                <instance-variable name="Health" sid="697622690820504" type="number" />
+            </instance-variables>
+            <behaviors>
+                <behavior-type name="Solid" sid="824018969671197">
+                    <behavior id="solid" />
+                </behavior-type>
+            </behaviors>
         </family>
     </families>
     <layout-folder>
-        <layout>Level.xml</layout>
+        <layout>Main Level.xml</layout>
         <layout>Layout for Instantiating Objects.xml</layout>
         <layout>Tests.xml</layout>
+        <layout>Level_Generation_Test.xml</layout>
+        <layout>Level_Transition_Tests.xml</layout>
     </layout-folder>
     <event-folder>
         <event-folder name="Enemies">
             <event-sheet>Left_Right_Enemy.xml</event-sheet>
             <event-sheet>Up_Down_Enemy.xml</event-sheet>
         </event-folder>
+        <event-folder name="Tests">
+            <event-sheet>Tests.xml</event-sheet>
+            <event-sheet>LevelGenerationTests.xml</event-sheet>
+            <event-sheet>LevelTransitionTests.xml</event-sheet>
+        </event-folder>
         <event-sheet>LevelGeneration.xml</event-sheet>
         <event-sheet>Player.xml</event-sheet>
         <event-sheet>MainLevel.xml</event-sheet>
         <event-sheet>TileMovement.xml</event-sheet>
-        <event-sheet>Tests.xml</event-sheet>
+        <event-sheet>EnemyGlobal.xml</event-sheet>
+        <event-sheet>LevelTransitions.xml</event-sheet>
+        <event-sheet>EnemyHealthDisplay.xml</event-sheet>
     </event-folder>
     <global-instances>
         <global-instance type="AJAX" uid="1" />

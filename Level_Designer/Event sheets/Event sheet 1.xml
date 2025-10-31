@@ -9,6 +9,27 @@
             </conditions>
             <actions />
             <sub-events>
+                <event-block sid="752155177374265">
+                    <conditions>
+                        <condition id="-8" name="Compare two values" sid="191766426848757" type="System">
+                            <param id="0" name="First value">LayoutName</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Second value">&quot;Start&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="3" name="Clear" sid="582608354869393" type="Level_Data" />
+                    </actions>
+                </event-block>
+                <event-block sid="891222433988878">
+                    <conditions />
+                    <actions>
+                        <action id="0" name="Add key" sid="219620032677223" type="Level_Data">
+                            <param id="0" name="Key">LayoutName</param>
+                            <param id="1" name="Value">Tilemap.TilesJSON</param>
+                        </action>
+                    </actions>
+                </event-block>
                 <event-block sid="837258206017035">
                     <conditions>
                         <condition id="-8" name="Compare two values" sid="530716758299026" type="System">
@@ -23,40 +44,10 @@
                         </action>
                     </actions>
                 </event-block>
-                <event-block sid="752155177374265">
-                    <conditions>
-                        <condition id="-8" name="Compare two values" sid="191766426848757" type="System">
-                            <param id="0" name="First value">LayoutName</param>
-                            <param id="1" name="Comparison">0</param>
-                            <param id="2" name="Second value">&quot;Start&quot;</param>
-                        </condition>
-                    </conditions>
+                <event-block sid="780386754068125">
+                    <conditions />
                     <actions>
-                        <action id="3" name="Clear" sid="582608354869393" type="Level_Data" />
-                        <action id="-43" name="Go to next/previous layout" sid="649955960723203" type="System">
-                            <param id="0" name="Which">0</param>
-                        </action>
-                    </actions>
-                </event-block>
-                <event-block sid="995918222392220">
-                    <conditions>
-                        <condition id="-8" name="Compare two values" sid="554183642728216" type="System">
-                            <param id="0" name="First value">LayoutName</param>
-                            <param id="1" name="Comparison">1</param>
-                            <param id="2" name="Second value">&quot;Start&quot;</param>
-                        </condition>
-                        <condition id="-8" name="Compare two values" sid="920799474929313" type="System">
-                            <param id="0" name="First value">LayoutName</param>
-                            <param id="1" name="Comparison">1</param>
-                            <param id="2" name="Second value">&quot;End&quot;</param>
-                        </condition>
-                    </conditions>
-                    <actions>
-                        <action id="0" name="Add key" sid="667024345090854" type="Level_Data">
-                            <param id="0" name="Key">LayoutName</param>
-                            <param id="1" name="Value">Tilemap.TilesJSON</param>
-                        </action>
-                        <action id="-43" name="Go to next/previous layout" sid="249273940620786" type="System">
+                        <action id="-43" name="Go to next/previous layout" sid="537275175904067" type="System">
                             <param id="0" name="Which">0</param>
                         </action>
                     </actions>

@@ -44,19 +44,73 @@
                                 </action>
                             </actions>
                         </event-block>
+                        <event-block sid="779989056637811">
+                            <conditions />
+                            <actions>
+                                <action id="-41" name="Wait for signal" sid="686457683505789" type="System">
+                                    <param id="0" name="Tag">&quot;MovementTickFinished&quot; &amp; Up_Down_Enemy.UID</param>
+                                </action>
+                            </actions>
+                            <sub-events>
+                                <event-block sid="520391069743122">
+                                    <conditions>
+                                        <condition id="-7" name="Compare instance variable" sid="689527392031653" type="Warning">
+                                            <param id="0" name="Instance variable">Enemy_Parent</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">Up_Down_Enemy.UID</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-9" name="Destroy" sid="711927369292189" type="Warning" />
+                                    </actions>
+                                </event-block>
+                                <event-block sid="496254103965532">
+                                    <conditions>
+                                        <condition id="-8" name="Is boolean instance variable set" sid="491561624625267" type="Up_Down_Enemy">
+                                            <param id="0" name="Instance variable">Collided_This_Tick</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-14" name="Toggle boolean" sid="640702947391944" type="Up_Down_Enemy">
+                                            <param id="0" name="Instance variable">Moving_Up</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="887366096512019">
+                                    <conditions />
+                                    <actions>
+                                        <action id="-3" name="Create object" sid="745485527134297" type="System">
+                                            <param id="0" name="Object to create">Warning</param>
+                                            <param id="1" name="Layer">&quot;Warnings&quot;</param>
+                                            <param id="2" name="X">Up_Down_Enemy.X</param>
+                                            <param id="3" name="Y">Up_Down_Enemy.Y  + (Up_Down_Enemy.Moving_Up ? -32 : 32)</param>
+                                        </action>
+                                        <action id="-10" name="Set value" sid="255232251690702" type="Warning">
+                                            <param id="0" name="Instance variable">Enemy_Parent</param>
+                                            <param id="1" name="Value">Up_Down_Enemy.UID</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
                     </sub-events>
                 </event-block>
             </sub-events>
         </event-block>
-        <event-block sid="496254103965532">
+        <event-block sid="841108402369756">
             <conditions>
-                <condition id="-8" name="Is boolean instance variable set" sid="491561624625267" type="Up_Down_Enemy">
-                    <param id="0" name="Instance variable">Collided_This_Tick</param>
-                </condition>
+                <condition id="-18" name="On created" sid="854746959819604" type="Up_Down_Enemy" />
             </conditions>
             <actions>
-                <action id="-14" name="Toggle boolean" sid="640702947391944" type="Up_Down_Enemy">
-                    <param id="0" name="Instance variable">Moving_Up</param>
+                <action id="-3" name="Create object" sid="343876215327996" type="System">
+                    <param id="0" name="Object to create">Warning</param>
+                    <param id="1" name="Layer">&quot;Warnings&quot;</param>
+                    <param id="2" name="X">Up_Down_Enemy.X</param>
+                    <param id="3" name="Y">Up_Down_Enemy.Y  + (Up_Down_Enemy.Moving_Up ? -32 : 32)</param>
+                </action>
+                <action id="-10" name="Set value" sid="702253331914671" type="Warning">
+                    <param id="0" name="Instance variable">Enemy_Parent</param>
+                    <param id="1" name="Value">Up_Down_Enemy.UID</param>
                 </action>
             </actions>
         </event-block>

@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>LevelGenerationTests</name>
+    <events>
+        <include>LevelGeneration</include>
+        <variable constant="1" name="SCROLL_SPEED" sid="489843472568655" static="0" type="number">6</variable>
+        <event-block sid="827817533899771">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="599039093485045" type="System" />
+            </conditions>
+            <actions>
+                <action id="0" name="Call function" sid="139637965291683" type="Function">
+                    <param id="0" name="Name">&quot;GenerateLevel&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="718106824547302">
+                    <conditions>
+                        <condition id="-4" name="Trigger once while true" sid="598256106546270" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-41" name="Wait for signal" sid="254093728015111" type="System">
+                            <param id="0" name="Tag">&quot;LevelFinishedGenerating&quot;</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="176646319930578">
+                            <conditions>
+                                <condition id="-14" name="Pick by unique ID" sid="325027061572244" type="Room_Data">
+                                    <param id="0" name="Unique ID">Function.Call(&quot;GetStartingRoomUID&quot;)</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-3" name="Create object" sid="552435729294224" type="System">
+                                    <param id="0" name="Object to create">Player</param>
+                                    <param id="1" name="Layer">&quot;Player&quot;</param>
+                                    <param id="2" name="X">Room_Data.TileToPositionX(1)</param>
+                                    <param id="3" name="Y">Room_Data.TileToPositionY(1)</param>
+                                </action>
+                                <action id="-3" name="Create object" sid="370482517344623" type="System">
+                                    <param id="0" name="Object to create">Camera_Follow</param>
+                                    <param id="1" name="Layer">&quot;Player&quot;</param>
+                                    <param id="2" name="X">0</param>
+                                    <param id="3" name="Y">0</param>
+                                </action>
+                                <action id="-4" name="Set position to another object" sid="584769526659636" type="Camera_Follow">
+                                    <param id="0" name="Object">Player</param>
+                                    <param id="1" name="Image point (optional)">0</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="173852168820271">
+            <conditions>
+                <condition id="2" name="Key is down" sid="369873607215771" type="Keyboard">
+                    <param id="0" name="Key">38</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-2" name="Set Y" sid="641153599124047" type="Camera_Follow">
+                    <param id="0" name="Y">Camera_Follow.Y - SCROLL_SPEED</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="535660613768939">
+            <conditions>
+                <condition id="2" name="Key is down" sid="106731377474334" type="Keyboard">
+                    <param id="0" name="Key">40</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-2" name="Set Y" sid="306783036834266" type="Camera_Follow">
+                    <param id="0" name="Y">Camera_Follow.Y + SCROLL_SPEED</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="479543091037998">
+            <conditions>
+                <condition id="2" name="Key is down" sid="997803786357492" type="Keyboard">
+                    <param id="0" name="Key">37</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-1" name="Set X" sid="398521204290351" type="Camera_Follow">
+                    <param id="0" name="X">Camera_Follow.X - SCROLL_SPEED</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="417104163854023">
+            <conditions>
+                <condition id="2" name="Key is down" sid="791692235759869" type="Keyboard">
+                    <param id="0" name="Key">39</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-1" name="Set X" sid="629621614143693" type="Camera_Follow">
+                    <param id="0" name="X">Camera_Follow.X + SCROLL_SPEED</param>
+                </action>
+            </actions>
+        </event-block>
+    </events>
+</c2eventsheet>

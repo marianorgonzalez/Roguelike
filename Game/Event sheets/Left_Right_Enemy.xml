@@ -3,6 +3,7 @@
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
     <name>Left_Right_Enemy</name>
     <events>
+        <include>TileMovement</include>
         <event-block sid="125918076347120">
             <conditions>
                 <condition id="-18" name="On created" sid="293958730700072" type="Turn" />
@@ -43,19 +44,73 @@
                                 </action>
                             </actions>
                         </event-block>
+                        <event-block sid="277216812302369">
+                            <conditions />
+                            <actions>
+                                <action id="-41" name="Wait for signal" sid="539473853683401" type="System">
+                                    <param id="0" name="Tag">&quot;MovementTickFinished&quot; &amp; Up_Down_Enemy.UID</param>
+                                </action>
+                            </actions>
+                            <sub-events>
+                                <event-block sid="725568333161352">
+                                    <conditions>
+                                        <condition id="-7" name="Compare instance variable" sid="807645835658947" type="Warning">
+                                            <param id="0" name="Instance variable">Enemy_Parent</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">Left_Right_Enemy.UID</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-9" name="Destroy" sid="688716518462225" type="Warning" />
+                                    </actions>
+                                </event-block>
+                                <event-block sid="619737512237599">
+                                    <conditions>
+                                        <condition id="-8" name="Is boolean instance variable set" sid="773152667157207" type="Left_Right_Enemy">
+                                            <param id="0" name="Instance variable">Collided_This_Tick</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-14" name="Toggle boolean" sid="388580600593706" type="Left_Right_Enemy">
+                                            <param id="0" name="Instance variable">Moving_Right</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="249786158572079">
+                                    <conditions />
+                                    <actions>
+                                        <action id="-3" name="Create object" sid="998197501076842" type="System">
+                                            <param id="0" name="Object to create">Warning</param>
+                                            <param id="1" name="Layer">&quot;Warnings&quot;</param>
+                                            <param id="2" name="X">Left_Right_Enemy.X + (Left_Right_Enemy.Moving_Right ? 32 : -32)</param>
+                                            <param id="3" name="Y">Left_Right_Enemy.Y</param>
+                                        </action>
+                                        <action id="-10" name="Set value" sid="156424297105527" type="Warning">
+                                            <param id="0" name="Instance variable">Enemy_Parent</param>
+                                            <param id="1" name="Value">Left_Right_Enemy.UID</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
                     </sub-events>
                 </event-block>
             </sub-events>
         </event-block>
-        <event-block sid="619737512237599">
+        <event-block sid="374178936416206">
             <conditions>
-                <condition id="-8" name="Is boolean instance variable set" sid="773152667157207" type="Left_Right_Enemy">
-                    <param id="0" name="Instance variable">Collided_This_Tick</param>
-                </condition>
+                <condition id="-18" name="On created" sid="533297594824941" type="Left_Right_Enemy" />
             </conditions>
             <actions>
-                <action id="-14" name="Toggle boolean" sid="388580600593706" type="Left_Right_Enemy">
-                    <param id="0" name="Instance variable">Moving_Right</param>
+                <action id="-3" name="Create object" sid="362932408191852" type="System">
+                    <param id="0" name="Object to create">Warning</param>
+                    <param id="1" name="Layer">&quot;Warnings&quot;</param>
+                    <param id="2" name="X">Left_Right_Enemy.X + (Left_Right_Enemy.Moving_Right ? 32 : -32)</param>
+                    <param id="3" name="Y">Left_Right_Enemy.Y</param>
+                </action>
+                <action id="-10" name="Set value" sid="283488367664523" type="Warning">
+                    <param id="0" name="Instance variable">Enemy_Parent</param>
+                    <param id="1" name="Value">Left_Right_Enemy.UID</param>
                 </action>
             </actions>
         </event-block>

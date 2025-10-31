@@ -4,7 +4,7 @@
     <name>Player</name>
     <events>
         <include>TileMovement</include>
-        <event-group description="" sid="232828130543740" title="Movement">
+        <event-group description="" sid="232828130543740" title="Player_Movement">
             <sub-events>
                 <event-block any="1" sid="638816279753903">
                     <conditions>
@@ -75,18 +75,6 @@
         <event-group description="" sid="598558326184031" title="Camera_Follow">
             <sub-events>
                 <variable constant="1" name="CAMERA_FOLLOW_THRESHOLD" sid="145016195090402" static="0" type="number">0.01</variable>
-                <event-block any="1" sid="976881694671425">
-                    <conditions>
-                        <condition id="-2" name="On start of layout" sid="970902499812871" type="System" />
-                        <condition id="-18" name="On created" sid="887754533822687" type="Player" />
-                    </conditions>
-                    <actions>
-                        <action id="-4" name="Set position to another object" sid="463128520125992" type="Camera_Follow">
-                            <param id="0" name="Object">Player</param>
-                            <param id="1" name="Image point (optional)">0</param>
-                        </action>
-                    </actions>
-                </event-block>
                 <event-block sid="741868118774765">
                     <conditions>
                         <condition id="-8" name="Compare two values" sid="986205310880169" type="System">
@@ -112,6 +100,42 @@
                             <param id="1" name="Image point (optional)">0</param>
                         </action>
                     </actions>
+                </event-block>
+            </sub-events>
+        </event-group>
+        <event-group description="" sid="247516733632762" title="Collision_With_Enemies">
+            <sub-events>
+                <event-block sid="735062805876126">
+                    <conditions />
+                    <actions>
+                        <action id="-41" name="Wait for signal" sid="884339923613810" type="System">
+                            <param id="0" name="Tag">&quot;MovementTickFinished&quot; &amp; Player.UID</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="904565038039210">
+                            <conditions>
+                                <condition id="-8" name="Is boolean instance variable set" sid="929526993509627" type="Player">
+                                    <param id="0" name="Instance variable">Collided_This_Tick</param>
+                                </condition>
+                                <condition id="9" name="Is overlapping at offset" sid="464042223363593" type="Player">
+                                    <param id="0" name="Object">Enemy</param>
+                                    <param id="1" name="Offset X">Player.Last_Collision_X - Player.X</param>
+                                    <param id="2" name="Offset Y">Player.Last_Collision_Y - Player.Y</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-12" name="Subtract from" sid="203468091266560" type="Enemy">
+                                    <param id="0" name="Instance variable">Health</param>
+                                    <param id="1" name="Value">Player.Damage</param>
+                                </action>
+                                <action id="0" name="Call function" sid="637609488281762" type="Function">
+                                    <param id="0" name="Name">&quot;OnEnemyHit&quot;</param>
+                                    <param id="1" name="Parameter {n}">Enemy.UID</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
                 </event-block>
             </sub-events>
         </event-group>

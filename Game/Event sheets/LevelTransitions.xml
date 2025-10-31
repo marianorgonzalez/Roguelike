@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>LevelTransitions</name>
+    <events>
+        <event-group description="" sid="209901904052379" title="Level_Transitions">
+            <sub-events>
+                <variable constant="1" name="LEVEL_TRANSITION_TIME" sid="158623560765817" static="0" type="number">1</variable>
+                <variable constant="0" name="Transition_Time_Counter" sid="470434413069184" static="1" type="number">0</variable>
+                <event-block sid="613237589806893">
+                    <conditions>
+                        <condition id="0" name="On function" sid="606151021795170" type="Function">
+                            <param id="0" name="Name">&quot;BlackScreenTransition&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-3" name="Create object" sid="596597656997729" type="System">
+                            <param id="0" name="Object to create">Level_Transition</param>
+                            <param id="1" name="Layer">&quot;Level_Transition&quot;</param>
+                            <param id="2" name="X">ViewportLeft(&quot;Level_Transition&quot;)</param>
+                            <param id="3" name="Y">ViewportTop(&quot;Level_Transition&quot;)</param>
+                        </action>
+                        <action id="-7" name="Set size" sid="132658453661053" type="Level_Transition">
+                            <param id="0" name="Width">WindowWidth * 2</param>
+                            <param id="1" name="Height">0</param>
+                        </action>
+                        <action id="-13" name="Set boolean" sid="791092633404361" type="Level_Transition">
+                            <param id="0" name="Instance variable">Detransitioning</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-13" name="Set boolean" sid="196897911490136" type="Level_Transition">
+                            <param id="0" name="Instance variable">Transitioning</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="435516495252432">
+                    <conditions>
+                        <condition id="-8" name="Is boolean instance variable set" sid="166828521599661" type="Level_Transition">
+                            <param id="0" name="Instance variable">Transitioning</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-6" name="Set height" sid="319168003888426" type="Level_Transition">
+                            <param id="0" name="Height">lerp(0, WindowHeight, Transition_Time_Counter / LEVEL_TRANSITION_TIME)</param>
+                        </action>
+                        <action id="-10" name="Add to" sid="642930124252141" type="System">
+                            <param id="0" name="Variable">Transition_Time_Counter</param>
+                            <param id="1" name="Value">dt</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="154212750089641">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="315004663984564" type="System">
+                                    <param id="0" name="First value">Level_Transition.Height</param>
+                                    <param id="1" name="Comparison">5</param>
+                                    <param id="2" name="Second value">WindowHeight</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-13" name="Set boolean" sid="162515103576700" type="Level_Transition">
+                                    <param id="0" name="Instance variable">Transitioning</param>
+                                    <param id="1" name="Value">0</param>
+                                </action>
+                                <action id="-42" name="Signal" sid="303623110042111" type="System">
+                                    <param id="0" name="Tag">&quot;TransitionFinished&quot;</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="217586266953045" type="System">
+                                    <param id="0" name="Variable">Transition_Time_Counter</param>
+                                    <param id="1" name="Value">0</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="944178513306873">
+                    <conditions>
+                        <condition id="0" name="On function" sid="382151553316019" type="Function">
+                            <param id="0" name="Name">&quot;BlackScreenDetransition&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-13" name="Set boolean" sid="511605606004105" type="Level_Transition">
+                            <param id="0" name="Instance variable">Detransitioning</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="-13" name="Set boolean" sid="155629245537502" type="Level_Transition">
+                            <param id="0" name="Instance variable">Transitioning</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="877315289316862" type="System">
+                            <param id="0" name="Variable">Transition_Time_Counter</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="830292719717921">
+                    <conditions>
+                        <condition id="-8" name="Is boolean instance variable set" sid="442484852701209" type="Level_Transition">
+                            <param id="0" name="Instance variable">Detransitioning</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-6" name="Set height" sid="606095636971932" type="Level_Transition">
+                            <param id="0" name="Height">-lerp(-WindowHeight, 0, Transition_Time_Counter / LEVEL_TRANSITION_TIME)</param>
+                        </action>
+                        <action id="-10" name="Add to" sid="601270574988916" type="System">
+                            <param id="0" name="Variable">Transition_Time_Counter</param>
+                            <param id="1" name="Value">dt</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="961753797524080">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="366881959856108" type="System">
+                                    <param id="0" name="First value">Level_Transition.Height</param>
+                                    <param id="1" name="Comparison">3</param>
+                                    <param id="2" name="Second value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-42" name="Signal" sid="550690478513017" type="System">
+                                    <param id="0" name="Tag">&quot;DetransitionFinished&quot;</param>
+                                </action>
+                                <action id="-13" name="Set boolean" sid="790617285194590" type="Level_Transition">
+                                    <param id="0" name="Instance variable">Transitioning</param>
+                                    <param id="1" name="Value">0</param>
+                                </action>
+                                <action id="-13" name="Set boolean" sid="995569546275043" type="Level_Transition">
+                                    <param id="0" name="Instance variable">Detransitioning</param>
+                                    <param id="1" name="Value">0</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="651231595630821" type="System">
+                                    <param id="0" name="Variable">Transition_Time_Counter</param>
+                                    <param id="1" name="Value">0</param>
+                                </action>
+                                <action id="-9" name="Destroy" sid="579189498021080" type="Level_Transition" />
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-group>
+    </events>
+</c2eventsheet>

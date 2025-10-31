@@ -4,8 +4,8 @@
     <sid>577412324867380</sid>
     <event-sheet>Event sheet 1</event-sheet>
     <size>
-        <width>1708</width>
-        <height>960</height>
+        <width>256</width>
+        <height>256</height>
     </size>
     <margins>
         <horizontal>500</horizontal>
@@ -28,7 +28,40 @@
             <use-render-cells>0</use-render-cells>
             <blend-mode>0</blend-mode>
             <effect-fallback>0</effect-fallback>
-            <instances />
+            <instances>
+                <instance type="Tilemap" uid="7">
+                    <properties>
+                        <initial-visibility>Visible</initial-visibility>
+                        <tile-width>32</tile-width>
+                        <tile-height>32</tile-height>
+                        <tile-x-offset>0</tile-x-offset>
+                        <tile-y-offset>0</tile-y-offset>
+                        <tile-x-spacing>0</tile-x-spacing>
+                        <tile-y-spacing>0</tile-y-spacing>
+                        <seamless-mode>On</seamless-mode>
+                    </properties>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>0</x>
+                        <y>0</y>
+                        <z>0</z>
+                        <width>256</width>
+                        <height>256</height>
+                        <depth>0</depth>
+                        <hotspotX>0</hotspotX>
+                        <hotspotY>0</hotspotY>
+                        <opacity>1</opacity>
+                    </world>
+                    <tilemap-data>
+                        <width>8</width>
+                        <height>8</height>
+                        <max-width>16</max-width>
+                        <max-height>16</max-height>
+                        <data>0,0,0,24,24,0,0,0,17,17,17,17,17,17,17,17,0,-1,-1,-1,-1,-1,-1,0,17,17,17,17,17,17,17,17,0,-1,32,-1,-1,32,-1,0,17,17,17,17,17,17,17,17,24,-1,-1,-1,-1,-1,-1,24,17,17,17,17,17,17,17,17,24,-1,-1,-1,-1,-1,-1,24,17,17,17,17,17,17,17,17,0,-1,32,-1,-1,32,-1,0,17,17,17,17,17,17,17,17,0,-1,-1,-1,-1,-1,-1,0,17,17,17,17,17,17,17,17,0,0,0,24,24,0,0,0,17,17,17,17,17,17,17,17,17,17,-1,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,-1,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,-1,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,-1,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,-1,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,-1,-1,-1,17,17,17,17,17,17,17,17,17,17,17,17,17,-1,-1,-1,17,17,17,-1,17,17,17,17,17,17,17,17</data>
+                    </tilemap-data>
+                </instance>
+            </instances>
             <effects />
         </layer>
     </layers>
