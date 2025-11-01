@@ -12,6 +12,7 @@
     <used-plugins>
         <plugin author="Scirra" id="AJAX" version="1">AJAX</plugin>
         <plugin author="Scirra" id="Arr" version="1">Array</plugin>
+        <plugin author="Scirra" id="Audio" version="1">Audio</plugin>
         <plugin author="Scirra" id="Browser" version="1">Browser</plugin>
         <plugin author="Scirra" id="Dictionary" version="1">Dictionary</plugin>
         <plugin author="Scirra" id="Function" version="1">Function</plugin>
@@ -21,9 +22,11 @@
         <plugin author="Scirra" id="Tilemap" version="1">Tilemap</plugin>
     </used-plugins>
     <used-behaviors>
+        <behavior author="Scirra" id="Bullet" version="1">Bullet</behavior>
         <behavior author="Scirra" id="Fade" version="1">Fade</behavior>
         <behavior author="Scirra" id="LOS" version="1">Line Of Sight</behavior>
         <behavior author="Scirra" id="Pin" version="1">Pin</behavior>
+        <behavior author="Scirra" id="Sin" version="1">Sine</behavior>
         <behavior author="Scirra" id="bound" version="1">Bound to layout</behavior>
         <behavior author="Scirra" id="scrollto" version="1">Scroll To</behavior>
         <behavior author="Scirra" id="shadowcaster" version="1">Shadow Caster</behavior>
@@ -106,6 +109,7 @@
             <container>
                 <type>Player</type>
                 <type>Camera_Follow</type>
+                <type>Player_Visuals</type>
             </container>
             <animation-folder>
                 <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="140057961667447" speed="5">
@@ -174,6 +178,7 @@
             <container>
                 <type>Player</type>
                 <type>Camera_Follow</type>
+                <type>Player_Visuals</type>
             </container>
             <animation-folder>
                 <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="269164879910587" speed="5">
@@ -292,6 +297,144 @@
                 </animation>
             </animation-folder>
         </object-type>
+        <object-type name="Dust_Particle" sid="402623488970005">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="Bullet" sid="357737864067860">
+                    <behavior id="Bullet" />
+                </behavior-type>
+                <behavior-type name="Fade" sid="536012941212627">
+                    <behavior id="Fade" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="568378039152090" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\Descargas Viejas\Proyecto Final\Animations\Polvo\Default\000.png">
+                        <collision-poly>
+                            <point x="0.125" y="0.125" />
+                            <point x="0.5" y="0" />
+                            <point x="0.875" y="0.125" />
+                            <point x="1" y="0.5" />
+                            <point x="0.875" y="0.875" />
+                            <point x="0.5" y="1" />
+                            <point x="0.125" y="0.875" />
+                            <point x="0" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Audio" sid="804338967940757">
+            <plugin id="Audio" />
+        </object-type>
+        <object-type name="Attack_Effect" sid="261009884381952">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="8" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="945210187342240" speed="30">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\FXPack_nyknck\Smoke\FX002\FX002_01.png">
+                        <collision-poly>
+                            <point x="0" y="1" />
+                            <point x="0" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\FXPack_nyknck\Smoke\FX002\FX002_02.png">
+                        <collision-poly>
+                            <point x="0.3125" y="0.5" />
+                            <point x="0.4375" y="0.4375" />
+                            <point x="0.5" y="0.5" />
+                            <point x="0.5" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\FXPack_nyknck\Smoke\FX002\FX002_03.png">
+                        <collision-poly>
+                            <point x="0.53125" y="0.46875" />
+                            <point x="0.375" y="0.5" />
+                            <point x="0.5625" y="0.4375" />
+                            <point x="0.875" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\FXPack_nyknck\Smoke\FX002\FX002_04.png">
+                        <collision-poly>
+                            <point x="0.5" y="0.5" />
+                            <point x="0.46875" y="0.5" />
+                            <point x="0.46875" y="0.46875" />
+                            <point x="0.53125" y="0.46875" />
+                            <point x="1" y="0.5" />
+                            <point x="0.5" y="0.5" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\FXPack_nyknck\Smoke\FX002\FX002_05.png">
+                        <collision-poly>
+                            <point x="0" y="1" />
+                            <point x="0" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\FXPack_nyknck\Smoke\FX002\FX002_06.png">
+                        <collision-poly>
+                            <point x="0.8125" y="0.1875" />
+                            <point x="0.78125" y="0.78125" />
+                            <point x="0.90625" y="0.09375" />
+                            <point x="0.875" y="0.875" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\FXPack_nyknck\Smoke\FX002\FX002_07.png">
+                        <collision-poly>
+                            <point x="0.75" y="0.25" />
+                            <point x="0.75" y="0.75" />
+                            <point x="0.78125" y="0.21875" />
+                            <point x="0.8125" y="0.8125" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\FXPack_nyknck\Smoke\FX002\FX002_08.png">
+                        <collision-poly>
+                            <point x="0" y="1" />
+                            <point x="0" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Player_Visuals" sid="275915061151433">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="Pin" sid="434013247749285">
+                    <behavior id="Pin" />
+                </behavior-type>
+                <behavior-type name="Squash" sid="171631122125844">
+                    <behavior id="Sin" />
+                </behavior-type>
+                <behavior-type name="Stretch" sid="466398167225194">
+                    <behavior id="Sin" />
+                </behavior-type>
+            </behaviors>
+            <container>
+                <type>Player</type>
+                <type>Camera_Follow</type>
+                <type>Player_Visuals</type>
+            </container>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="222947902444595" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\rogues.png">
+                        <image-point name="Feet" x="0.53125" y="0.96875" />
+                        <collision-poly>
+                            <point x="0.34375" y="0.0625" />
+                            <point x="0.84375" y="0.0625" />
+                            <point x="0.84375" y="0.96875" />
+                            <point x="0.84375" y="0.96875" />
+                            <point x="0.84375" y="0.96875" />
+                            <point x="0.84375" y="0.96875" />
+                            <point x="0.21875" y="0.96875" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
     </object-folder>
     <families>
         <family name="TileMovableSprites" plugin-id="Sprite" sid="507460995887860">
@@ -307,6 +450,7 @@
                 <instance-variable name="Moved_This_Tick" sid="508048070512818" type="boolean" />
                 <instance-variable name="Last_Collision_X" sid="318448710491638" type="number" />
                 <instance-variable name="Last_Collision_Y" sid="906473581468541" type="number" />
+                <instance-variable name="Last_Movement_Angle" sid="926995620138265" type="number" />
             </instance-variables>
             <behaviors>
                 <behavior-type name="CollisionRaycast" sid="540402499441687">
@@ -361,8 +505,26 @@
         <global-instance type="Browser" uid="2" />
         <global-instance type="Function" uid="4" />
         <global-instance type="Keyboard" uid="10" />
+        <global-instance type="Audio" uid="34">
+            <properties>
+                <timescale-audio>Off</timescale-audio>
+                <saveload>All</saveload>
+                <play-in-background>No</play-in-background>
+                <positioned-audio></positioned-audio>
+                <panning-model>HRTF</panning-model>
+                <distance-model>Inverse</distance-model>
+                <listener-z-height>600</listener-z-height>
+                <reference-distance>600</reference-distance>
+                <maximum-distance>10000</maximum-distance>
+                <roll-off-factor>1</roll-off-factor>
+            </properties>
+        </global-instance>
     </global-instances>
-    <sounds-folder />
+    <sounds-folder>
+        <file name="Step.ogg" />
+        <file name="Slash_2.m4a" />
+        <file name="Slash_2.ogg" />
+    </sounds-folder>
     <music-folder />
     <files-folder>
         <file-folder name="Icons">

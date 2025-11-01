@@ -31,7 +31,7 @@
             <instances>
                 <instance type="Player" uid="17">
                     <properties>
-                        <initial-visibility>Visible</initial-visibility>
+                        <initial-visibility>Invisible</initial-visibility>
                         <initial-animation>Default</initial-animation>
                         <initial-frame>0</initial-frame>
                         <collisions>Enabled</collisions>
@@ -43,6 +43,7 @@
                         <Moved_This_Tick>false</Moved_This_Tick>
                         <Last_Collision_X>0</Last_Collision_X>
                         <Last_Collision_Y>0</Last_Collision_Y>
+                        <Last_Movement_Angle>0</Last_Movement_Angle>
                         <Damage>1</Damage>
                         <Max_Health>3</Max_Health>
                         <Current_Health>0</Current_Health>
@@ -132,7 +133,8 @@
                         <Moved_This_Tick>false</Moved_This_Tick>
                         <Last_Collision_X>0</Last_Collision_X>
                         <Last_Collision_Y>0</Last_Collision_Y>
-                        <Health>2</Health>
+                        <Last_Movement_Angle>0</Last_Movement_Angle>
+                        <Health>4</Health>
                         <Damage>2</Damage>
                         <Moving_Up>true</Moving_Up>
                     </instance-variables>
@@ -288,6 +290,7 @@
                         <Moved_This_Tick>false</Moved_This_Tick>
                         <Last_Collision_X>0</Last_Collision_X>
                         <Last_Collision_Y>0</Last_Collision_Y>
+                        <Last_Movement_Angle>0</Last_Movement_Angle>
                         <Health>2</Health>
                         <Damage>1</Damage>
                         <Moving_Right>false</Moving_Right>
@@ -351,6 +354,24 @@
             <effects />
         </layer>
         <layer name="Warnings" sid="671093663321795">
+            <initially-visible>1</initially-visible>
+            <background-color>255,255,255</background-color>
+            <transparent>1</transparent>
+            <parallax>
+                <x>1</x>
+                <y>1</y>
+            </parallax>
+            <zoom-rate>1</zoom-rate>
+            <opacity>1</opacity>
+            <force-own-texture>0</force-own-texture>
+            <global>0</global>
+            <use-render-cells>0</use-render-cells>
+            <blend-mode>0</blend-mode>
+            <effect-fallback>0</effect-fallback>
+            <instances />
+            <effects />
+        </layer>
+        <layer name="Particulas" sid="480987050737664">
             <initially-visible>1</initially-visible>
             <background-color>255,255,255</background-color>
             <transparent>1</transparent>

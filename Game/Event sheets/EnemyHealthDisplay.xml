@@ -12,7 +12,7 @@
                 <action id="-3" name="Create object" sid="291817166894435" type="System">
                     <param id="0" name="Object to create">Health_Display</param>
                     <param id="1" name="Layer">&quot;UI&quot;</param>
-                    <param id="2" name="X">Enemy.X - Enemy.Width / 2</param>
+                    <param id="2" name="X">Enemy.X - (16 * Enemy.Health) / 2 </param>
                     <param id="3" name="Y">Enemy.Y  - Enemy.Height</param>
                 </action>
                 <action id="-7" name="Set size" sid="915258488767872" type="Health_Display">

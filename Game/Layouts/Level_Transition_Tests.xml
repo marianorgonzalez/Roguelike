@@ -31,7 +31,7 @@
             <instances>
                 <instance type="Player" uid="11">
                     <properties>
-                        <initial-visibility>Visible</initial-visibility>
+                        <initial-visibility>Invisible</initial-visibility>
                         <initial-animation>Default</initial-animation>
                         <initial-frame>0</initial-frame>
                         <collisions>Enabled</collisions>
@@ -43,6 +43,7 @@
                         <Moved_This_Tick>false</Moved_This_Tick>
                         <Last_Collision_X>0</Last_Collision_X>
                         <Last_Collision_Y>0</Last_Collision_Y>
+                        <Last_Movement_Angle>0</Last_Movement_Angle>
                         <Damage>1</Damage>
                         <Max_Health>3</Max_Health>
                         <Current_Health>0</Current_Health>

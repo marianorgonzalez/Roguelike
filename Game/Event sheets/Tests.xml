@@ -22,5 +22,16 @@
                 </action>
             </actions>
         </event-block>
+        <event-block sid="436275076607963">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="483588134334724" type="System" />
+            </conditions>
+            <actions>
+                <action id="0" name="Call function" sid="438618186028917" type="Function">
+                    <param id="0" name="Name">&quot;DrawPlayerHealthDisplay&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+            </actions>
+        </event-block>
     </events>
 </c2eventsheet>
