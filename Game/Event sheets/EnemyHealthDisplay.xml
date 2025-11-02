@@ -3,7 +3,7 @@
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
     <name>EnemyHealthDisplay</name>
     <events>
-        <variable constant="1" name="HEALTH_DISPLAY_VISIBILITY_DISTANCE" sid="135534940989158" static="0" type="number">128</variable>
+        <variable constant="1" name="HEALTH_DISPLAY_VISIBILITY_DISTANCE" sid="135534940989158" static="0" type="number">32</variable>
         <event-block sid="716754094179037">
             <conditions>
                 <condition id="-18" name="On created" sid="520316947068448" type="Enemy" />
@@ -11,7 +11,7 @@
             <actions>
                 <action id="-3" name="Create object" sid="291817166894435" type="System">
                     <param id="0" name="Object to create">Health_Display</param>
-                    <param id="1" name="Layer">&quot;UI&quot;</param>
+                    <param id="1" name="Layer">Enemy.LayerName</param>
                     <param id="2" name="X">Enemy.X - (16 * Enemy.Health) / 2 </param>
                     <param id="3" name="Y">Enemy.Y  - Enemy.Height</param>
                 </action>

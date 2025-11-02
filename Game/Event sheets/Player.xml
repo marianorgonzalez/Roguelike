@@ -4,6 +4,7 @@
     <name>Player</name>
     <events>
         <include>TileMovement</include>
+        <variable constant="0" name="Invincibility_Turn_Counter" sid="130294643189249" static="0" type="number">0</variable>
         <event-group description="" sid="232828130543740" title="Player_Movement">
             <sub-events>
                 <event-block any="1" sid="279760435471996">
@@ -180,48 +181,96 @@
         <event-group description="" sid="195452968915078" title="Player_Visual_Feedback">
             <sub-events>
                 <variable constant="0" name="DUST_PARTICLE_ANGLE_VARIATION" sid="260080878136236" static="0" type="number">20</variable>
-                <event-block any="1" sid="762323688662726">
+                <event-block sid="601861617631179">
                     <conditions>
-                        <condition id="-18" name="On created" sid="657974436328821" type="Player_Visuals" />
+                        <condition id="-18" name="On created" sid="604279497390303" type="Player_Visuals" />
                     </conditions>
                     <actions>
-                        <action behavior="Pin" id="0" name="Pin to object" sid="349825060666687" type="Player_Visuals">
+                        <action behavior="Pin" id="0" name="Pin to object" sid="832938328067512" type="Player_Visuals">
                             <param id="0" name="Pin to">Player</param>
-                            <param id="1" name="Mode">1</param>
+                            <param id="1" name="Mode">0</param>
                         </action>
                     </actions>
                 </event-block>
-                <event-block sid="389564549169031">
+                <event-block sid="922906395216876">
                     <conditions>
-                        <condition id="-8" name="Compare two values" sid="721921282823023" type="System">
-                            <param id="0" name="First value">Player_Visuals.Squash.CyclePosition</param>
-                            <param id="1" name="Comparison">5</param>
-                            <param id="2" name="Second value">0.5</param>
+                        <condition id="4" name="On finished" sid="153758583745633" type="Attack_Effect">
+                            <param id="0" name="Animation">&quot;Default&quot;</param>
                         </condition>
                     </conditions>
                     <actions>
-                        <action behavior="Squash" id="0" name="Set active" sid="975816244381086" type="Player_Visuals">
-                            <param id="0" name="State">0</param>
+                        <action id="-9" name="Destroy" sid="135127124816168" type="Attack_Effect" />
+                    </actions>
+                </event-block>
+                <event-block sid="866065420991679">
+                    <conditions>
+                        <condition id="-18" name="On created" sid="312783510041000" type="Turn" />
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="612913293022407">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="564486224450885" type="System">
+                                    <param id="0" name="First value">Invincibility_Turn_Counter</param>
+                                    <param id="1" name="Comparison">3</param>
+                                    <param id="2" name="Second value">1</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action behavior="Flash" id="1" name="Stop flashing" sid="381635173504711" type="Player_Visuals" />
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="654477058392468">
+                    <conditions>
+                        <condition id="0" name="On function" sid="183165230694487" type="Function">
+                            <param id="0" name="Name">&quot;OnPlayerHit&quot;</param>
+                        </condition>
+                        <condition id="-7" name="Compare instance variable" sid="683524061817817" type="Player">
+                            <param id="0" name="Instance variable">Current_Health</param>
+                            <param id="1" name="Comparison">4</param>
+                            <param id="2" name="Value">0</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action behavior="Flash" id="0" name="Flash" sid="873560513405648" type="Player_Visuals">
+                            <param id="0" name="&apos;On&apos; time">0.1</param>
+                            <param id="1" name="&apos;Off&apos; time">0.1</param>
+                            <param id="2" name="Duration">9999999</param>
                         </action>
-                        <action behavior="Squash" id="5" name="Set cycle position" sid="891119328412827" type="Player_Visuals">
-                            <param id="0" name="Cycle position">0</param>
+                        <action id="0" name="Play" sid="107206895079729" type="Audio">
+                            <param id="0" name="Audio file">Player_Hurt</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
                         </action>
                     </actions>
                 </event-block>
-                <event-block sid="134511269933492">
+                <event-block sid="363776506153747">
                     <conditions>
-                        <condition id="-8" name="Compare two values" sid="127726102973230" type="System">
-                            <param id="0" name="First value">Player_Visuals.Stretch.CyclePosition</param>
-                            <param id="1" name="Comparison">5</param>
-                            <param id="2" name="Second value">0.5</param>
+                        <condition id="0" name="On function" sid="539362973362605" type="Function">
+                            <param id="0" name="Name">&quot;OnEnemyHit&quot;</param>
                         </condition>
                     </conditions>
                     <actions>
-                        <action behavior="Stretch" id="0" name="Set active" sid="345750647340289" type="Player_Visuals">
-                            <param id="0" name="State">0</param>
+                        <action id="0" name="Play" sid="198233146698023" type="Audio">
+                            <param id="0" name="Audio file">Slash_2</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">5</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
                         </action>
-                        <action behavior="Stretch" id="5" name="Set cycle position" sid="818101414148101" type="Player_Visuals">
-                            <param id="0" name="Cycle position">0</param>
+                        <action id="-3" name="Create object" sid="696035467874286" type="System">
+                            <param id="0" name="Object to create">Attack_Effect</param>
+                            <param id="1" name="Layer">&quot;Particles&quot;</param>
+                            <param id="2" name="X">Player.X</param>
+                            <param id="3" name="Y">Player.Y</param>
+                        </action>
+                        <action id="-8" name="Set angle" sid="179024610389123" type="Attack_Effect">
+                            <param id="0" name="Angle">Player.Last_Movement_Angle</param>
+                        </action>
+                        <action id="-17" name="Move forward" sid="410918052942952" type="Attack_Effect">
+                            <param id="0" name="Distance">16</param>
                         </action>
                     </actions>
                 </event-block>
@@ -240,54 +289,44 @@
                                 </condition>
                             </conditions>
                             <actions>
-                                <action id="0" name="Play" sid="635575271803883" type="Audio">
-                                    <param id="0" name="Audio file">Step</param>
-                                    <param id="2" name="Loop">0</param>
-                                    <param id="3" name="Volume">0</param>
-                                    <param id="1" name="Tag (optional)">&quot;PlayerStep&quot;</param>
-                                </action>
-                                <action behavior="Squash" id="0" name="Set active" sid="647923109990485" type="Player_Visuals">
-                                    <param id="0" name="State">1</param>
-                                </action>
-                                <action behavior="Stretch" id="0" name="Set active" sid="984400879831417" type="Player_Visuals">
-                                    <param id="0" name="State">1</param>
-                                </action>
-                                <action behavior="Squash" id="5" name="Set cycle position" sid="650203399316685" type="Player_Visuals">
-                                    <param id="0" name="Cycle position">0</param>
-                                </action>
-                                <action behavior="Stretch" id="5" name="Set cycle position" sid="970710456679996" type="Player_Visuals">
-                                    <param id="0" name="Cycle position">0</param>
+                                <action id="7" name="Play (by name)" sid="635575271803883" type="Audio">
+                                    <param id="0" name="Folder">0</param>
+                                    <param id="1" name="Audio file name">&quot;Step-0&quot;  &amp; choose(&quot;1&quot;, &quot;2&quot;)</param>
+                                    <param id="3" name="Loop">0</param>
+                                    <param id="4" name="Volume">-10</param>
+                                    <param id="2" name="Tag (optional)">&quot;PlayerStep&quot;</param>
                                 </action>
                             </actions>
                             <sub-events>
-                                <event-block sid="583550643953287">
+                                <event-block any="1" sid="656909139860786">
                                     <conditions>
-                                        <condition id="-7" name="Compare instance variable" sid="590624893087803" type="Player">
+                                        <condition id="-7" name="Compare instance variable" sid="252332689208420" type="Player">
                                             <param id="0" name="Instance variable">Last_Movement_Angle</param>
                                             <param id="1" name="Comparison">0</param>
                                             <param id="2" name="Value">0</param>
                                         </condition>
-                                    </conditions>
-                                    <actions>
-                                        <action id="7" name="Set mirrored" sid="473779907687334" type="Player_Visuals">
-                                            <param id="0" name="State">0</param>
-                                        </action>
-                                    </actions>
-                                </event-block>
-                                <event-block sid="438547200412484">
-                                    <conditions>
-                                        <condition id="-22" name="Else" sid="881235178321943" type="System" />
-                                        <condition id="-7" name="Compare instance variable" sid="144216036961153" type="Player">
+                                        <condition id="-7" name="Compare instance variable" sid="499075846753233" type="Player">
                                             <param id="0" name="Instance variable">Last_Movement_Angle</param>
                                             <param id="1" name="Comparison">0</param>
                                             <param id="2" name="Value">180</param>
                                         </condition>
                                     </conditions>
-                                    <actions>
-                                        <action id="7" name="Set mirrored" sid="262461176617204" type="Player_Visuals">
-                                            <param id="0" name="State">1</param>
-                                        </action>
-                                    </actions>
+                                    <actions />
+                                </event-block>
+                                <event-block any="1" sid="170832277077017">
+                                    <conditions>
+                                        <condition id="-7" name="Compare instance variable" sid="109863810720272" type="Player">
+                                            <param id="0" name="Instance variable">Last_Movement_Angle</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">-90</param>
+                                        </condition>
+                                        <condition id="-7" name="Compare instance variable" sid="562918021345009" type="Player">
+                                            <param id="0" name="Instance variable">Last_Movement_Angle</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">90</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions />
                                 </event-block>
                                 <event-block sid="315029228947733">
                                     <conditions>
@@ -298,7 +337,7 @@
                                     <actions>
                                         <action id="0" name="Spawn another object" sid="473506361362452" type="Player_Visuals">
                                             <param id="0" name="Object">Dust_Particle</param>
-                                            <param id="1" name="Layer">&quot;Particulas&quot;</param>
+                                            <param id="1" name="Layer">&quot;Particles&quot;</param>
                                             <param id="2" name="Image point">&quot;Feet&quot;</param>
                                         </action>
                                         <action id="-8" name="Set angle" sid="607344307029880" type="Dust_Particle">
@@ -311,44 +350,97 @@
                                 </event-block>
                             </sub-events>
                         </event-block>
-                        <event-block sid="363776506153747">
+                        <event-block sid="712840826429547">
                             <conditions>
-                                <condition id="0" name="On function" sid="539362973362605" type="Function">
-                                    <param id="0" name="Name">&quot;OnEnemyHit&quot;</param>
+                                <condition id="-8" name="Is boolean instance variable set" sid="274946480637343" type="Player">
+                                    <param id="0" name="Instance variable">Collided_This_Tick</param>
                                 </condition>
-                                <condition id="-14" name="Pick by unique ID" sid="559339837122944" type="Enemy">
-                                    <param id="0" name="Unique ID">Function.Param(0)</param>
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="874969393187396">
+                                    <conditions>
+                                        <condition id="9" name="Is overlapping at offset" sid="448703048213125" type="Player">
+                                            <param id="0" name="Object">32xSolid</param>
+                                            <param id="1" name="Offset X">Player.Last_Collision_X - Player.X</param>
+                                            <param id="2" name="Offset Y">Player.Last_Collision_Y - Player.Y</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="0" name="Play" sid="846388401139401" type="Audio">
+                                            <param id="0" name="Audio file">Wall_Hit</param>
+                                            <param id="2" name="Loop">0</param>
+                                            <param id="3" name="Volume">0</param>
+                                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-group>
+        <event-group description="" sid="495433728446658" title="Player_Invincibility_After_Taking_Damage">
+            <sub-events>
+                <event-block sid="366520735884499">
+                    <conditions>
+                        <condition id="0" name="On function" sid="577731060794255" type="Function">
+                            <param id="0" name="Name">&quot;OnPlayerHit&quot;</param>
+                        </condition>
+                        <condition id="-7" name="Compare instance variable" sid="145719420165402" type="Player">
+                            <param id="0" name="Instance variable">Current_Health</param>
+                            <param id="1" name="Comparison">4</param>
+                            <param id="2" name="Value">0</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action behavior="Flash" id="0" name="Flash" sid="777189591075745" type="Player_Visuals">
+                            <param id="0" name="&apos;On&apos; time">0.1</param>
+                            <param id="1" name="&apos;Off&apos; time">0.1</param>
+                            <param id="2" name="Duration">9999999</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="251677872076248" type="System">
+                            <param id="0" name="Variable">Invincibility_Turn_Counter</param>
+                            <param id="1" name="Value">Player.Invincibility_Turns</param>
+                        </action>
+                        <action id="-13" name="Set boolean" sid="668160584495322" type="Player">
+                            <param id="0" name="Instance variable">Is_Invincible</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="342437814096713">
+                    <conditions>
+                        <condition id="-18" name="On created" sid="932693663050116" type="Turn" />
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="735706224405422">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="584428190623637" type="System">
+                                    <param id="0" name="First value">Invincibility_Turn_Counter</param>
+                                    <param id="1" name="Comparison">4</param>
+                                    <param id="2" name="Second value">1</param>
                                 </condition>
                             </conditions>
                             <actions>
-                                <action id="-3" name="Create object" sid="894608941912479" type="System">
-                                    <param id="0" name="Object to create">Attack_Effect</param>
-                                    <param id="1" name="Layer">&quot;Particulas&quot;</param>
-                                    <param id="2" name="X">Enemy.X</param>
-                                    <param id="3" name="Y">Enemy.Y</param>
-                                </action>
-                                <action id="-8" name="Set angle" sid="414320513823278" type="Attack_Effect">
-                                    <param id="0" name="Angle">angle(Player.X, Player.Y, Enemy.X, Enemy.Y)</param>
-                                </action>
-                                <action id="-17" name="Move forward" sid="609157565985095" type="Attack_Effect">
-                                    <param id="0" name="Distance">-16</param>
-                                </action>
-                                <action id="0" name="Play" sid="198233146698023" type="Audio">
-                                    <param id="0" name="Audio file">Slash_2</param>
-                                    <param id="2" name="Loop">0</param>
-                                    <param id="3" name="Volume">0</param>
-                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                <action id="-11" name="Subtract from" sid="527946429373848" type="System">
+                                    <param id="0" name="Variable">Invincibility_Turn_Counter</param>
+                                    <param id="1" name="Value">1</param>
                                 </action>
                             </actions>
                         </event-block>
-                        <event-block sid="922906395216876">
+                        <event-block sid="542540807297027">
                             <conditions>
-                                <condition id="4" name="On finished" sid="153758583745633" type="Attack_Effect">
-                                    <param id="0" name="Animation">&quot;Default&quot;</param>
-                                </condition>
+                                <condition id="-22" name="Else" sid="873492776835394" type="System" />
                             </conditions>
                             <actions>
-                                <action id="-9" name="Destroy" sid="135127124816168" type="Attack_Effect" />
+                                <action id="-13" name="Set boolean" sid="193205019279551" type="Player">
+                                    <param id="0" name="Instance variable">Is_Invincible</param>
+                                    <param id="1" name="Value">0</param>
+                                </action>
+                                <action behavior="Flash" id="1" name="Stop flashing" sid="714325319532438" type="Player_Visuals" />
                             </actions>
                         </event-block>
                     </sub-events>

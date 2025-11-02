@@ -44,9 +44,13 @@
                         <Last_Collision_X>0</Last_Collision_X>
                         <Last_Collision_Y>0</Last_Collision_Y>
                         <Last_Movement_Angle>0</Last_Movement_Angle>
+                        <Is_Mirrored>false</Is_Mirrored>
+                        <Squash_And_Stretch_Magnitude>2</Squash_And_Stretch_Magnitude>
                         <Damage>1</Damage>
                         <Max_Health>3</Max_Health>
                         <Current_Health>0</Current_Health>
+                        <Invincibility_Turns>3</Invincibility_Turns>
+                        <Is_Invincible>false</Is_Invincible>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="CollisionRaycast">

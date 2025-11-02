@@ -32,38 +32,28 @@
                                     <sub-events>
                                         <event-block sid="809090133964130">
                                             <conditions>
-                                                <condition id="-14" name="Pick by unique ID" sid="416598751400661" type="TileMovableSprites">
-                                                    <param id="0" name="Unique ID">Enemy.UID</param>
+                                                <condition id="-8" name="Is boolean instance variable set" sid="913526945333646" type="TileMovableSprites">
+                                                    <param id="0" name="Instance variable">Collided_This_Tick</param>
+                                                </condition>
+                                                <condition id="9" name="Is overlapping at offset" sid="642730073493972" type="Enemy">
+                                                    <param id="0" name="Object">Player</param>
+                                                    <param id="1" name="Offset X">TileMovableSprites.Last_Collision_X - Enemy.X</param>
+                                                    <param id="2" name="Offset Y">TileMovableSprites.Last_Collision_Y - Enemy.Y</param>
+                                                </condition>
+                                                <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="963667799328497" type="Player">
+                                                    <param id="0" name="Instance variable">Is_Invincible</param>
                                                 </condition>
                                             </conditions>
-                                            <actions />
-                                            <sub-events>
-                                                <event-block sid="350829420347716">
-                                                    <conditions>
-                                                        <condition id="-8" name="Is boolean instance variable set" sid="756102557434585" type="TileMovableSprites">
-                                                            <param id="0" name="Instance variable">Collided_This_Tick</param>
-                                                        </condition>
-                                                    </conditions>
-                                                    <actions />
-                                                    <sub-events>
-                                                        <event-block sid="588121999357899">
-                                                            <conditions>
-                                                                <condition id="9" name="Is overlapping at offset" sid="568542163448978" type="Enemy">
-                                                                    <param id="0" name="Object">Player</param>
-                                                                    <param id="1" name="Offset X">TileMovableSprites.Last_Collision_X - Enemy.X</param>
-                                                                    <param id="2" name="Offset Y">TileMovableSprites.Last_Collision_Y - Enemy.Y</param>
-                                                                </condition>
-                                                            </conditions>
-                                                            <actions>
-                                                                <action id="-12" name="Subtract from" sid="389559569989718" type="Player">
-                                                                    <param id="0" name="Instance variable">Current_Health</param>
-                                                                    <param id="1" name="Value">Enemy.Damage</param>
-                                                                </action>
-                                                            </actions>
-                                                        </event-block>
-                                                    </sub-events>
-                                                </event-block>
-                                            </sub-events>
+                                            <actions>
+                                                <action id="-12" name="Subtract from" sid="713116576948773" type="Player">
+                                                    <param id="0" name="Instance variable">Current_Health</param>
+                                                    <param id="1" name="Value">Enemy.Damage</param>
+                                                </action>
+                                                <action id="0" name="Call function" sid="223733436873616" type="Function">
+                                                    <param id="0" name="Name">&quot;OnPlayerHit&quot;</param>
+                                                    <param id="1" name="Parameter {n}"></param>
+                                                </action>
+                                            </actions>
                                         </event-block>
                                     </sub-events>
                                 </event-group>
@@ -77,7 +67,14 @@
             <conditions>
                 <condition id="-19" name="On destroyed" sid="696532355206954" type="Enemy" />
             </conditions>
-            <actions />
+            <actions>
+                <action id="0" name="Play" sid="862704387925385" type="Audio">
+                    <param id="0" name="Audio file">Enemy_Killed</param>
+                    <param id="2" name="Loop">0</param>
+                    <param id="3" name="Volume">0</param>
+                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                </action>
+            </actions>
             <sub-events>
                 <event-block sid="704454288595290">
                     <conditions>

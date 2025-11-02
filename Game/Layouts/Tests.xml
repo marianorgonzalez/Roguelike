@@ -44,9 +44,13 @@
                         <Last_Collision_X>0</Last_Collision_X>
                         <Last_Collision_Y>0</Last_Collision_Y>
                         <Last_Movement_Angle>0</Last_Movement_Angle>
+                        <Is_Mirrored>false</Is_Mirrored>
+                        <Squash_And_Stretch_Magnitude>2</Squash_And_Stretch_Magnitude>
                         <Damage>1</Damage>
                         <Max_Health>3</Max_Health>
                         <Current_Health>0</Current_Health>
+                        <Invincibility_Turns>3</Invincibility_Turns>
+                        <Is_Invincible>false</Is_Invincible>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="CollisionRaycast">
@@ -96,13 +100,6 @@
                                 <initial-state>Enabled</initial-state>
                             </properties>
                         </behavior-instance>
-                        <behavior-instance type="ShadowCaster">
-                            <properties>
-                                <initial-state>Enabled</initial-state>
-                                <height>100</height>
-                                <tag></tag>
-                            </properties>
-                        </behavior-instance>
                     </behavior-instances>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
@@ -134,8 +131,11 @@
                         <Last_Collision_X>0</Last_Collision_X>
                         <Last_Collision_Y>0</Last_Collision_Y>
                         <Last_Movement_Angle>0</Last_Movement_Angle>
-                        <Health>4</Health>
-                        <Damage>2</Damage>
+                        <Is_Mirrored>false</Is_Mirrored>
+                        <Squash_And_Stretch_Magnitude>2</Squash_And_Stretch_Magnitude>
+                        <Health>2</Health>
+                        <Damage>1</Damage>
+                        <Magnitude>2</Magnitude>
                         <Moving_Up>true</Moving_Up>
                     </instance-variables>
                     <behavior-instances>
@@ -150,6 +150,32 @@
                         <behavior-instance type="Solid">
                             <properties>
                                 <initial-state>Enabled</initial-state>
+                            </properties>
+                        </behavior-instance>
+                        <behavior-instance type="Squash">
+                            <properties>
+                                <active-on-start>No</active-on-start>
+                                <movement>Width</movement>
+                                <wave>Sine</wave>
+                                <period>0.6</period>
+                                <period-random>0</period-random>
+                                <period-offset>0</period-offset>
+                                <period-offset-random>0</period-offset-random>
+                                <magnitude>50</magnitude>
+                                <magnitude-random>0</magnitude-random>
+                            </properties>
+                        </behavior-instance>
+                        <behavior-instance type="Stretch">
+                            <properties>
+                                <active-on-start>No</active-on-start>
+                                <movement>Height</movement>
+                                <wave>Sine</wave>
+                                <period>0.6</period>
+                                <period-random>0</period-random>
+                                <period-offset>0</period-offset>
+                                <period-offset-random>0</period-offset-random>
+                                <magnitude>50</magnitude>
+                                <magnitude-random>0</magnitude-random>
                             </properties>
                         </behavior-instance>
                     </behavior-instances>
@@ -181,13 +207,6 @@
                                 <initial-state>Enabled</initial-state>
                             </properties>
                         </behavior-instance>
-                        <behavior-instance type="ShadowCaster">
-                            <properties>
-                                <initial-state>Enabled</initial-state>
-                                <height>100</height>
-                                <tag></tag>
-                            </properties>
-                        </behavior-instance>
                     </behavior-instances>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
@@ -217,13 +236,6 @@
                                 <initial-state>Enabled</initial-state>
                             </properties>
                         </behavior-instance>
-                        <behavior-instance type="ShadowCaster">
-                            <properties>
-                                <initial-state>Enabled</initial-state>
-                                <height>100</height>
-                                <tag></tag>
-                            </properties>
-                        </behavior-instance>
                     </behavior-instances>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
@@ -251,13 +263,6 @@
                         <behavior-instance type="Solid">
                             <properties>
                                 <initial-state>Enabled</initial-state>
-                            </properties>
-                        </behavior-instance>
-                        <behavior-instance type="ShadowCaster">
-                            <properties>
-                                <initial-state>Enabled</initial-state>
-                                <height>100</height>
-                                <tag></tag>
                             </properties>
                         </behavior-instance>
                     </behavior-instances>
@@ -291,8 +296,11 @@
                         <Last_Collision_X>0</Last_Collision_X>
                         <Last_Collision_Y>0</Last_Collision_Y>
                         <Last_Movement_Angle>0</Last_Movement_Angle>
+                        <Is_Mirrored>false</Is_Mirrored>
+                        <Squash_And_Stretch_Magnitude>2</Squash_And_Stretch_Magnitude>
                         <Health>2</Health>
                         <Damage>1</Damage>
+                        <Magnitude>2</Magnitude>
                         <Moving_Right>false</Moving_Right>
                     </instance-variables>
                     <behavior-instances>
@@ -307,6 +315,32 @@
                         <behavior-instance type="Solid">
                             <properties>
                                 <initial-state>Enabled</initial-state>
+                            </properties>
+                        </behavior-instance>
+                        <behavior-instance type="Squash">
+                            <properties>
+                                <active-on-start>No</active-on-start>
+                                <movement>Width</movement>
+                                <wave>Sine</wave>
+                                <period>0.6</period>
+                                <period-random>0</period-random>
+                                <period-offset>0</period-offset>
+                                <period-offset-random>0</period-offset-random>
+                                <magnitude>50</magnitude>
+                                <magnitude-random>0</magnitude-random>
+                            </properties>
+                        </behavior-instance>
+                        <behavior-instance type="Stretch">
+                            <properties>
+                                <active-on-start>No</active-on-start>
+                                <movement>Height</movement>
+                                <wave>Sine</wave>
+                                <period>0.6</period>
+                                <period-random>0</period-random>
+                                <period-offset>0</period-offset>
+                                <period-offset-random>0</period-offset-random>
+                                <magnitude>50</magnitude>
+                                <magnitude-random>0</magnitude-random>
                             </properties>
                         </behavior-instance>
                     </behavior-instances>
@@ -371,7 +405,7 @@
             <instances />
             <effects />
         </layer>
-        <layer name="Particulas" sid="480987050737664">
+        <layer name="Particles" sid="480987050737664">
             <initially-visible>1</initially-visible>
             <background-color>255,255,255</background-color>
             <transparent>1</transparent>

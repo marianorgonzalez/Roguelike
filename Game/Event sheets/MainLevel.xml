@@ -3,25 +3,26 @@
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
     <name>MainLevel</name>
     <events>
+        <include>GlobalBehaviours</include>
         <include>PlayerHealthDisplay</include>
         <include>EnemyHealthDisplay</include>
         <include>LevelTransitions</include>
         <include>EnemyGlobal</include>
         <include>Player</include>
         <include>LevelGeneration</include>
-        <variable constant="0" name="Current_Level" sid="919710908364956" static="0" type="number">1</variable>
+        <variable constant="0" name="Current_Floor" sid="919710908364956" static="0" type="number">1</variable>
         <event-block sid="917738057365739">
             <conditions>
                 <condition id="-2" name="On start of layout" sid="266118144248079" type="System" />
             </conditions>
             <actions>
                 <action id="-3" name="Create object" sid="674919429362384" type="System">
-                    <param id="0" name="Object to create">Level_Transition</param>
+                    <param id="0" name="Object to create">Floor_Transition</param>
                     <param id="1" name="Layer">&quot;Level_Transition&quot;</param>
                     <param id="2" name="X">ViewportLeft(&quot;Level_Transition&quot;)</param>
                     <param id="3" name="Y">ViewportTop(&quot;Level_Transition&quot;)</param>
                 </action>
-                <action id="-7" name="Set size" sid="945581933051440" type="Level_Transition">
+                <action id="-7" name="Set size" sid="945581933051440" type="Floor_Transition">
                     <param id="0" name="Width">WindowWidth * 2</param>
                     <param id="1" name="Height">WindowHeight</param>
                 </action>
@@ -45,9 +46,6 @@
                 </action>
                 <action id="-41" name="Wait for signal" sid="665629435058817" type="System">
                     <param id="0" name="Tag">&quot;DetransitionFinished&quot;</param>
-                </action>
-                <action id="0" name="Alert" sid="186335929898086" type="Browser">
-                    <param id="0" name="Message">&quot;Level &quot; &amp; Current_Level</param>
                 </action>
                 <action id="-16" name="Wait" sid="538696835467484" type="System">
                     <param id="0" name="Seconds">0</param>
@@ -122,7 +120,7 @@
                     <param id="0" name="Tag">&quot;TransitionFinished&quot;</param>
                 </action>
                 <action id="-10" name="Add to" sid="226427722673778" type="System">
-                    <param id="0" name="Variable">Current_Level</param>
+                    <param id="0" name="Variable">Current_Floor</param>
                     <param id="1" name="Value">1</param>
                 </action>
                 <action id="0" name="Call function" sid="181016238696200" type="Function">
@@ -144,7 +142,7 @@
                     <param id="1" name="State">1</param>
                 </action>
                 <action id="0" name="Alert" sid="444111884694914" type="Browser">
-                    <param id="0" name="Message">&quot;Level &quot; &amp; Current_Level</param>
+                    <param id="0" name="Message">&quot;Level &quot; &amp; Current_Floor</param>
                 </action>
             </actions>
         </event-block>
