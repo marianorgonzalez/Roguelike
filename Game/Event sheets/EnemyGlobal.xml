@@ -3,6 +3,7 @@
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
     <name>EnemyGlobal</name>
     <events>
+        <include>Archer_Enemy</include>
         <include>TileMovement</include>
         <include>Left_Right_Enemy</include>
         <include>Up_Down_Enemy</include>
