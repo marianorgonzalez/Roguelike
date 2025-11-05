@@ -69,16 +69,7 @@
                 </instance-variables>
                 <animation-folder>
                     <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="288292283630062" speed="5">
-                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\monsters.png">
-                            <collision-poly>
-                                <point x="0.21875" y="0.0625" />
-                                <point x="0.875" y="0.9375" />
-                                <point x="0.875" y="0.9375" />
-                                <point x="0.875" y="0.9375" />
-                                <point x="0.34375" y="0.9375" />
-                                <point x="0.59375" y="0.9375" />
-                            </collision-poly>
-                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\monsters.png" />
                     </animation>
                 </animation-folder>
             </object-type>
@@ -89,16 +80,7 @@
                 </instance-variables>
                 <animation-folder>
                     <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="766779039834755" speed="5">
-                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\monsters.png">
-                            <collision-poly>
-                                <point x="0.09375" y="0.0625" />
-                                <point x="0.90625" y="0.96875" />
-                                <point x="0.90625" y="0.96875" />
-                                <point x="0.90625" y="0.96875" />
-                                <point x="0.09375" y="0.96875" />
-                                <point x="0.09375" y="0.96875" />
-                            </collision-poly>
-                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\monsters.png" />
                     </animation>
                 </animation-folder>
             </object-type>
@@ -106,6 +88,11 @@
                 <plugin id="Sprite" />
                 <instance-variables>
                     <instance-variable name="Is_Aiming" sid="420574268726127" type="boolean" />
+                    <instance-variable name="CoolDown_Turns" sid="970843930055573" type="number" />
+                    <instance-variable name="Turn_Timer" sid="587209105109143" type="number" />
+                    <instance-variable name="Angle_Of_Enemy_To_Player" sid="243839096884755" type="number" />
+                    <instance-variable name="Closest_Multiple_Of_90" sid="634043694270819" type="number" />
+                    <instance-variable name="Range" sid="521642979458168" type="number" />
                 </instance-variables>
                 <behaviors>
                     <behavior-type name="Vision" sid="361740373621998">
@@ -114,14 +101,35 @@
                 </behaviors>
                 <animation-folder>
                     <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="358748353154527" speed="5">
-                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\monsters.png">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\monsters.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Pursuer_Enemy" sid="313671843328146">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="Is_Aiming" sid="549387530164325" type="boolean" />
+                    <instance-variable name="CoolDown_Turns" sid="817584532160565" type="number" />
+                    <instance-variable name="Turn_Timer" sid="373524379079259" type="number" />
+                    <instance-variable name="Angle_Of_Enemy_To_Player" sid="368374028783951" type="number" />
+                    <instance-variable name="Closest_Multiple_Of_90" sid="387319232513665" type="number" />
+                    <instance-variable name="Range" sid="826403614243240" type="number" />
+                </instance-variables>
+                <behaviors>
+                    <behavior-type name="Vision" sid="937519334615476">
+                        <behavior id="LOS" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="956364217452889" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Alumno\Downloads\32rogues\monsters.png">
                             <collision-poly>
-                                <point x="0.15625" y="0.03125" />
-                                <point x="0.84375" y="1" />
-                                <point x="0.84375" y="1" />
-                                <point x="0.84375" y="1" />
-                                <point x="0.15625" y="1" />
-                                <point x="0.15625" y="1" />
+                                <point x="0.03125" y="0" />
+                                <point x="1" y="1" />
+                                <point x="1" y="1" />
+                                <point x="1" y="1" />
+                                <point x="0.03125" y="1" />
+                                <point x="0.03125" y="1" />
                             </collision-poly>
                         </frame>
                     </animation>
@@ -157,7 +165,17 @@
                     <plugin id="Sprite" />
                     <animation-folder>
                         <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="803507725945438" speed="5">
-                            <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                            <frame duration="1" hotspotX="1.44118" hotspotY="-3.5" original-source="C:\Users\Alumno\Downloads\32rogues\tiles.png">
+                                <collision-poly>
+                                    <point x="0" y="0" />
+                                    <point x="0.970588" y="0.0357143" />
+                                    <point x="0" y="0" />
+                                    <point x="0" y="0" />
+                                    <point x="0.970588" y="1" />
+                                    <point x="0.970588" y="1" />
+                                    <point x="0" y="1" />
+                                </collision-poly>
+                            </frame>
                         </animation>
                     </animation-folder>
                 </object-type>
@@ -194,6 +212,9 @@
                     <plugin id="Tilemap" />
                     <texture original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\tiles.png" />
                     <tiles />
+                </object-type>
+                <object-type global="1" name="PossibleEnemyPositions" sid="941593740087715">
+                    <plugin id="Arr" />
                 </object-type>
             </object-folder>
             <object-type name="32xSolid" sid="297248500298988">
@@ -320,6 +341,7 @@
                     <instance-variable name="Current_Health" sid="922305180814983" type="number" />
                     <instance-variable name="Invincibility_Turns" sid="754472553804217" type="number" />
                     <instance-variable name="Is_Invincible" sid="245693613350192" type="boolean" />
+                    <instance-variable name="Accepts_Input" sid="562828567781608" type="number" />
                 </instance-variables>
                 <behaviors>
                     <behavior-type name="BoundToLayout" sid="686772377767337">
@@ -452,7 +474,7 @@
                         <behavior id="Bullet" />
                     </behavior-type>
                 </behaviors>
-                <texture original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\tiles.png" />
+                <texture original-source="C:\Users\Alumno\Downloads\32rogues\tiles.png" />
             </object-type>
             <object-type name="Button" sid="994274622671308">
                 <plugin id="Sprite" />
@@ -557,6 +579,7 @@
                 <member>Archer_Enemy</member>
                 <member>Left_Right_Enemy</member>
                 <member>Player</member>
+                <member>Pursuer_Enemy</member>
                 <member>Up_Down_Enemy</member>
             </members>
             <instance-variables>
@@ -580,6 +603,7 @@
             <members>
                 <member>Archer_Enemy</member>
                 <member>Left_Right_Enemy</member>
+                <member>Pursuer_Enemy</member>
                 <member>Up_Down_Enemy</member>
             </members>
             <instance-variables>
@@ -594,8 +618,10 @@
         </family>
         <family name="SquashAndStretch" plugin-id="Sprite" sid="719748927984616">
             <members>
+                <member>Archer_Enemy</member>
                 <member>Left_Right_Enemy</member>
                 <member>Player_Visuals</member>
+                <member>Pursuer_Enemy</member>
                 <member>Up_Down_Enemy</member>
             </members>
             <instance-variables>
@@ -625,6 +651,7 @@
             <event-sheet>Left_Right_Enemy.xml</event-sheet>
             <event-sheet>Up_Down_Enemy.xml</event-sheet>
             <event-sheet>Archer_Enemy.xml</event-sheet>
+            <event-sheet>Pursuer_Enemy.xml</event-sheet>
         </event-folder>
         <event-folder name="Tests">
             <event-sheet>Tests.xml</event-sheet>
@@ -639,7 +666,7 @@
         <event-sheet>LevelTransitions.xml</event-sheet>
         <event-sheet>EnemyHealthDisplay.xml</event-sheet>
         <event-sheet>PlayerHealthDisplay.xml</event-sheet>
-        <event-sheet>Main_Menu.xml</event-sheet>
+        <event-sheet>MainMenu.xml</event-sheet>
         <event-sheet>GlobalBehaviours.xml</event-sheet>
     </event-folder>
     <global-instances>

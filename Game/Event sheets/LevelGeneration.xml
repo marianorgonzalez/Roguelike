@@ -403,7 +403,12 @@
                                             <param id="2" name="End index">Room_Data.Height / 32 - 1</param>
                                         </condition>
                                     </conditions>
-                                    <actions />
+                                    <actions>
+                                        <action id="0" name="Call function" sid="465930047326061" type="Function">
+                                            <param id="0" name="Name">&quot;PlaceFloorTile&quot;</param>
+                                            <param id="1" name="Parameter {n}">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;)){###}Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
+                                        </action>
+                                    </actions>
                                     <sub-events>
                                         <event-block sid="920198905336983">
                                             <conditions>
@@ -414,12 +419,7 @@
                                                     <param id="3" name="Tile">-1</param>
                                                 </condition>
                                             </conditions>
-                                            <actions>
-                                                <action id="0" name="Call function" sid="326182135076210" type="Function">
-                                                    <param id="0" name="Name">&quot;PlaceFloorTile&quot;</param>
-                                                    <param id="1" name="Parameter {n}">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;)){###}Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
-                                                </action>
-                                            </actions>
+                                            <actions />
                                         </event-block>
                                         <event-block sid="860947687405242">
                                             <conditions>
@@ -451,9 +451,10 @@
                                                     <param id="0" name="Name">&quot;PlaceEnemyTile&quot;</param>
                                                     <param id="1" name="Parameter {n}">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;)){###}Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
                                                 </action>
-                                                <action id="0" name="Call function" sid="496659168421985" type="Function">
-                                                    <param id="0" name="Name">&quot;PlaceFloorTile&quot;</param>
-                                                    <param id="1" name="Parameter {n}">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;)){###}Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
+                                                <action id="5" name="Push" sid="265435987288231" type="PossibleEnemyPositions">
+                                                    <param id="0" name="Where">0</param>
+                                                    <param id="1" name="Value">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;)) &amp; &quot;,&quot; &amp; Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
+                                                    <param id="2" name="Axis">0</param>
                                                 </action>
                                             </actions>
                                         </event-block>
@@ -471,10 +472,6 @@
                                                     <param id="0" name="Name">&quot;PlaceObjectTile&quot;</param>
                                                     <param id="1" name="Parameter {n}">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;)){###}Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
                                                 </action>
-                                                <action id="0" name="Call function" sid="582391535714282" type="Function">
-                                                    <param id="0" name="Name">&quot;PlaceFloorTile&quot;</param>
-                                                    <param id="1" name="Parameter {n}">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;)){###}Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
-                                                </action>
                                             </actions>
                                         </event-block>
                                         <event-block sid="454672359848571">
@@ -486,12 +483,7 @@
                                                     <param id="3" name="Tile">24</param>
                                                 </condition>
                                             </conditions>
-                                            <actions>
-                                                <action id="0" name="Call function" sid="328585642147526" type="Function">
-                                                    <param id="0" name="Name">&quot;PlaceFloorTile&quot;</param>
-                                                    <param id="1" name="Parameter {n}">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;)){###}Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
-                                                </action>
-                                            </actions>
+                                            <actions />
                                             <sub-events>
                                                 <event-block sid="391604323743271">
                                                     <conditions>
@@ -602,10 +594,6 @@
                                                     <param id="1" name="Value">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;)) &amp; &quot;,&quot; &amp; Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
                                                     <param id="2" name="Axis">0</param>
                                                 </action>
-                                                <action id="0" name="Call function" sid="477035727435216" type="Function">
-                                                    <param id="0" name="Name">&quot;PlaceFloorTile&quot;</param>
-                                                    <param id="1" name="Parameter {n}">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;)){###}Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
-                                                </action>
                                             </actions>
                                         </event-block>
                                         <event-block sid="525359462549578">
@@ -622,10 +610,6 @@
                                                     <param id="0" name="Where">0</param>
                                                     <param id="1" name="Value">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;)) &amp; &quot;,&quot; &amp; Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
                                                     <param id="2" name="Axis">0</param>
-                                                </action>
-                                                <action id="0" name="Call function" sid="722363200338943" type="Function">
-                                                    <param id="0" name="Name">&quot;PlaceFloorTile&quot;</param>
-                                                    <param id="1" name="Parameter {n}">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;)){###}Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
                                                 </action>
                                             </actions>
                                         </event-block>
@@ -731,7 +715,7 @@
                     <actions>
                         <action id="-3" name="Create object" sid="158120739962830" type="System">
                             <param id="0" name="Object to create">Enemy</param>
-                            <param id="1" name="Layer">&quot;Player&quot;</param>
+                            <param id="1" name="Layer">&quot;Enemy&quot;</param>
                             <param id="2" name="X">Function.Param(0)</param>
                             <param id="3" name="Y">Function.Param(1)</param>
                         </action>

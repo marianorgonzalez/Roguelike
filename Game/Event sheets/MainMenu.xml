@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <c2eventsheet>
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
-    <name>Main_Menu</name>
+    <name>MainMenu</name>
     <events>
         <event-block sid="706839253364465">
             <conditions>
@@ -46,7 +46,11 @@
                             <param id="2" name="Value">&quot;Start&quot;</param>
                         </condition>
                     </conditions>
-                    <actions />
+                    <actions>
+                        <action id="-2" name="Go to layout" sid="184518826838597" type="System">
+                            <param id="0" name="Layout">Main Level</param>
+                        </action>
+                    </actions>
                 </event-block>
                 <event-block sid="421694047238597">
                     <conditions>

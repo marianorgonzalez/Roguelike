@@ -2,7 +2,7 @@
 <c2layout>
     <name>Main_Menu</name>
     <sid>925171628039262</sid>
-    <event-sheet>Main_Menu</event-sheet>
+    <event-sheet>MainMenu</event-sheet>
     <size>
         <width>854</width>
         <height>480</height>

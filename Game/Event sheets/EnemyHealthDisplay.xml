@@ -11,7 +11,7 @@
             <actions>
                 <action id="-3" name="Create object" sid="291817166894435" type="System">
                     <param id="0" name="Object to create">Health_Display</param>
-                    <param id="1" name="Layer">Enemy.LayerName</param>
+                    <param id="1" name="Layer">&quot;UI_Dynamic&quot;</param>
                     <param id="2" name="X">Enemy.X - (16 * Enemy.Health) / 2 </param>
                     <param id="3" name="Y">Enemy.Y  - Enemy.Height</param>
                 </action>
@@ -29,50 +29,58 @@
                 </action>
             </actions>
         </event-block>
-        <event-block sid="721491301205177">
+        <event-block any="1" sid="721491301205177">
             <conditions>
-                <condition id="-1" name="Every tick" sid="611939488967643" type="System" />
+                <condition id="-18" name="On created" sid="938796159253373" type="Turn" />
+                <condition id="-18" name="On created" sid="701632953041040" type="Player" />
             </conditions>
             <actions />
             <sub-events>
                 <event-block sid="904572314042159">
                     <conditions>
-                        <condition id="-33" name="Pick by comparison" sid="313501524504098" type="System">
-                            <param id="0" name="Object">Health_Display</param>
-                            <param id="1" name="Expression">distance(Player.X, Player.Y, Health_Display.X, Health_Display.Y)</param>
-                            <param id="2" name="Comparison">3</param>
-                            <param id="3" name="Value">HEALTH_DISPLAY_VISIBILITY_DISTANCE</param>
+                        <condition id="-11" name="For Each" sid="549421905581610" type="System">
+                            <param id="0" name="Object">Enemy</param>
                         </condition>
-                        <condition id="-11" name="For Each" sid="705754825820407" type="System">
-                            <param id="0" name="Object">Health_Display</param>
-                        </condition>
-                        <condition id="-14" name="Pick by unique ID" sid="447808845317468" type="Enemy">
-                            <param id="0" name="Unique ID">Health_Display.ParentEnemyUID</param>
+                        <condition id="-7" name="Compare instance variable" sid="195988243230397" type="Health_Display">
+                            <param id="0" name="Instance variable">ParentEnemyUID</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">Enemy.UID</param>
                         </condition>
                     </conditions>
                     <actions>
-                        <action id="-15" name="Set visible" sid="407022368613382" type="Health_Display">
-                            <param id="0" name="Visibility">1</param>
-                        </action>
-                        <action id="-5" name="Set width" sid="452861131658612" type="Health_Display">
-                            <param id="0" name="Width">Enemy.Health * 16</param>
+                        <action id="-41" name="Wait for signal" sid="780437848621195" type="System">
+                            <param id="0" name="Tag">&quot;MovementTickFinished&quot; &amp; Enemy.UID</param>
                         </action>
                     </actions>
-                </event-block>
-                <event-block sid="357703621237345">
-                    <conditions>
-                        <condition id="-33" name="Pick by comparison" sid="310681394525039" type="System">
-                            <param id="0" name="Object">Health_Display</param>
-                            <param id="1" name="Expression">distance(Player.X, Player.Y, Health_Display.X, Health_Display.Y)</param>
-                            <param id="2" name="Comparison">4</param>
-                            <param id="3" name="Value">HEALTH_DISPLAY_VISIBILITY_DISTANCE</param>
-                        </condition>
-                    </conditions>
-                    <actions>
-                        <action id="-15" name="Set visible" sid="195260334671833" type="Health_Display">
-                            <param id="0" name="Visibility">0</param>
-                        </action>
-                    </actions>
+                    <sub-events>
+                        <event-block sid="929806973799811">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="263549256463692" type="System">
+                                    <param id="0" name="First value">distance(Player.X,Player.Y, Enemy.X, Enemy.Y)</param>
+                                    <param id="1" name="Comparison">3</param>
+                                    <param id="2" name="Second value">HEALTH_DISPLAY_VISIBILITY_DISTANCE</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-15" name="Set visible" sid="563043104598884" type="Health_Display">
+                                    <param id="0" name="Visibility">1</param>
+                                </action>
+                                <action id="-5" name="Set width" sid="760825318466424" type="Health_Display">
+                                    <param id="0" name="Width">Enemy.Health * 16</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="766363138461718">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="888208987545147" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="-15" name="Set visible" sid="181209944310818" type="Health_Display">
+                                    <param id="0" name="Visibility">0</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
                 </event-block>
             </sub-events>
         </event-block>
