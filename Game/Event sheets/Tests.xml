@@ -22,6 +22,18 @@
                     <param id="3" name="Y">0</param>
                 </action>
             </actions>
+            <sub-events>
+                <event-block sid="458469395898626">
+                    <conditions>
+                        <condition id="-19" name="Pick all" sid="236229176911556" type="System">
+                            <param id="0" name="Object">Turn</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Destroy" sid="124863560452618" type="Turn" />
+                    </actions>
+                </event-block>
+            </sub-events>
         </event-block>
         <event-block sid="436275076607963">
             <conditions>

@@ -280,5 +280,132 @@
                 </event-block>
             </sub-events>
         </event-group>
+        <event-group description="" sid="461730770808938" title="Audio_Extensions">
+            <sub-events>
+                <variable constant="1" name="FADE_STEPS" sid="684650337947333" static="0" type="number">15</variable>
+                <event-block sid="276322636721865">
+                    <conditions>
+                        <condition id="0" name="On function" sid="107191286310874" type="Function">
+                            <param id="0" name="Name">&quot;FadeOutAudio&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <variable constant="0" name="Sound_Tag" sid="272602465960772" static="1" type="text"></variable>
+                        <variable constant="0" name="Time_To_Fade_Out" sid="289035382007725" static="1" type="number">0</variable>
+                        <variable constant="0" name="Start_Volume" sid="977917049618896" static="1" type="number">0</variable>
+                        <variable constant="0" name="Step" sid="145272321623857" static="1" type="number">0</variable>
+                        <event-block sid="749064963388426">
+                            <conditions />
+                            <actions>
+                                <action id="-9" name="Set value" sid="528689820351308" type="System">
+                                    <param id="0" name="Variable">Start_Volume</param>
+                                    <param id="1" name="Value">Audio.Volume(Function.Param(0))</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="299374061879477" type="System">
+                                    <param id="0" name="Variable">Sound_Tag</param>
+                                    <param id="1" name="Value">Function.Param(0)</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="247871672376565" type="System">
+                                    <param id="0" name="Variable">Time_To_Fade_Out</param>
+                                    <param id="1" name="Value">Function.Param(1)</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="936455613305174" type="System">
+                                    <param id="0" name="Variable">Step</param>
+                                    <param id="1" name="Value">abs(-35 - Start_Volume) / FADE_STEPS</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="689433141257401">
+                            <conditions>
+                                <condition id="-12" name="Repeat" sid="133611927920687" type="System">
+                                    <param id="0" name="Count">FADE_STEPS</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-16" name="Wait" sid="554378309146771" type="System">
+                                    <param id="0" name="Seconds">(Time_To_Fade_Out / FADE_STEPS) * loopindex</param>
+                                </action>
+                                <action id="3" name="Set volume" sid="839930763471963" type="Audio">
+                                    <param id="0" name="Tag">Sound_Tag</param>
+                                    <param id="1" name="dB">Audio.Volume(Sound_Tag) - Step</param>
+                                </action>
+                            </actions>
+                            <sub-events>
+                                <event-block sid="505523008579593">
+                                    <conditions>
+                                        <condition id="-8" name="Compare two values" sid="272630191556589" type="System">
+                                            <param id="0" name="First value">Audio.Volume(Sound_Tag) - Step</param>
+                                            <param id="1" name="Comparison">3</param>
+                                            <param id="2" name="Second value">-30</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="6" name="Stop" sid="548459256616102" type="Audio">
+                                            <param id="0" name="Tag">Sound_Tag</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="467142263654617">
+                    <conditions>
+                        <condition id="0" name="On function" sid="643391558382083" type="Function">
+                            <param id="0" name="Name">&quot;FadeInAudio&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <variable constant="0" name="Sound_Tag" sid="487473288042652" static="1" type="text"></variable>
+                        <variable constant="0" name="Time_To_Fade_In" sid="152290470964349" static="1" type="number">0</variable>
+                        <variable constant="0" name="Start_Volume" sid="377578601112806" static="1" type="number">0</variable>
+                        <variable constant="0" name="Step" sid="199548032090045" static="1" type="number">0</variable>
+                        <event-block sid="563308391379045">
+                            <conditions />
+                            <actions>
+                                <action id="-9" name="Set value" sid="352266269890925" type="System">
+                                    <param id="0" name="Variable">Start_Volume</param>
+                                    <param id="1" name="Value">Audio.Volume(Function.Param(0))</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="678327618516316" type="System">
+                                    <param id="0" name="Variable">Sound_Tag</param>
+                                    <param id="1" name="Value">Function.Param(0)</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="110499911342990" type="System">
+                                    <param id="0" name="Variable">Time_To_Fade_In</param>
+                                    <param id="1" name="Value">Function.Param(1)</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="165536340638256" type="System">
+                                    <param id="0" name="Variable">Step</param>
+                                    <param id="1" name="Value">abs(-35 - Start_Volume) / FADE_STEPS</param>
+                                </action>
+                                <action id="3" name="Set volume" sid="380174609999763" type="Audio">
+                                    <param id="0" name="Tag">Sound_Tag</param>
+                                    <param id="1" name="dB">-35</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="786688565791570">
+                            <conditions>
+                                <condition id="-12" name="Repeat" sid="615632561031913" type="System">
+                                    <param id="0" name="Count">FADE_STEPS</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-16" name="Wait" sid="123749367960267" type="System">
+                                    <param id="0" name="Seconds">(Time_To_Fade_In / FADE_STEPS) * loopindex</param>
+                                </action>
+                                <action id="3" name="Set volume" sid="144876006220367" type="Audio">
+                                    <param id="0" name="Tag">Sound_Tag</param>
+                                    <param id="1" name="dB">Audio.Volume(Sound_Tag) + Step</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-group>
     </events>
 </c2eventsheet>

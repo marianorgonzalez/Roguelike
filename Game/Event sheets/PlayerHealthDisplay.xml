@@ -33,37 +33,47 @@
                 </event-block>
             </sub-events>
         </event-block>
-        <event-block sid="829060445631873">
+        <event-block sid="384496174869417">
             <conditions>
-                <condition id="-33" name="Pick by comparison" sid="836022406535648" type="System">
-                    <param id="0" name="Object">UI_Heart_Container</param>
-                    <param id="1" name="Expression">UI_Heart_Container.IID + 1</param>
-                    <param id="2" name="Comparison">4</param>
-                    <param id="3" name="Value">Player.Current_Health</param>
+                <condition id="0" name="On function" sid="340007662791134" type="Function">
+                    <param id="0" name="Name">&quot;OnPlayerHit&quot;</param>
                 </condition>
             </conditions>
-            <actions>
-                <action id="4" name="Set animation" sid="291522848341127" type="UI_Heart_Container">
-                    <param id="0" name="Animation">&quot;Empty&quot;</param>
-                    <param id="1" name="From">1</param>
-                </action>
-            </actions>
-        </event-block>
-        <event-block sid="158688077139909">
-            <conditions>
-                <condition id="-33" name="Pick by comparison" sid="420984273507907" type="System">
-                    <param id="0" name="Object">UI_Heart_Container</param>
-                    <param id="1" name="Expression">UI_Heart_Container.IID + 1</param>
-                    <param id="2" name="Comparison">2</param>
-                    <param id="3" name="Value">Player.Current_Health</param>
-                </condition>
-            </conditions>
-            <actions>
-                <action id="4" name="Set animation" sid="329018840174746" type="UI_Heart_Container">
-                    <param id="0" name="Animation">&quot;Full&quot;</param>
-                    <param id="1" name="From">1</param>
-                </action>
-            </actions>
+            <actions />
+            <sub-events>
+                <event-block sid="829060445631873">
+                    <conditions>
+                        <condition id="-33" name="Pick by comparison" sid="836022406535648" type="System">
+                            <param id="0" name="Object">UI_Heart_Container</param>
+                            <param id="1" name="Expression">UI_Heart_Container.IID + 1</param>
+                            <param id="2" name="Comparison">4</param>
+                            <param id="3" name="Value">Player.Current_Health</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="4" name="Set animation" sid="291522848341127" type="UI_Heart_Container">
+                            <param id="0" name="Animation">&quot;Empty&quot;</param>
+                            <param id="1" name="From">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="158688077139909">
+                    <conditions>
+                        <condition id="-33" name="Pick by comparison" sid="420984273507907" type="System">
+                            <param id="0" name="Object">UI_Heart_Container</param>
+                            <param id="1" name="Expression">UI_Heart_Container.IID + 1</param>
+                            <param id="2" name="Comparison">2</param>
+                            <param id="3" name="Value">Player.Current_Health</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="4" name="Set animation" sid="329018840174746" type="UI_Heart_Container">
+                            <param id="0" name="Animation">&quot;Full&quot;</param>
+                            <param id="1" name="From">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
         </event-block>
     </events>
 </c2eventsheet>

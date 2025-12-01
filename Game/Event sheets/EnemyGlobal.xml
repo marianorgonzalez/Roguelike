@@ -8,6 +8,7 @@
         <include>TileMovement</include>
         <include>Left_Right_Enemy</include>
         <include>Up_Down_Enemy</include>
+        <variable constant="0" name="Play_Enemy_Death_Sound" sid="231774093159762" static="0" type="number">1</variable>
         <event-block sid="335982160095659">
             <conditions>
                 <condition id="-18" name="On created" sid="569724078175265" type="Turn" />
@@ -69,15 +70,25 @@
             <conditions>
                 <condition id="-19" name="On destroyed" sid="696532355206954" type="Enemy" />
             </conditions>
-            <actions>
-                <action id="0" name="Play" sid="862704387925385" type="Audio">
-                    <param id="0" name="Audio file">Enemy_Killed</param>
-                    <param id="2" name="Loop">0</param>
-                    <param id="3" name="Volume">0</param>
-                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
-                </action>
-            </actions>
+            <actions />
             <sub-events>
+                <event-block sid="428198005144197">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="331775249118358" type="System">
+                            <param id="0" name="Variable">Play_Enemy_Death_Sound</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="775176200269504" type="Audio">
+                            <param id="0" name="Audio file">Enemy_Killed</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
                 <event-block sid="704454288595290">
                     <conditions>
                         <condition id="-7" name="Compare instance variable" sid="733033289260294" type="Warning">

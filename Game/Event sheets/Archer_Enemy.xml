@@ -64,6 +64,12 @@
                                             <param id="0" name="Instance variable">Turn_Timer</param>
                                             <param id="1" name="Value">Archer_Enemy.CoolDown_Turns</param>
                                         </action>
+                                        <action id="0" name="Play" sid="961725158427298" type="Audio">
+                                            <param id="0" name="Audio file">arrow</param>
+                                            <param id="2" name="Loop">0</param>
+                                            <param id="3" name="Volume">0</param>
+                                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                        </action>
                                     </actions>
                                     <sub-events>
                                         <event-block sid="846752408952846">
@@ -82,9 +88,12 @@
                                                         <condition id="1" name="Is overlapping another object" sid="201078162510028" type="Warning">
                                                             <param id="0" name="Object">Player</param>
                                                         </condition>
+                                                        <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="413880769144892" type="Player">
+                                                            <param id="0" name="Instance variable">Is_Invincible</param>
+                                                        </condition>
                                                     </conditions>
                                                     <actions>
-                                                        <action id="-12" name="Subtract from" sid="245228163851460" type="Player">
+                                                        <action id="-12" name="Subtract from" sid="756890877848702" type="Player">
                                                             <param id="0" name="Instance variable">Current_Health</param>
                                                             <param id="1" name="Value">Archer_Enemy.Damage</param>
                                                         </action>

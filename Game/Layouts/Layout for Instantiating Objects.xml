@@ -47,11 +47,12 @@
                         <Is_Mirrored>false</Is_Mirrored>
                         <Squash_And_Stretch_Magnitude>2</Squash_And_Stretch_Magnitude>
                         <Damage>1</Damage>
-                        <Max_Health>3</Max_Health>
+                        <Max_Health>4</Max_Health>
                         <Current_Health>0</Current_Health>
                         <Invincibility_Turns>3</Invincibility_Turns>
                         <Is_Invincible>false</Is_Invincible>
                         <Accepts_Input>0</Accepts_Input>
+                        <Shielded_This_Tick>false</Shielded_This_Tick>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="CollisionRaycast">
@@ -361,8 +362,8 @@
                         <width>34</width>
                         <height>28</height>
                         <depth>0</depth>
-                        <hotspotX>1.441176414</hotspotX>
-                        <hotspotY>-3.5</hotspotY>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
                         <angle>0</angle>
                         <opacity>1</opacity>
                     </world>
@@ -791,7 +792,7 @@
                         <Damage>1</Damage>
                         <Magnitude>2</Magnitude>
                         <Is_Aiming>false</Is_Aiming>
-                        <CoolDown_Turns>1</CoolDown_Turns>
+                        <CoolDown_Turns>2</CoolDown_Turns>
                         <Turn_Timer>0</Turn_Timer>
                         <Angle_Of_Enemy_To_Player>0</Angle_Of_Enemy_To_Player>
                         <Closest_Multiple_Of_90>0</Closest_Multiple_Of_90>
@@ -813,10 +814,10 @@
                         </behavior-instance>
                         <behavior-instance type="Squash">
                             <properties>
-                                <active-on-start>Yes</active-on-start>
-                                <movement>Horizontal</movement>
+                                <active-on-start>No</active-on-start>
+                                <movement>Width</movement>
                                 <wave>Sine</wave>
-                                <period>4</period>
+                                <period>0.6</period>
                                 <period-random>0</period-random>
                                 <period-offset>0</period-offset>
                                 <period-offset-random>0</period-offset-random>
@@ -826,10 +827,10 @@
                         </behavior-instance>
                         <behavior-instance type="Stretch">
                             <properties>
-                                <active-on-start>Yes</active-on-start>
-                                <movement>Horizontal</movement>
+                                <active-on-start>No</active-on-start>
+                                <movement>Height</movement>
                                 <wave>Sine</wave>
-                                <period>4</period>
+                                <period>0.6</period>
                                 <period-random>0</period-random>
                                 <period-offset>0</period-offset>
                                 <period-offset-random>0</period-offset-random>
@@ -878,7 +879,7 @@
                         <Last_Movement_Angle>0</Last_Movement_Angle>
                         <Is_Mirrored>false</Is_Mirrored>
                         <Squash_And_Stretch_Magnitude>2</Squash_And_Stretch_Magnitude>
-                        <Health>2</Health>
+                        <Health>1</Health>
                         <Damage>1</Damage>
                         <Magnitude>2</Magnitude>
                         <Is_Aiming>false</Is_Aiming>
@@ -904,10 +905,10 @@
                         </behavior-instance>
                         <behavior-instance type="Squash">
                             <properties>
-                                <active-on-start>Yes</active-on-start>
-                                <movement>Horizontal</movement>
+                                <active-on-start>No</active-on-start>
+                                <movement>Width</movement>
                                 <wave>Sine</wave>
-                                <period>4</period>
+                                <period>0.6</period>
                                 <period-random>0</period-random>
                                 <period-offset>0</period-offset>
                                 <period-offset-random>0</period-offset-random>
@@ -917,10 +918,10 @@
                         </behavior-instance>
                         <behavior-instance type="Stretch">
                             <properties>
-                                <active-on-start>Yes</active-on-start>
-                                <movement>Horizontal</movement>
+                                <active-on-start>No</active-on-start>
+                                <movement>Height</movement>
                                 <wave>Sine</wave>
-                                <period>4</period>
+                                <period>0.6</period>
                                 <period-random>0</period-random>
                                 <period-offset>0</period-offset>
                                 <period-offset-random>0</period-offset-random>
@@ -930,7 +931,7 @@
                         </behavior-instance>
                         <behavior-instance type="Vision">
                             <properties>
-                                <obstacles>Solids</obstacles>
+                                <obstacles>Custom</obstacles>
                                 <range>10000</range>
                                 <cone-of-view>360</cone-of-view>
                                 <use-collision-cells>Yes</use-collision-cells>

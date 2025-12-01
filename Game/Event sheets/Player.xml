@@ -164,16 +164,17 @@
                             <param id="1" name="Comparison">3</param>
                             <param id="2" name="Value">0</param>
                         </condition>
+                        <condition id="-4" name="Trigger once while true" sid="507477438903306" type="System" />
                     </conditions>
                     <actions>
                         <action id="-12" name="Set group active" sid="431094355864636" type="System">
                             <param id="0" name="Group name">&quot;Player_Movement&quot;</param>
                             <param id="1" name="State">0</param>
                         </action>
-                        <action id="-16" name="Wait" sid="815056745531317" type="System">
-                            <param id="0" name="Seconds">2</param>
+                        <action id="0" name="Call function" sid="353267987354834" type="Function">
+                            <param id="0" name="Name">&quot;OnPlayerDeath&quot;</param>
+                            <param id="1" name="Parameter {n}"></param>
                         </action>
-                        <action id="-26" name="Restart layout" sid="834571441171907" type="System" />
                     </actions>
                 </event-block>
             </sub-events>
@@ -202,30 +203,13 @@
                         <action id="-9" name="Destroy" sid="135127124816168" type="Attack_Effect" />
                     </actions>
                 </event-block>
-                <event-block sid="866065420991679">
-                    <conditions>
-                        <condition id="-18" name="On created" sid="312783510041000" type="Turn" />
-                    </conditions>
-                    <actions />
-                    <sub-events>
-                        <event-block sid="612913293022407">
-                            <conditions>
-                                <condition id="-8" name="Compare two values" sid="564486224450885" type="System">
-                                    <param id="0" name="First value">Invincibility_Turn_Counter</param>
-                                    <param id="1" name="Comparison">3</param>
-                                    <param id="2" name="Second value">1</param>
-                                </condition>
-                            </conditions>
-                            <actions>
-                                <action behavior="Flash" id="1" name="Stop flashing" sid="381635173504711" type="Player_Visuals" />
-                            </actions>
-                        </event-block>
-                    </sub-events>
-                </event-block>
                 <event-block sid="654477058392468">
                     <conditions>
                         <condition id="0" name="On function" sid="183165230694487" type="Function">
                             <param id="0" name="Name">&quot;OnPlayerHit&quot;</param>
+                        </condition>
+                        <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="205710574345599" type="Player">
+                            <param id="0" name="Instance variable">Is_Invincible</param>
                         </condition>
                         <condition id="-7" name="Compare instance variable" sid="683524061817817" type="Player">
                             <param id="0" name="Instance variable">Current_Health</param>
@@ -257,7 +241,7 @@
                         <action id="0" name="Play" sid="198233146698023" type="Audio">
                             <param id="0" name="Audio file">Slash_2</param>
                             <param id="2" name="Loop">0</param>
-                            <param id="3" name="Volume">5</param>
+                            <param id="3" name="Volume">0</param>
                             <param id="1" name="Tag (optional)">&quot;&quot;</param>
                         </action>
                         <action id="-3" name="Create object" sid="696035467874286" type="System">
@@ -293,8 +277,12 @@
                                     <param id="0" name="Folder">0</param>
                                     <param id="1" name="Audio file name">&quot;Step-0&quot;  &amp; choose(&quot;1&quot;, &quot;2&quot;)</param>
                                     <param id="3" name="Loop">0</param>
-                                    <param id="4" name="Volume">-10</param>
+                                    <param id="4" name="Volume">-5</param>
                                     <param id="2" name="Tag (optional)">&quot;PlayerStep&quot;</param>
+                                </action>
+                                <action id="5" name="Set playback rate" sid="126935803490634" type="Audio">
+                                    <param id="0" name="Tag">&quot;PlayerStep&quot;</param>
+                                    <param id="1" name="Playback rate">random(1, 1.5)</param>
                                 </action>
                             </actions>
                             <sub-events>
@@ -381,6 +369,74 @@
                 </event-block>
             </sub-events>
         </event-group>
+        <event-group description="" sid="802852722609700" title="Player_Shield">
+            <sub-events>
+                <variable constant="0" name="Player_Shield_Timer" sid="784412129976320" static="1" type="number">0</variable>
+                <variable constant="1" name="PLAYER_SHIELD_COOLDOWN" sid="909670927710222" static="0" type="number">5</variable>
+                <event-block sid="357883093784947">
+                    <conditions>
+                        <condition id="-1" name="Every tick" sid="125585993246583" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-13" name="Set boolean" sid="403622999084305" type="Player">
+                            <param id="0" name="Instance variable">Shielded_This_Tick</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="362122673634837">
+                    <conditions>
+                        <condition id="0" name="On key pressed" sid="583599199004540" type="Keyboard">
+                            <param id="0" name="Key">32</param>
+                        </condition>
+                        <condition id="-14" name="Compare variable" sid="604093082652906" type="System">
+                            <param id="0" name="Variable">Player_Shield_Timer</param>
+                            <param id="1" name="Comparison">3</param>
+                            <param id="2" name="Value">0</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-13" name="Set boolean" sid="553219510601647" type="Player">
+                            <param id="0" name="Instance variable">Is_Invincible</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="945988992588095" type="System">
+                            <param id="0" name="Variable">Invincibility_Turn_Counter</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="4" name="Set animation" sid="811299150207905" type="Player_Visuals">
+                            <param id="0" name="Animation">&quot;Shield&quot;</param>
+                            <param id="1" name="From">1</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="153924036935757" type="System">
+                            <param id="0" name="Variable">Player_Shield_Timer</param>
+                            <param id="1" name="Value">PLAYER_SHIELD_COOLDOWN</param>
+                        </action>
+                        <action id="0" name="Play" sid="367151706932218" type="Audio">
+                            <param id="0" name="Audio file">shiel</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">-5</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                        <action id="-13" name="Set boolean" sid="471692413260361" type="Player">
+                            <param id="0" name="Instance variable">Shielded_This_Tick</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="377623915707055">
+                    <conditions>
+                        <condition id="-19" name="On destroyed" sid="930259257483851" type="Turn" />
+                    </conditions>
+                    <actions>
+                        <action id="-11" name="Subtract from" sid="263884362342533" type="System">
+                            <param id="0" name="Variable">Player_Shield_Timer</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-group>
         <event-group description="" sid="495433728446658" title="Player_Invincibility_After_Taking_Damage">
             <sub-events>
                 <event-block sid="366520735884499">
@@ -392,6 +448,9 @@
                             <param id="0" name="Instance variable">Current_Health</param>
                             <param id="1" name="Comparison">4</param>
                             <param id="2" name="Value">0</param>
+                        </condition>
+                        <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="656296989678564" type="Player">
+                            <param id="0" name="Instance variable">Is_Invincible</param>
                         </condition>
                     </conditions>
                     <actions>
@@ -412,7 +471,7 @@
                 </event-block>
                 <event-block sid="342437814096713">
                     <conditions>
-                        <condition id="-18" name="On created" sid="932693663050116" type="Turn" />
+                        <condition id="-19" name="On destroyed" sid="932693663050116" type="Turn" />
                     </conditions>
                     <actions />
                     <sub-events>
@@ -420,7 +479,7 @@
                             <conditions>
                                 <condition id="-8" name="Compare two values" sid="584428190623637" type="System">
                                     <param id="0" name="First value">Invincibility_Turn_Counter</param>
-                                    <param id="1" name="Comparison">4</param>
+                                    <param id="1" name="Comparison">5</param>
                                     <param id="2" name="Second value">1</param>
                                 </condition>
                             </conditions>
@@ -442,6 +501,21 @@
                                 </action>
                                 <action behavior="Flash" id="1" name="Stop flashing" sid="714325319532438" type="Player_Visuals" />
                             </actions>
+                            <sub-events>
+                                <event-block sid="668548823015807">
+                                    <conditions>
+                                        <condition id="2" name="Is playing" sid="648691265772886" type="Player_Visuals">
+                                            <param id="0" name="Animation">&quot;Shield&quot;</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="4" name="Set animation" sid="376617292351970" type="Player_Visuals">
+                                            <param id="0" name="Animation">&quot;Default&quot;</param>
+                                            <param id="1" name="From">1</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
                         </event-block>
                     </sub-events>
                 </event-block>

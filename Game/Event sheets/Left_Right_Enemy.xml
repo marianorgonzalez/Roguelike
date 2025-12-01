@@ -48,7 +48,7 @@
                             <conditions />
                             <actions>
                                 <action id="-41" name="Wait for signal" sid="539473853683401" type="System">
-                                    <param id="0" name="Tag">&quot;MovementTickFinished&quot; &amp; Up_Down_Enemy.UID</param>
+                                    <param id="0" name="Tag">&quot;MovementTickFinished&quot; &amp; Left_Right_Enemy.UID</param>
                                 </action>
                             </actions>
                             <sub-events>

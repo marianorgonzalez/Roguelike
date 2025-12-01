@@ -1,0 +1,241 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>EndLevel</name>
+    <events>
+        <include>UI</include>
+        <include>GlobalBehaviours</include>
+        <include>PlayerHealthDisplay</include>
+        <include>EnemyHealthDisplay</include>
+        <include>LevelTransitions</include>
+        <include>EnemyGlobal</include>
+        <include>Player</include>
+        <include>LevelGeneration</include>
+        <event-block sid="917697306825067">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="258317737821347" type="System" />
+                <condition id="-13" name="Pick nth instance" sid="250925498984076" type="System">
+                    <param id="0" name="Object">Room_Data</param>
+                    <param id="1" name="Instance">0</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="0" name="Call function" sid="522971379546576" type="Function">
+                    <param id="0" name="Name">&quot;FadeOutAudio&quot;</param>
+                    <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}1</param>
+                </action>
+                <action id="-3" name="Create object" sid="320063362674165" type="System">
+                    <param id="0" name="Object to create">Floor_Transition</param>
+                    <param id="1" name="Layer">&quot;Level_Transition&quot;</param>
+                    <param id="2" name="X">ViewportLeft(&quot;Level_Transition&quot;)</param>
+                    <param id="3" name="Y">ViewportTop(&quot;Level_Transition&quot;)</param>
+                </action>
+                <action id="-7" name="Set size" sid="774216959577677" type="Floor_Transition">
+                    <param id="0" name="Width">WindowWidth * 2</param>
+                    <param id="1" name="Height">WindowHeight</param>
+                </action>
+                <action id="5" name="Set web font" sid="107948130542110" type="Victory_Text">
+                    <param id="0" name="Family name">&quot;dungeon_moderegular&quot;</param>
+                    <param id="1" name="CSS URL">&quot;stylesheet.css&quot;</param>
+                </action>
+                <action id="5" name="Set web font" sid="490607521219179" type="Pixel_Font_Text">
+                    <param id="0" name="Family name">&quot;dungeon_moderegular&quot;</param>
+                    <param id="1" name="CSS URL">&quot;stylesheet.css&quot;</param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="336465108605098">
+                    <conditions />
+                    <actions>
+                        <action id="-41" name="Wait for signal" sid="474112055940379" type="System">
+                            <param id="0" name="Tag">&quot;RoomFinishedBaking&quot; &amp; Room_Data.UID</param>
+                        </action>
+                        <action id="-3" name="Create object" sid="399774452449439" type="System">
+                            <param id="0" name="Object to create">Player</param>
+                            <param id="1" name="Layer">&quot;Player&quot;</param>
+                            <param id="2" name="X">Function.Call(&quot;GetVectorX&quot;, PossibleStartPositions.At(0))</param>
+                            <param id="3" name="Y">Function.Call(&quot;GetVectorY&quot;, PossibleStartPositions.At(0))</param>
+                        </action>
+                        <action id="-16" name="Wait" sid="489095374856846" type="System">
+                            <param id="0" name="Seconds">1</param>
+                        </action>
+                        <action id="0" name="Call function" sid="929151649541238" type="Function">
+                            <param id="0" name="Name">&quot;BlackScreenDetransition&quot;</param>
+                            <param id="1" name="Parameter {n}"></param>
+                        </action>
+                        <action id="-41" name="Wait for signal" sid="169652171481885" type="System">
+                            <param id="0" name="Tag">&quot;DetransitionFinished&quot;</param>
+                        </action>
+                        <action id="-12" name="Set group active" sid="729737540211784" type="System">
+                            <param id="0" name="Group name">&quot;Player_Movement&quot;</param>
+                            <param id="1" name="State">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="413375406952178">
+                    <conditions />
+                    <actions>
+                        <action id="1" name="Set size" sid="235151710200800" type="PossibleStartPositions">
+                            <param id="0" name="Width">0</param>
+                            <param id="1" name="Height">1</param>
+                            <param id="2" name="Depth">1</param>
+                        </action>
+                        <action id="0" name="Call function" sid="765015376926003" type="Function">
+                            <param id="0" name="Name">&quot;BakeRoomTileMap&quot;</param>
+                            <param id="1" name="Parameter {n}">Room_Data.UID</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="295039224528813">
+            <conditions>
+                <condition id="0" name="On function" sid="380200281607624" type="Function">
+                    <param id="0" name="Name">&quot;GetVectorX&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="1" name="Set return value" sid="935474554625102" type="Function">
+                    <param id="0" name="Value">float(left(Function.Param(0), find(Function.Param(0), &quot;,&quot;)))</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="370355557041717">
+            <conditions>
+                <condition id="0" name="On function" sid="887166727291384" type="Function">
+                    <param id="0" name="Name">&quot;GetVectorY&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="1" name="Set return value" sid="102312159842349" type="Function">
+                    <param id="0" name="Value">float(right(Function.Param(0), len(Function.Param(0)) - find(Function.Param(0), &quot;,&quot;) - 1) )</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="342018745846967">
+            <conditions>
+                <condition id="1" name="Is overlapping another object" sid="795403925923484" type="Player">
+                    <param id="0" name="Object">Victory_Trigger</param>
+                </condition>
+                <condition id="-4" name="Trigger once while true" sid="468162228862298" type="System" />
+            </conditions>
+            <actions>
+                <action id="-12" name="Set group active" sid="676345132611915" type="System">
+                    <param id="0" name="Group name">&quot;Player_Movement&quot;</param>
+                    <param id="1" name="State">0</param>
+                </action>
+                <action id="-15" name="Set visible" sid="642121816578753" type="Victory_Text">
+                    <param id="0" name="Visibility">1</param>
+                </action>
+                <action behavior="Fade" id="1" name="Start fade" sid="581916295282651" type="Victory_Text" />
+            </actions>
+        </event-block>
+        <event-block sid="474753047477487">
+            <conditions>
+                <condition id="1" name="Is overlapping another object" sid="903332242039169" type="Player">
+                    <param id="0" name="Object">Victory_Trigger</param>
+                </condition>
+                <condition id="-6" name="Every X seconds" sid="699903434885694" type="System">
+                    <param id="0" name="Interval (seconds)">0.5</param>
+                </condition>
+                <condition id="-4" name="Trigger once while true" sid="899416857190619" type="System" />
+            </conditions>
+            <actions>
+                <action id="0" name="Call function" sid="377468355708108" type="Function">
+                    <param id="0" name="Name">&quot;SquashAndStretch&quot;</param>
+                    <param id="1" name="Parameter {n}">Player_Visuals.UID</param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="413606254706356">
+                    <conditions>
+                        <condition id="7" name="Is mirrored" sid="521626791516539" type="Player_Visuals" />
+                    </conditions>
+                    <actions>
+                        <action id="7" name="Set mirrored" sid="849861350215068" type="Player_Visuals">
+                            <param id="0" name="State">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="299058216958519">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="797613168885948" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="7" name="Set mirrored" sid="394557638440146" type="Player_Visuals">
+                            <param id="0" name="State">0</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="723051258649985">
+            <conditions>
+                <condition behavior="Fade" id="1" name="On fade-in finished" sid="699007681742380" type="Victory_Text" />
+            </conditions>
+            <actions>
+                <action id="0" name="Play" sid="259788180036146" type="Audio">
+                    <param id="0" name="Audio file">kids-cheering-fnaf-1-sound-effects-made-with-Voicemod</param>
+                    <param id="2" name="Loop">0</param>
+                    <param id="3" name="Volume">0</param>
+                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                </action>
+                <action id="0" name="Play" sid="131163340596467" type="Audio">
+                    <param id="0" name="Audio file">musiquita-bailando</param>
+                    <param id="2" name="Loop">1</param>
+                    <param id="3" name="Volume">-5</param>
+                    <param id="1" name="Tag (optional)">&quot;Musiquita&quot;</param>
+                </action>
+                <action id="0" name="Call function" sid="575993482879403" type="Function">
+                    <param id="0" name="Name">&quot;FadeInAudio&quot;</param>
+                    <param id="1" name="Parameter {n}">&quot;Musiquita&quot;{###}0.30</param>
+                </action>
+                <action id="-15" name="Set visible" sid="323105941515096" type="Gatito_Bailando">
+                    <param id="0" name="Visibility">1</param>
+                </action>
+                <action id="-15" name="Set visible" sid="853855202372740" type="Gatito_Rebotando">
+                    <param id="0" name="Visibility">1</param>
+                </action>
+                <action id="-15" name="Set visible" sid="952495320940532" type="Cucaratsita">
+                    <param id="0" name="Visibility">1</param>
+                </action>
+                <action id="-16" name="Wait" sid="688669448681338" type="System">
+                    <param id="0" name="Seconds">2</param>
+                </action>
+                <action id="-15" name="Set visible" sid="443709635220742" type="Button">
+                    <param id="0" name="Visibility">1</param>
+                </action>
+                <action id="-15" name="Set visible" sid="670011608731028" type="Pixel_Font_Text">
+                    <param id="0" name="Visibility">1</param>
+                </action>
+                <action behavior="Fade" id="1" name="Start fade" sid="972733060216679" type="Button" />
+                <action behavior="Fade" id="1" name="Start fade" sid="707716104267905" type="Pixel_Font_Text" />
+            </actions>
+        </event-block>
+        <event-block sid="745019545723723">
+            <conditions>
+                <condition id="6" name="On object clicked" sid="509084614141823" type="Mouse">
+                    <param id="0" name="Mouse button">0</param>
+                    <param id="1" name="Click type">0</param>
+                    <param id="2" name="Object clicked">Button</param>
+                </condition>
+                <condition id="-7" name="Compare instance variable" sid="234659824986374" type="Button">
+                    <param id="0" name="Instance variable">Button_Name</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Value">&quot;To_Main_Menu&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-16" name="Wait" sid="862608342845624" type="System">
+                    <param id="0" name="Seconds">0.1</param>
+                </action>
+                <action id="-2" name="Go to layout" sid="298915597185730" type="System">
+                    <param id="0" name="Layout">Main Menu</param>
+                </action>
+                <action id="6" name="Stop" sid="575001748750394" type="Audio">
+                    <param id="0" name="Tag">&quot;Musiquita&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+    </events>
+</c2eventsheet>

@@ -3,31 +3,9 @@
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
     <name>MainMenu</name>
     <events>
-        <event-block sid="706839253364465">
-            <conditions>
-                <condition id="-2" name="On start of layout" sid="991114893734427" type="System" />
-            </conditions>
-            <actions>
-                <action id="5" name="Set web font" sid="765019687180738" type="Pixel_Font_Text">
-                    <param id="0" name="Family name">&quot;dungeon_moderegular&quot;</param>
-                    <param id="1" name="CSS URL">&quot;stylesheet.css&quot;</param>
-                </action>
-                <action behavior="Bullet" id="3" name="Set angle of motion" sid="228639104802051" type="TiledBackground">
-                    <param id="0" name="Angle">45</param>
-                </action>
-            </actions>
-        </event-block>
-        <event-block sid="432630648530426">
-            <conditions>
-                <condition id="-4" name="Is outside layout" sid="436345173254614" type="TiledBackground" />
-            </conditions>
-            <actions>
-                <action id="-3" name="Set position" sid="155057143743501" type="TiledBackground">
-                    <param id="0" name="X">-854</param>
-                    <param id="1" name="Y">-480</param>
-                </action>
-            </actions>
-        </event-block>
+        <include>GlobalBehaviours</include>
+        <include>LevelTransitions</include>
+        <include>UI</include>
         <event-block sid="682786550937865">
             <conditions>
                 <condition id="6" name="On object clicked" sid="443987488787325" type="Mouse">
@@ -47,34 +25,36 @@
                         </condition>
                     </conditions>
                     <actions>
-                        <action id="-2" name="Go to layout" sid="184518826838597" type="System">
+                        <action id="0" name="Call function" sid="186242497700094" type="Function">
+                            <param id="0" name="Name">&quot;FadeOutAudio&quot;</param>
+                            <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}1</param>
+                        </action>
+                        <action id="0" name="Call function" sid="872378235286638" type="Function">
+                            <param id="0" name="Name">&quot;BlackScreenTransition&quot;</param>
+                            <param id="1" name="Parameter {n}"></param>
+                        </action>
+                        <action id="-41" name="Wait for signal" sid="609161096135956" type="System">
+                            <param id="0" name="Tag">&quot;TransitionFinished&quot;</param>
+                        </action>
+                        <action id="-2" name="Go to layout" sid="393178258287491" type="System">
                             <param id="0" name="Layout">Main Level</param>
                         </action>
                     </actions>
                 </event-block>
-                <event-block sid="421694047238597">
-                    <conditions>
-                        <condition id="-22" name="Else" sid="338344781817114" type="System" />
-                        <condition id="-7" name="Compare instance variable" sid="781845100044775" type="Button">
-                            <param id="0" name="Instance variable">Button_Name</param>
-                            <param id="1" name="Comparison">0</param>
-                            <param id="2" name="Value">&quot;Credits&quot;</param>
-                        </condition>
-                    </conditions>
-                    <actions />
-                </event-block>
-                <event-block sid="941828854220947">
-                    <conditions>
-                        <condition id="-22" name="Else" sid="669932549065480" type="System" />
-                        <condition id="-7" name="Compare instance variable" sid="913345814879293" type="Button">
-                            <param id="0" name="Instance variable">Button_Name</param>
-                            <param id="1" name="Comparison">0</param>
-                            <param id="2" name="Value">&quot;Exit&quot;</param>
-                        </condition>
-                    </conditions>
-                    <actions />
-                </event-block>
             </sub-events>
+        </event-block>
+        <event-block sid="562634587467228">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="530020492899739" type="System" />
+            </conditions>
+            <actions>
+                <action id="0" name="Play" sid="369827950562789" type="Audio">
+                    <param id="0" name="Audio file">02.-King_s-Field-IV-Title-Theme</param>
+                    <param id="2" name="Loop">1</param>
+                    <param id="3" name="Volume">0</param>
+                    <param id="1" name="Tag (optional)">&quot;BGM&quot;</param>
+                </action>
+            </actions>
         </event-block>
     </events>
 </c2eventsheet>
