@@ -1,0 +1,148 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>NewPlayer</name>
+    <events>
+        <event-block any="1" sid="953303850168969">
+            <conditions>
+                <condition id="-18" name="On created" sid="523413169045690" type="New_Player" />
+                <condition id="-2" name="On start of layout" sid="351317415087969" type="System" />
+            </conditions>
+            <actions>
+                <action behavior="8Direction" id="5" name="Set acceleration" sid="743423863861676" type="New_Player">
+                    <param id="0" name="Acceleration">New_Player.8Direction.MaxSpeed / New_Player.Time_To_Max_Walk_Speed</param>
+                </action>
+                <action behavior="8Direction" id="6" name="Set deceleration" sid="670430223336389" type="New_Player">
+                    <param id="0" name="Deceleration">New_Player.8Direction.MaxSpeed / New_Player.Time_To_Decelerate</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block any="1" sid="113387992904246">
+            <conditions>
+                <condition id="2" name="Key is down" sid="984681266407698" type="Keyboard">
+                    <param id="0" name="Key">38</param>
+                </condition>
+                <condition id="2" name="Key is down" sid="916284101377003" type="Keyboard">
+                    <param id="0" name="Key">87</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action behavior="8Direction" id="7" name="Simulate control" sid="129016835716826" type="New_Player">
+                    <param id="0" name="Control">2</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block any="1" sid="668805385408452">
+            <conditions>
+                <condition id="2" name="Key is down" sid="103059202981965" type="Keyboard">
+                    <param id="0" name="Key">40</param>
+                </condition>
+                <condition id="2" name="Key is down" sid="448410988716932" type="Keyboard">
+                    <param id="0" name="Key">83</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action behavior="8Direction" id="7" name="Simulate control" sid="426302750015890" type="New_Player">
+                    <param id="0" name="Control">3</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block any="1" sid="403882146303012">
+            <conditions>
+                <condition id="2" name="Key is down" sid="254191793027211" type="Keyboard">
+                    <param id="0" name="Key">68</param>
+                </condition>
+                <condition id="2" name="Key is down" sid="345996508158828" type="Keyboard">
+                    <param id="0" name="Key">39</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action behavior="8Direction" id="7" name="Simulate control" sid="497687211058476" type="New_Player">
+                    <param id="0" name="Control">1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block any="1" sid="177281702631830">
+            <conditions>
+                <condition id="2" name="Key is down" sid="468526208507449" type="Keyboard">
+                    <param id="0" name="Key">65</param>
+                </condition>
+                <condition id="2" name="Key is down" sid="500579776454898" type="Keyboard">
+                    <param id="0" name="Key">37</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action behavior="8Direction" id="7" name="Simulate control" sid="535657600854767" type="New_Player">
+                    <param id="0" name="Control">0</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="828115807314346">
+            <conditions>
+                <condition behavior="8Direction" id="0" name="Is moving" sid="479972791410270" type="New_Player" />
+            </conditions>
+            <actions>
+                <action behavior="8Direction" id="9" name="Set vector X" sid="168432424900771" type="New_Player">
+                    <param id="0" name="Vector X">round(New_Player.8Direction.VectorX)</param>
+                </action>
+                <action behavior="8Direction" id="10" name="Set vector Y" sid="146537008743788" type="New_Player">
+                    <param id="0" name="Vector Y">round(New_Player.8Direction.VectorY)</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-group description="" sid="921549179914685" title="Player_Camera_Follow2">
+            <sub-events>
+                <variable constant="0" name="Camera_Follow_Threshold" sid="478765772253782" static="1" type="number">0.1</variable>
+                <variable constant="0" name="Camera_Follow_Speed" sid="974216583427262" static="1" type="number">0.1</variable>
+                <event-block sid="208687931707067">
+                    <conditions>
+                        <condition id="-8" name="Compare two values" sid="755821144695697" type="System">
+                            <param id="0" name="First value">abs(scrollx - New_Player.X)</param>
+                            <param id="1" name="Comparison">4</param>
+                            <param id="2" name="Second value">Camera_Follow_Threshold</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-5" name="Scroll to X" sid="443978196387447" type="System">
+                            <param id="0" name="X">lerp(scrollx,New_Player.X, Camera_Follow_Speed) </param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="424004740152854">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="156969604558960" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-5" name="Scroll to X" sid="851074584728897" type="System">
+                            <param id="0" name="X">New_Player.X</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="526662459382725">
+                    <conditions>
+                        <condition id="-8" name="Compare two values" sid="700453398115926" type="System">
+                            <param id="0" name="First value">abs(scrolly - New_Player.Y)</param>
+                            <param id="1" name="Comparison">4</param>
+                            <param id="2" name="Second value">Camera_Follow_Threshold</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-6" name="Scroll to Y" sid="210669293802432" type="System">
+                            <param id="0" name="Y">lerp(scrolly,New_Player.Y,Camera_Follow_Speed) </param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="695316747172421">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="527976290209511" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-6" name="Scroll to Y" sid="928876272079397" type="System">
+                            <param id="0" name="Y">New_Player.Y</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-group>
+    </events>
+</c2eventsheet>
