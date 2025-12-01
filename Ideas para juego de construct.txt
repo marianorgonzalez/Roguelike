@@ -1,0 +1,13 @@
+Convertir de accion por turnos en una grilla a accion tiempo real con movimiento libre en 8 direcciones
+Hacer que los encuentros contra enemigos se generen a partir de templates al igual que los niveles
+Añadir a la generacion de niveles habitaciones mas grandes, o de tamaño variable
+Añadir habitaciones por fuera del camino base 
+Replantear sistema de combate, ¿quizas algo onda dark souls? ¿o hay algo que sea mas original y ademas mas divertido?
+ Quizas convenga mas algo dark souls por ahora, es algo que conozco bien y seria divertido. 
+ ¿Que no tenga esquives y sea todo bloquear quiza lo haria lo suficientemente distinto? 
+ Que tal si tenes varias habilidades, como parry, magia, escudo, esquive y espada. Y en cada run arrancas con una, y conseguis otra aleatoria
+ al matar un boss. Asi tenes que ir improvisando como superar los desafios con herramientas distintas cada vez. Hasta llegar al jefe final que
+ te pone a prueba con todas
+Idea de historia:
+ Cada 50 años, un rey mago re poderoso le pide a un pueblo que entregue un niño joven, para que cuando cumpla la mayoria de edad, matarlo y ocupar su cuerpo.
+ Esta vez, el padre del hijo elegido como sacrificio se adentra en el castillo del rey, determinado en rescatar a su hijo.
