@@ -8,6 +8,17 @@ Replantear sistema de combate, ¿quizas algo onda dark souls? ¿o hay algo que s
  Que tal si tenes varias habilidades, como parry, magia, escudo, esquive y espada. Y en cada run arrancas con una, y conseguis otra aleatoria
  al matar un boss. Asi tenes que ir improvisando como superar los desafios con herramientas distintas cada vez. Hasta llegar al jefe final que
  te pone a prueba con todas
+Usar musica de la saga kingdom hearts
+
 Idea de historia:
  Cada 50 años, un rey mago re poderoso le pide a un pueblo que entregue un niño joven, para que cuando cumpla la mayoria de edad, matarlo y ocupar su cuerpo.
  Esta vez, el padre del hijo elegido como sacrificio se adentra en el castillo del rey, determinado en rescatar a su hijo.
+
+Ideas de enemigos:
+ * Un perro que te persigue rapido pero muere de un solo golpe
+
+Ideas de bosses:
+ * Entras a una sala toda oscura, solo ves un poco alrededor de tu personaje. Revisas un poco la habitacion y no encontras nada. De repente, empieza la intro
+   de "Tension Rising" de KH2 y aparece una sonrisa gigante en la oscuridad y un poco despues 2 ojos gigantes. En el drop de la musica, aparecen 2 manos gigantes.
+   Peleas contra las manos, mientras los ojos te disparan proyectiles de vez en cuando. Tambien podria seguirte la boca lentamente, y hacerte daño si te toca.
+ * La pelea final contra el rey, en la sala del trono.

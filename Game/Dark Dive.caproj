@@ -996,6 +996,13 @@
             <instance-variables>
                 <instance-variable name="Time_To_Max_Walk_Speed" sid="258451886001317" type="number" />
                 <instance-variable name="Time_To_Decelerate" sid="872724968491643" type="number" />
+                <instance-variable name="Camera_Follow_Enabled" sid="248051164235605" type="boolean" />
+                <instance-variable name="Camera_Follow_Threshold" sid="190915047309521" type="number" />
+                <instance-variable name="Camera_Follow_Lerpval" sid="815090489319574" type="number" />
+                <instance-variable name="Mouse_Follow_Speed" sid="490181305164846" type="number" />
+                <instance-variable name="State" sid="889253116165573" type="string" />
+                <instance-variable name="Combo_Input" sid="335613724257048" type="boolean" />
+                <instance-variable name="Attack_Cooldown" sid="712520464712220" type="number" />
             </instance-variables>
             <behaviors>
                 <behavior-type name="8Direction" sid="294505959368993">
@@ -1005,8 +1012,75 @@
                     <behavior id="scrollto" />
                 </behavior-type>
             </behaviors>
+            <container>
+                <type>New_Player</type>
+                <type>Sword_Swipe</type>
+            </container>
             <animation-folder>
                 <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="519989949735302" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                        <collision-poly>
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                            <point x="0" y="1" />
+                            <point x="0" y="0" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Sword_Swipe" sid="835122164436788">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="Pin" sid="115321725119901">
+                    <behavior id="Pin" />
+                </behavior-type>
+            </behaviors>
+            <container>
+                <type>New_Player</type>
+                <type>Sword_Swipe</type>
+            </container>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="967290868991436" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+                <animation framecount="11" loop="0" name="Swipe" pingpong="0" repeatcount="1" repeatto="0" sid="378541855769185" speed="40">
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                </animation>
+                <animation framecount="11" loop="0" name="Second_Swipe" pingpong="0" repeatcount="1" repeatto="0" sid="693652709504236" speed="40">
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Training_Dummy" sid="261452424020875">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="Flash" sid="284702360919736">
+                    <behavior id="Flash" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="482753781726035" speed="5">
                     <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
                 </animation>
             </animation-folder>

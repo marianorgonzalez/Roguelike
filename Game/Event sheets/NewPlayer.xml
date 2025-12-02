@@ -3,146 +3,347 @@
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
     <name>NewPlayer</name>
     <events>
-        <event-block any="1" sid="953303850168969">
-            <conditions>
-                <condition id="-18" name="On created" sid="523413169045690" type="New_Player" />
-                <condition id="-2" name="On start of layout" sid="351317415087969" type="System" />
-            </conditions>
-            <actions>
-                <action behavior="8Direction" id="5" name="Set acceleration" sid="743423863861676" type="New_Player">
-                    <param id="0" name="Acceleration">New_Player.8Direction.MaxSpeed / New_Player.Time_To_Max_Walk_Speed</param>
-                </action>
-                <action behavior="8Direction" id="6" name="Set deceleration" sid="670430223336389" type="New_Player">
-                    <param id="0" name="Deceleration">New_Player.8Direction.MaxSpeed / New_Player.Time_To_Decelerate</param>
-                </action>
-            </actions>
-        </event-block>
-        <event-block any="1" sid="113387992904246">
-            <conditions>
-                <condition id="2" name="Key is down" sid="984681266407698" type="Keyboard">
-                    <param id="0" name="Key">38</param>
-                </condition>
-                <condition id="2" name="Key is down" sid="916284101377003" type="Keyboard">
-                    <param id="0" name="Key">87</param>
-                </condition>
-            </conditions>
-            <actions>
-                <action behavior="8Direction" id="7" name="Simulate control" sid="129016835716826" type="New_Player">
-                    <param id="0" name="Control">2</param>
-                </action>
-            </actions>
-        </event-block>
-        <event-block any="1" sid="668805385408452">
-            <conditions>
-                <condition id="2" name="Key is down" sid="103059202981965" type="Keyboard">
-                    <param id="0" name="Key">40</param>
-                </condition>
-                <condition id="2" name="Key is down" sid="448410988716932" type="Keyboard">
-                    <param id="0" name="Key">83</param>
-                </condition>
-            </conditions>
-            <actions>
-                <action behavior="8Direction" id="7" name="Simulate control" sid="426302750015890" type="New_Player">
-                    <param id="0" name="Control">3</param>
-                </action>
-            </actions>
-        </event-block>
-        <event-block any="1" sid="403882146303012">
-            <conditions>
-                <condition id="2" name="Key is down" sid="254191793027211" type="Keyboard">
-                    <param id="0" name="Key">68</param>
-                </condition>
-                <condition id="2" name="Key is down" sid="345996508158828" type="Keyboard">
-                    <param id="0" name="Key">39</param>
-                </condition>
-            </conditions>
-            <actions>
-                <action behavior="8Direction" id="7" name="Simulate control" sid="497687211058476" type="New_Player">
-                    <param id="0" name="Control">1</param>
-                </action>
-            </actions>
-        </event-block>
-        <event-block any="1" sid="177281702631830">
-            <conditions>
-                <condition id="2" name="Key is down" sid="468526208507449" type="Keyboard">
-                    <param id="0" name="Key">65</param>
-                </condition>
-                <condition id="2" name="Key is down" sid="500579776454898" type="Keyboard">
-                    <param id="0" name="Key">37</param>
-                </condition>
-            </conditions>
-            <actions>
-                <action behavior="8Direction" id="7" name="Simulate control" sid="535657600854767" type="New_Player">
-                    <param id="0" name="Control">0</param>
-                </action>
-            </actions>
-        </event-block>
-        <event-block sid="828115807314346">
-            <conditions>
-                <condition behavior="8Direction" id="0" name="Is moving" sid="479972791410270" type="New_Player" />
-            </conditions>
-            <actions>
-                <action behavior="8Direction" id="9" name="Set vector X" sid="168432424900771" type="New_Player">
-                    <param id="0" name="Vector X">round(New_Player.8Direction.VectorX)</param>
-                </action>
-                <action behavior="8Direction" id="10" name="Set vector Y" sid="146537008743788" type="New_Player">
-                    <param id="0" name="Vector Y">round(New_Player.8Direction.VectorY)</param>
-                </action>
-            </actions>
-        </event-block>
-        <event-group description="" sid="921549179914685" title="Player_Camera_Follow2">
+        <event-group description="" sid="224290480012190" title="Movement">
             <sub-events>
-                <variable constant="0" name="Camera_Follow_Threshold" sid="478765772253782" static="1" type="number">0.1</variable>
-                <variable constant="0" name="Camera_Follow_Speed" sid="974216583427262" static="1" type="number">0.1</variable>
-                <event-block sid="208687931707067">
+                <event-block sid="629124561948347">
                     <conditions>
-                        <condition id="-8" name="Compare two values" sid="755821144695697" type="System">
-                            <param id="0" name="First value">abs(scrollx - New_Player.X)</param>
+                        <condition id="-7" name="Compare instance variable" sid="508836309748365" type="New_Player">
+                            <param id="0" name="Instance variable">State</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">&quot;idle&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block any="1" sid="953303850168969">
+                            <conditions>
+                                <condition id="-18" name="On created" sid="523413169045690" type="New_Player" />
+                                <condition id="-2" name="On start of layout" sid="351317415087969" type="System" />
+                            </conditions>
+                            <actions>
+                                <action behavior="8Direction" id="5" name="Set acceleration" sid="743423863861676" type="New_Player">
+                                    <param id="0" name="Acceleration">New_Player.8Direction.MaxSpeed / New_Player.Time_To_Max_Walk_Speed</param>
+                                </action>
+                                <action behavior="8Direction" id="6" name="Set deceleration" sid="670430223336389" type="New_Player">
+                                    <param id="0" name="Deceleration">New_Player.8Direction.MaxSpeed / New_Player.Time_To_Decelerate</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block any="1" sid="113387992904246">
+                            <conditions>
+                                <condition id="2" name="Key is down" sid="984681266407698" type="Keyboard">
+                                    <param id="0" name="Key">38</param>
+                                </condition>
+                                <condition id="2" name="Key is down" sid="916284101377003" type="Keyboard">
+                                    <param id="0" name="Key">87</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action behavior="8Direction" id="7" name="Simulate control" sid="129016835716826" type="New_Player">
+                                    <param id="0" name="Control">2</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block any="1" sid="668805385408452">
+                            <conditions>
+                                <condition id="2" name="Key is down" sid="103059202981965" type="Keyboard">
+                                    <param id="0" name="Key">40</param>
+                                </condition>
+                                <condition id="2" name="Key is down" sid="448410988716932" type="Keyboard">
+                                    <param id="0" name="Key">83</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action behavior="8Direction" id="7" name="Simulate control" sid="426302750015890" type="New_Player">
+                                    <param id="0" name="Control">3</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block any="1" sid="403882146303012">
+                            <conditions>
+                                <condition id="2" name="Key is down" sid="254191793027211" type="Keyboard">
+                                    <param id="0" name="Key">68</param>
+                                </condition>
+                                <condition id="2" name="Key is down" sid="345996508158828" type="Keyboard">
+                                    <param id="0" name="Key">39</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action behavior="8Direction" id="7" name="Simulate control" sid="497687211058476" type="New_Player">
+                                    <param id="0" name="Control">1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block any="1" sid="177281702631830">
+                            <conditions>
+                                <condition id="2" name="Key is down" sid="468526208507449" type="Keyboard">
+                                    <param id="0" name="Key">65</param>
+                                </condition>
+                                <condition id="2" name="Key is down" sid="500579776454898" type="Keyboard">
+                                    <param id="0" name="Key">37</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action behavior="8Direction" id="7" name="Simulate control" sid="535657600854767" type="New_Player">
+                                    <param id="0" name="Control">0</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-group>
+        <event-group description="" sid="921549179914685" title="Camera_Follow">
+            <sub-events>
+                <event-block sid="124956369974119">
+                    <conditions>
+                        <condition id="-8" name="Is boolean instance variable set" sid="786397346417551" type="New_Player">
+                            <param id="0" name="Instance variable">Camera_Follow_Enabled</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="208687931707067">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="755821144695697" type="System">
+                                    <param id="0" name="First value">abs(scrollx - New_Player.X)</param>
+                                    <param id="1" name="Comparison">4</param>
+                                    <param id="2" name="Second value">New_Player.Camera_Follow_Threshold</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-5" name="Scroll to X" sid="443978196387447" type="System">
+                                    <param id="0" name="X">lerp(scrollx,New_Player.X, New_Player.Camera_Follow_Lerpval) </param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="424004740152854">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="156969604558960" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="-5" name="Scroll to X" sid="851074584728897" type="System">
+                                    <param id="0" name="X">New_Player.X</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="526662459382725">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="700453398115926" type="System">
+                                    <param id="0" name="First value">abs(scrolly - New_Player.Y)</param>
+                                    <param id="1" name="Comparison">4</param>
+                                    <param id="2" name="Second value">New_Player.Camera_Follow_Threshold</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-6" name="Scroll to Y" sid="210669293802432" type="System">
+                                    <param id="0" name="Y">lerp(scrolly,New_Player.Y, New_Player.Camera_Follow_Threshold) </param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="695316747172421">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="527976290209511" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="-6" name="Scroll to Y" sid="928876272079397" type="System">
+                                    <param id="0" name="Y">New_Player.Y</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-group>
+        <event-group description="" sid="857278282833571" title="Attacking">
+            <sub-events>
+                <variable constant="0" name="Attack_Cooldown_Timer" sid="392067979736950" static="1" type="number">0</variable>
+                <event-block sid="548543711755424">
+                    <conditions>
+                        <condition id="-18" name="On created" sid="940532040164665" type="Sword_Swipe" />
+                    </conditions>
+                    <actions>
+                        <action id="-3" name="Set position" sid="556646671400356" type="Sword_Swipe">
+                            <param id="0" name="X">New_Player.X + 32</param>
+                            <param id="1" name="Y">New_Player.Y</param>
+                        </action>
+                        <action behavior="Pin" id="0" name="Pin to object" sid="537200585986218" type="Sword_Swipe">
+                            <param id="0" name="Pin to">New_Player</param>
+                            <param id="1" name="Mode">0</param>
+                        </action>
+                        <action id="11" name="Set collisions enabled" sid="704850417599788" type="Sword_Swipe">
+                            <param id="0" name="Collisions">0</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="192838954709316">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="414087456595892" type="System">
+                            <param id="0" name="Variable">Attack_Cooldown_Timer</param>
                             <param id="1" name="Comparison">4</param>
-                            <param id="2" name="Second value">Camera_Follow_Threshold</param>
+                            <param id="2" name="Value">0</param>
                         </condition>
                     </conditions>
                     <actions>
-                        <action id="-5" name="Scroll to X" sid="443978196387447" type="System">
-                            <param id="0" name="X">lerp(scrollx,New_Player.X, Camera_Follow_Speed) </param>
+                        <action id="-11" name="Subtract from" sid="904117287871029" type="System">
+                            <param id="0" name="Variable">Attack_Cooldown_Timer</param>
+                            <param id="1" name="Value">dt</param>
                         </action>
                     </actions>
                 </event-block>
-                <event-block sid="424004740152854">
+                <event-block sid="800898571621735">
                     <conditions>
-                        <condition id="-22" name="Else" sid="156969604558960" type="System" />
+                        <condition id="0" name="On click" sid="348959714108702" type="Mouse">
+                            <param id="0" name="Mouse button">0</param>
+                            <param id="1" name="Click type">0</param>
+                        </condition>
                     </conditions>
-                    <actions>
-                        <action id="-5" name="Scroll to X" sid="851074584728897" type="System">
-                            <param id="0" name="X">New_Player.X</param>
-                        </action>
-                    </actions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="262681407002236">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="447420180669023" type="New_Player">
+                                    <param id="0" name="Instance variable">State</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">&quot;idle&quot;</param>
+                                </condition>
+                                <condition id="-14" name="Compare variable" sid="142221954181235" type="System">
+                                    <param id="0" name="Variable">Attack_Cooldown_Timer</param>
+                                    <param id="1" name="Comparison">3</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="4" name="Set animation" sid="425437459863594" type="Sword_Swipe">
+                                    <param id="0" name="Animation">&quot;Swipe&quot;</param>
+                                    <param id="1" name="From">1</param>
+                                </action>
+                                <action id="-10" name="Set value" sid="412382700561574" type="New_Player">
+                                    <param id="0" name="Instance variable">State</param>
+                                    <param id="1" name="Value">&quot;attacking&quot;</param>
+                                </action>
+                                <action id="11" name="Set collisions enabled" sid="829313132044057" type="Sword_Swipe">
+                                    <param id="0" name="Collisions">1</param>
+                                </action>
+                                <action id="-13" name="Set boolean" sid="462968137427896" type="New_Player">
+                                    <param id="0" name="Instance variable">Combo_Input</param>
+                                    <param id="1" name="Value">0</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="356439644813646">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="839065432319834" type="System" />
+                                <condition id="-7" name="Compare instance variable" sid="404543020817590" type="New_Player">
+                                    <param id="0" name="Instance variable">State</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">&quot;attacking&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-13" name="Set boolean" sid="417798942446466" type="New_Player">
+                                    <param id="0" name="Instance variable">Combo_Input</param>
+                                    <param id="1" name="Value">1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
                 </event-block>
-                <event-block sid="526662459382725">
+                <event-block sid="206272055263804">
                     <conditions>
-                        <condition id="-8" name="Compare two values" sid="700453398115926" type="System">
-                            <param id="0" name="First value">abs(scrolly - New_Player.Y)</param>
-                            <param id="1" name="Comparison">4</param>
-                            <param id="2" name="Second value">Camera_Follow_Threshold</param>
+                        <condition id="5" name="On any finished" sid="169233841538830" type="Sword_Swipe" />
+                        <condition id="2" inverted="1" name="Is playing" sid="413281260946860" type="Sword_Swipe">
+                            <param id="0" name="Animation">&quot;Default&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="882301539850808">
+                            <conditions>
+                                <condition id="2" name="Is playing" sid="151513421877746" type="Sword_Swipe">
+                                    <param id="0" name="Animation">&quot;Swipe&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-16" name="Wait" sid="825539223181241" type="System">
+                                    <param id="0" name="Seconds">0.2</param>
+                                </action>
+                            </actions>
+                            <sub-events>
+                                <event-block sid="179192011099812">
+                                    <conditions>
+                                        <condition id="-8" name="Is boolean instance variable set" sid="686861028512819" type="New_Player">
+                                            <param id="0" name="Instance variable">Combo_Input</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="4" name="Set animation" sid="512625886091068" type="Sword_Swipe">
+                                            <param id="0" name="Animation">&quot;Second_Swipe&quot;</param>
+                                            <param id="1" name="From">1</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="855710321662139">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="699167259070596" type="System" />
+                                    </conditions>
+                                    <actions>
+                                        <action id="4" name="Set animation" sid="655545686317984" type="Sword_Swipe">
+                                            <param id="0" name="Animation">&quot;Default&quot;</param>
+                                            <param id="1" name="From">1</param>
+                                        </action>
+                                        <action id="-10" name="Set value" sid="661407898442949" type="New_Player">
+                                            <param id="0" name="Instance variable">State</param>
+                                            <param id="1" name="Value">&quot;idle&quot;</param>
+                                        </action>
+                                        <action id="11" name="Set collisions enabled" sid="719411735912936" type="Sword_Swipe">
+                                            <param id="0" name="Collisions">0</param>
+                                        </action>
+                                        <action id="-9" name="Set value" sid="661807506678633" type="System">
+                                            <param id="0" name="Variable">Attack_Cooldown_Timer</param>
+                                            <param id="1" name="Value">New_Player.Attack_Cooldown</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="904983400094810">
+                    <conditions>
+                        <condition id="0" name="On collision with another object" sid="516618560528723" type="Sword_Swipe">
+                            <param id="0" name="Object">Training_Dummy</param>
                         </condition>
                     </conditions>
                     <actions>
-                        <action id="-6" name="Scroll to Y" sid="210669293802432" type="System">
-                            <param id="0" name="Y">lerp(scrolly,New_Player.Y,Camera_Follow_Speed) </param>
-                        </action>
-                    </actions>
-                </event-block>
-                <event-block sid="695316747172421">
-                    <conditions>
-                        <condition id="-22" name="Else" sid="527976290209511" type="System" />
-                    </conditions>
-                    <actions>
-                        <action id="-6" name="Scroll to Y" sid="928876272079397" type="System">
-                            <param id="0" name="Y">New_Player.Y</param>
+                        <action behavior="Flash" id="0" name="Flash" sid="316604418248603" type="Training_Dummy">
+                            <param id="0" name="&apos;On&apos; time">0.1</param>
+                            <param id="1" name="&apos;Off&apos; time">0.1</param>
+                            <param id="2" name="Duration">1.0</param>
                         </action>
                     </actions>
                 </event-block>
             </sub-events>
         </event-group>
+        <event-block sid="962504030683961">
+            <conditions>
+                <condition id="-11" inverted="1" name="Is within angle" sid="282654205007385" type="New_Player">
+                    <param id="0" name="Within">1</param>
+                    <param id="1" name="Angle">angle(New_Player.X, New_Player.Y, Mouse.X, Mouse.Y)</param>
+                </condition>
+                <condition id="-7" name="Compare instance variable" sid="609967097115986" type="New_Player">
+                    <param id="0" name="Instance variable">State</param>
+                    <param id="1" name="Comparison">0</param>
+                    <param id="2" name="Value">&quot;idle&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-21" name="Rotate toward position" sid="773068177970518" type="New_Player">
+                    <param id="0" name="Degrees">New_Player.Mouse_Follow_Speed</param>
+                    <param id="1" name="X">Mouse.X</param>
+                    <param id="2" name="Y">Mouse.Y</param>
+                </action>
+            </actions>
+        </event-block>
     </events>
 </c2eventsheet>
