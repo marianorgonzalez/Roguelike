@@ -16,6 +16,7 @@ Idea de historia:
 
 Ideas de enemigos:
  * Un perro que te persigue rapido pero muere de un solo golpe
+ * Un chabón con una cadena que solo se te acerca lentamente mientras gira la cadena, atacando en un circulo a su alrededor
 
 Ideas de bosses:
  * Entras a una sala toda oscura, solo ves un poco alrededor de tu personaje. Revisas un poco la habitacion y no encontras nada. De repente, empieza la intro

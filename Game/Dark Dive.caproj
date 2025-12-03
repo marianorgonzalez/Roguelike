@@ -1003,6 +1003,9 @@
                 <instance-variable name="State" sid="889253116165573" type="string" />
                 <instance-variable name="Combo_Input" sid="335613724257048" type="boolean" />
                 <instance-variable name="Attack_Cooldown" sid="712520464712220" type="number" />
+                <instance-variable name="Combo_Followup_Time" sid="694486782778506" type="number" />
+                <instance-variable name="Can_Attack" sid="282578894954254" type="boolean" />
+                <instance-variable name="Current_Attack" sid="653016657958815" type="string" />
             </instance-variables>
             <behaviors>
                 <behavior-type name="8Direction" sid="294505959368993">
@@ -1044,7 +1047,8 @@
                 <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="967290868991436" speed="5">
                     <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
                 </animation>
-                <animation framecount="11" loop="0" name="Swipe" pingpong="0" repeatcount="1" repeatto="0" sid="378541855769185" speed="40">
+                <animation framecount="12" loop="0" name="Swipe" pingpong="0" repeatcount="1" repeatto="0" sid="378541855769185" speed="40">
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
                     <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
                     <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
                     <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
@@ -1057,7 +1061,7 @@
                     <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
                     <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
                 </animation>
-                <animation framecount="11" loop="0" name="Second_Swipe" pingpong="0" repeatcount="1" repeatto="0" sid="693652709504236" speed="40">
+                <animation framecount="12" loop="0" name="Second_Swipe" pingpong="0" repeatcount="1" repeatto="0" sid="693652709504236" speed="40">
                     <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
                     <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
                     <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
@@ -1069,6 +1073,105 @@
                     <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
                     <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
                     <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                    <frame duration="1" hotspotX="0.529412" hotspotY="0.507692" />
+                </animation>
+                <animation framecount="12" loop="0" name="Lunge" pingpong="0" repeatcount="1" repeatto="0" sid="632536755321060" speed="40">
+                    <frame duration="1" hotspotX="0.507692" hotspotY="0.470588">
+                        <collision-poly>
+                            <point x="0" y="1" />
+                            <point x="0" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.507692" hotspotY="0.470588">
+                        <collision-poly>
+                            <point x="0" y="1" />
+                            <point x="0" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.507692" hotspotY="0.470588">
+                        <collision-poly>
+                            <point x="0" y="1" />
+                            <point x="0" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.507692" hotspotY="0.470588">
+                        <collision-poly>
+                            <point x="0" y="1" />
+                            <point x="0" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.507692" hotspotY="0.470588">
+                        <collision-poly>
+                            <point x="0" y="1" />
+                            <point x="0" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.507692" hotspotY="0.470588">
+                        <collision-poly>
+                            <point x="0" y="1" />
+                            <point x="0" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.507692" hotspotY="0.470588">
+                        <collision-poly>
+                            <point x="0" y="1" />
+                            <point x="0" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.507692" hotspotY="0.470588">
+                        <collision-poly>
+                            <point x="0" y="1" />
+                            <point x="0" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.507692" hotspotY="0.470588">
+                        <collision-poly>
+                            <point x="0" y="1" />
+                            <point x="0" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.507692" hotspotY="0.470588">
+                        <collision-poly>
+                            <point x="0" y="1" />
+                            <point x="0" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.507692" hotspotY="0.470588">
+                        <collision-poly>
+                            <point x="0" y="1" />
+                            <point x="0" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.492308" hotspotY="0.529412">
+                        <collision-poly>
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                            <point x="0" y="1" />
+                            <point x="0" y="0" />
+                        </collision-poly>
+                    </frame>
                 </animation>
             </animation-folder>
         </object-type>

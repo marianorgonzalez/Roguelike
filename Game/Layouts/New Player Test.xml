@@ -97,6 +97,9 @@
                         <State>idle</State>
                         <Combo_Input>false</Combo_Input>
                         <Attack_Cooldown>0.3</Attack_Cooldown>
+                        <Combo_Followup_Time>0.2</Combo_Followup_Time>
+                        <Can_Attack>true</Can_Attack>
+                        <Current_Attack>none</Current_Attack>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="8Direction">

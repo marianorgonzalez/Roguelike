@@ -5,30 +5,28 @@
     <events>
         <event-group description="" sid="224290480012190" title="Movement">
             <sub-events>
-                <event-block sid="629124561948347">
+                <event-block any="1" sid="953303850168969">
                     <conditions>
-                        <condition id="-7" name="Compare instance variable" sid="508836309748365" type="New_Player">
-                            <param id="0" name="Instance variable">State</param>
-                            <param id="1" name="Comparison">0</param>
-                            <param id="2" name="Value">&quot;idle&quot;</param>
+                        <condition id="-18" name="On created" sid="523413169045690" type="New_Player" />
+                        <condition id="-2" name="On start of layout" sid="351317415087969" type="System" />
+                    </conditions>
+                    <actions>
+                        <action behavior="8Direction" id="5" name="Set acceleration" sid="743423863861676" type="New_Player">
+                            <param id="0" name="Acceleration">New_Player.8Direction.MaxSpeed / New_Player.Time_To_Max_Walk_Speed</param>
+                        </action>
+                        <action behavior="8Direction" id="6" name="Set deceleration" sid="670430223336389" type="New_Player">
+                            <param id="0" name="Deceleration">New_Player.8Direction.MaxSpeed / New_Player.Time_To_Decelerate</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="620529403751273">
+                    <conditions>
+                        <condition id="0" name="On function" sid="897052819265278" type="Function">
+                            <param id="0" name="Name">&quot;MovementTick&quot;</param>
                         </condition>
                     </conditions>
                     <actions />
                     <sub-events>
-                        <event-block any="1" sid="953303850168969">
-                            <conditions>
-                                <condition id="-18" name="On created" sid="523413169045690" type="New_Player" />
-                                <condition id="-2" name="On start of layout" sid="351317415087969" type="System" />
-                            </conditions>
-                            <actions>
-                                <action behavior="8Direction" id="5" name="Set acceleration" sid="743423863861676" type="New_Player">
-                                    <param id="0" name="Acceleration">New_Player.8Direction.MaxSpeed / New_Player.Time_To_Max_Walk_Speed</param>
-                                </action>
-                                <action behavior="8Direction" id="6" name="Set deceleration" sid="670430223336389" type="New_Player">
-                                    <param id="0" name="Deceleration">New_Player.8Direction.MaxSpeed / New_Player.Time_To_Decelerate</param>
-                                </action>
-                            </actions>
-                        </event-block>
                         <event-block any="1" sid="113387992904246">
                             <conditions>
                                 <condition id="2" name="Key is down" sid="984681266407698" type="Keyboard">
@@ -158,6 +156,9 @@
         <event-group description="" sid="857278282833571" title="Attacking">
             <sub-events>
                 <variable constant="0" name="Attack_Cooldown_Timer" sid="392067979736950" static="1" type="number">0</variable>
+                <variable constant="0" name="Current_Attacl" sid="756369459489954" static="1" type="text">none</variable>
+                <variable constant="0" name="Combo_Followup_Timer" sid="191639882359862" static="1" type="number">0</variable>
+                <variable constant="0" name="Checking_For_Combo_Follow_Up" sid="764623572252553" static="1" type="number">0</variable>
                 <event-block sid="548543711755424">
                     <conditions>
                         <condition id="-18" name="On created" sid="940532040164665" type="Sword_Swipe" />
@@ -193,9 +194,8 @@
                 </event-block>
                 <event-block sid="800898571621735">
                     <conditions>
-                        <condition id="0" name="On click" sid="348959714108702" type="Mouse">
-                            <param id="0" name="Mouse button">0</param>
-                            <param id="1" name="Click type">0</param>
+                        <condition id="0" name="On function" sid="348959714108702" type="Function">
+                            <param id="0" name="Name">&quot;PlayerAttack&quot;</param>
                         </condition>
                     </conditions>
                     <actions />
@@ -203,42 +203,21 @@
                         <event-block sid="262681407002236">
                             <conditions>
                                 <condition id="-7" name="Compare instance variable" sid="447420180669023" type="New_Player">
-                                    <param id="0" name="Instance variable">State</param>
+                                    <param id="0" name="Instance variable">Current_Attack</param>
                                     <param id="1" name="Comparison">0</param>
-                                    <param id="2" name="Value">&quot;idle&quot;</param>
-                                </condition>
-                                <condition id="-14" name="Compare variable" sid="142221954181235" type="System">
-                                    <param id="0" name="Variable">Attack_Cooldown_Timer</param>
-                                    <param id="1" name="Comparison">3</param>
-                                    <param id="2" name="Value">0</param>
+                                    <param id="2" name="Value">&quot;none&quot;</param>
                                 </condition>
                             </conditions>
                             <actions>
-                                <action id="4" name="Set animation" sid="425437459863594" type="Sword_Swipe">
-                                    <param id="0" name="Animation">&quot;Swipe&quot;</param>
-                                    <param id="1" name="From">1</param>
-                                </action>
-                                <action id="-10" name="Set value" sid="412382700561574" type="New_Player">
-                                    <param id="0" name="Instance variable">State</param>
-                                    <param id="1" name="Value">&quot;attacking&quot;</param>
-                                </action>
-                                <action id="11" name="Set collisions enabled" sid="829313132044057" type="Sword_Swipe">
-                                    <param id="0" name="Collisions">1</param>
-                                </action>
-                                <action id="-13" name="Set boolean" sid="462968137427896" type="New_Player">
-                                    <param id="0" name="Instance variable">Combo_Input</param>
-                                    <param id="1" name="Value">0</param>
+                                <action id="0" name="Call function" sid="168753196750314" type="Function">
+                                    <param id="0" name="Name">&quot;NextAttackInCurrentCombo&quot;</param>
+                                    <param id="1" name="Parameter {n}"></param>
                                 </action>
                             </actions>
                         </event-block>
                         <event-block sid="356439644813646">
                             <conditions>
                                 <condition id="-22" name="Else" sid="839065432319834" type="System" />
-                                <condition id="-7" name="Compare instance variable" sid="404543020817590" type="New_Player">
-                                    <param id="0" name="Instance variable">State</param>
-                                    <param id="1" name="Comparison">0</param>
-                                    <param id="2" name="Value">&quot;attacking&quot;</param>
-                                </condition>
                             </conditions>
                             <actions>
                                 <action id="-13" name="Set boolean" sid="417798942446466" type="New_Player">
@@ -252,60 +231,248 @@
                 <event-block sid="206272055263804">
                     <conditions>
                         <condition id="5" name="On any finished" sid="169233841538830" type="Sword_Swipe" />
-                        <condition id="2" inverted="1" name="Is playing" sid="413281260946860" type="Sword_Swipe">
-                            <param id="0" name="Animation">&quot;Default&quot;</param>
+                        <condition id="-7" name="Compare instance variable" sid="413281260946860" type="New_Player">
+                            <param id="0" name="Instance variable">Current_Attack</param>
+                            <param id="1" name="Comparison">1</param>
+                            <param id="2" name="Value">&quot;none&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="11" name="Set collisions enabled" sid="332565659180643" type="Sword_Swipe">
+                            <param id="0" name="Collisions">0</param>
+                        </action>
+                        <action id="0" name="Call function" sid="452491609355975" type="Function">
+                            <param id="0" name="Name">&quot;CheckForComboFollowup&quot;</param>
+                            <param id="1" name="Parameter {n}"></param>
+                        </action>
+                        <action id="-41" name="Wait for signal" sid="889414325814488" type="System">
+                            <param id="0" name="Tag">&quot;ComboFollowupWaitFinished&quot;</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="896829098277239">
+                            <conditions>
+                                <condition id="-8" name="Is boolean instance variable set" sid="951333827086981" type="New_Player">
+                                    <param id="0" name="Instance variable">Combo_Input</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="863804657712001" type="Function">
+                                    <param id="0" name="Name">&quot;NextAttackInCurrentCombo&quot;</param>
+                                    <param id="1" name="Parameter {n}"></param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="552283122053133">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="677881132561294" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="536286122311756" type="Function">
+                                    <param id="0" name="Name">&quot;OnPlayerAttackEnded&quot;</param>
+                                    <param id="1" name="Parameter {n}"></param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="586147262887388">
+                    <conditions>
+                        <condition id="0" name="On function" sid="114457030881410" type="Function">
+                            <param id="0" name="Name">&quot;CheckForComboFollowup&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-16" name="Wait" sid="974023598255474" type="System">
+                            <param id="0" name="Seconds">0</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="484868935187196">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="160409197875429" type="New_Player">
+                                    <param id="0" name="Instance variable">Current_Attack</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">&quot;lunge&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-42" name="Signal" sid="443612872893875" type="System">
+                                    <param id="0" name="Tag">&quot;ComboFollowupWaitFinished&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="182639591656434">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="286375082341091" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="718133449132614" type="System">
+                                    <param id="0" name="Variable">Combo_Followup_Timer</param>
+                                    <param id="1" name="Value">New_Player.Combo_Followup_Time</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="628140719079703" type="System">
+                                    <param id="0" name="Variable">Checking_For_Combo_Follow_Up</param>
+                                    <param id="1" name="Value">1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="936234460128251">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="380834712829475" type="System">
+                            <param id="0" name="Variable">Checking_For_Combo_Follow_Up</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">1</param>
                         </condition>
                     </conditions>
                     <actions />
                     <sub-events>
-                        <event-block sid="882301539850808">
+                        <event-block any="1" sid="668378733267376">
                             <conditions>
-                                <condition id="2" name="Is playing" sid="151513421877746" type="Sword_Swipe">
-                                    <param id="0" name="Animation">&quot;Swipe&quot;</param>
+                                <condition id="-14" name="Compare variable" sid="916963365735434" type="System">
+                                    <param id="0" name="Variable">Combo_Followup_Timer</param>
+                                    <param id="1" name="Comparison">3</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                                <condition id="-8" name="Is boolean instance variable set" sid="207547843183815" type="New_Player">
+                                    <param id="0" name="Instance variable">Combo_Input</param>
                                 </condition>
                             </conditions>
                             <actions>
-                                <action id="-16" name="Wait" sid="825539223181241" type="System">
-                                    <param id="0" name="Seconds">0.2</param>
+                                <action id="-42" name="Signal" sid="610773513977461" type="System">
+                                    <param id="0" name="Tag">&quot;ComboFollowupWaitFinished&quot;</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="773498025463113" type="System">
+                                    <param id="0" name="Variable">Checking_For_Combo_Follow_Up</param>
+                                    <param id="1" name="Value">0</param>
                                 </action>
                             </actions>
-                            <sub-events>
-                                <event-block sid="179192011099812">
-                                    <conditions>
-                                        <condition id="-8" name="Is boolean instance variable set" sid="686861028512819" type="New_Player">
-                                            <param id="0" name="Instance variable">Combo_Input</param>
-                                        </condition>
-                                    </conditions>
-                                    <actions>
-                                        <action id="4" name="Set animation" sid="512625886091068" type="Sword_Swipe">
-                                            <param id="0" name="Animation">&quot;Second_Swipe&quot;</param>
-                                            <param id="1" name="From">1</param>
-                                        </action>
-                                    </actions>
-                                </event-block>
-                                <event-block sid="855710321662139">
-                                    <conditions>
-                                        <condition id="-22" name="Else" sid="699167259070596" type="System" />
-                                    </conditions>
-                                    <actions>
-                                        <action id="4" name="Set animation" sid="655545686317984" type="Sword_Swipe">
-                                            <param id="0" name="Animation">&quot;Default&quot;</param>
-                                            <param id="1" name="From">1</param>
-                                        </action>
-                                        <action id="-10" name="Set value" sid="661407898442949" type="New_Player">
-                                            <param id="0" name="Instance variable">State</param>
-                                            <param id="1" name="Value">&quot;idle&quot;</param>
-                                        </action>
-                                        <action id="11" name="Set collisions enabled" sid="719411735912936" type="Sword_Swipe">
-                                            <param id="0" name="Collisions">0</param>
-                                        </action>
-                                        <action id="-9" name="Set value" sid="661807506678633" type="System">
-                                            <param id="0" name="Variable">Attack_Cooldown_Timer</param>
-                                            <param id="1" name="Value">New_Player.Attack_Cooldown</param>
-                                        </action>
-                                    </actions>
-                                </event-block>
-                            </sub-events>
+                        </event-block>
+                        <event-block sid="165515846555691">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="131650552978231" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="-11" name="Subtract from" sid="363841424068702" type="System">
+                                    <param id="0" name="Variable">Combo_Followup_Timer</param>
+                                    <param id="1" name="Value">dt</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="882301539850808">
+                    <conditions>
+                        <condition id="0" name="On function" sid="966366281982430" type="Function">
+                            <param id="0" name="Name">&quot;OnPlayerAttackEnded&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="4" name="Set animation" sid="452495558604046" type="Sword_Swipe">
+                            <param id="0" name="Animation">&quot;Default&quot;</param>
+                            <param id="1" name="From">1</param>
+                        </action>
+                        <action id="11" name="Set collisions enabled" sid="362834585087666" type="Sword_Swipe">
+                            <param id="0" name="Collisions">0</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="181172536652328" type="New_Player">
+                            <param id="0" name="Instance variable">Current_Attack</param>
+                            <param id="1" name="Value">&quot;none&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="158190492555223">
+                    <conditions>
+                        <condition id="0" name="On function" sid="701269204490157" type="Function">
+                            <param id="0" name="Name">&quot;NextAttackInCurrentCombo&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-13" name="Set boolean" sid="175322198512927" type="New_Player">
+                            <param id="0" name="Instance variable">Combo_Input</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="11" name="Set collisions enabled" sid="732040255243193" type="Sword_Swipe">
+                            <param id="0" name="Collisions">1</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="840322821790003">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="766161273030600" type="New_Player">
+                                    <param id="0" name="Instance variable">Current_Attack</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">&quot;none&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="4" name="Set animation" sid="518353145171764" type="Sword_Swipe">
+                                    <param id="0" name="Animation">&quot;Swipe&quot;</param>
+                                    <param id="1" name="From">1</param>
+                                </action>
+                                <action id="-10" name="Set value" sid="611123562144863" type="New_Player">
+                                    <param id="0" name="Instance variable">Current_Attack</param>
+                                    <param id="1" name="Value">&quot;swipe&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="800319409794692">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="759132345915092" type="System" />
+                                <condition id="-7" name="Compare instance variable" sid="699431704776482" type="New_Player">
+                                    <param id="0" name="Instance variable">Current_Attack</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">&quot;swipe&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="4" name="Set animation" sid="372783554802877" type="Sword_Swipe">
+                                    <param id="0" name="Animation">&quot;Second_Swipe&quot;</param>
+                                    <param id="1" name="From">1</param>
+                                </action>
+                                <action id="-10" name="Set value" sid="832815262709293" type="New_Player">
+                                    <param id="0" name="Instance variable">Current_Attack</param>
+                                    <param id="1" name="Value">&quot;second_swipe&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="126422627368723">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="731487672968267" type="System" />
+                                <condition id="-7" name="Compare instance variable" sid="570345941292959" type="New_Player">
+                                    <param id="0" name="Instance variable">Current_Attack</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">&quot;second_swipe&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="4" name="Set animation" sid="549156121910042" type="Sword_Swipe">
+                                    <param id="0" name="Animation">&quot;Lunge&quot;</param>
+                                    <param id="1" name="From">1</param>
+                                </action>
+                                <action id="-10" name="Set value" sid="645739818979062" type="New_Player">
+                                    <param id="0" name="Instance variable">Current_Attack</param>
+                                    <param id="1" name="Value">&quot;lunge&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="112940884132734">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="878958254313767" type="System" />
+                                <condition id="-7" name="Compare instance variable" sid="686328713098041" type="New_Player">
+                                    <param id="0" name="Instance variable">Current_Attack</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">&quot;lunge&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="466927497250480" type="Function">
+                                    <param id="0" name="Name">&quot;OnPlayerAttackEnded&quot;</param>
+                                    <param id="1" name="Parameter {n}"></param>
+                                </action>
+                            </actions>
                         </event-block>
                     </sub-events>
                 </event-block>
@@ -319,7 +486,7 @@
                         <action behavior="Flash" id="0" name="Flash" sid="316604418248603" type="Training_Dummy">
                             <param id="0" name="&apos;On&apos; time">0.1</param>
                             <param id="1" name="&apos;Off&apos; time">0.1</param>
-                            <param id="2" name="Duration">1.0</param>
+                            <param id="2" name="Duration">0.2</param>
                         </action>
                     </actions>
                 </event-block>
@@ -342,6 +509,31 @@
                     <param id="0" name="Degrees">New_Player.Mouse_Follow_Speed</param>
                     <param id="1" name="X">Mouse.X</param>
                     <param id="2" name="Y">Mouse.Y</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="289806483585413">
+            <conditions>
+                <condition id="-1" name="Every tick" sid="135693941509854" type="System" />
+            </conditions>
+            <actions>
+                <action id="0" name="Call function" sid="168105800870655" type="Function">
+                    <param id="0" name="Name">&quot;MovementTick&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="636330740663547">
+            <conditions>
+                <condition id="0" name="On click" sid="677797325859036" type="Mouse">
+                    <param id="0" name="Mouse button">0</param>
+                    <param id="1" name="Click type">0</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="0" name="Call function" sid="860124164697135" type="Function">
+                    <param id="0" name="Name">&quot;PlayerAttack&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
                 </action>
             </actions>
         </event-block>
