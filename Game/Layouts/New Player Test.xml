@@ -100,6 +100,8 @@
                         <Combo_Followup_Time>0.2</Combo_Followup_Time>
                         <Can_Attack>true</Can_Attack>
                         <Current_Attack>none</Current_Attack>
+                        <Is_Attacking>false</Is_Attacking>
+                        <Base_Walk_Speed>150</Base_Walk_Speed>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="8Direction">

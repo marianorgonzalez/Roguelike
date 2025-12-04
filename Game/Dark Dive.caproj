@@ -1006,6 +1006,8 @@
                 <instance-variable name="Combo_Followup_Time" sid="694486782778506" type="number" />
                 <instance-variable name="Can_Attack" sid="282578894954254" type="boolean" />
                 <instance-variable name="Current_Attack" sid="653016657958815" type="string" />
+                <instance-variable name="Is_Attacking" sid="257194729719171" type="boolean" />
+                <instance-variable name="Base_Walk_Speed" sid="266163129653496" type="number" />
             </instance-variables>
             <behaviors>
                 <behavior-type name="8Direction" sid="294505959368993">

@@ -241,6 +241,10 @@
                         <action id="11" name="Set collisions enabled" sid="332565659180643" type="Sword_Swipe">
                             <param id="0" name="Collisions">0</param>
                         </action>
+                        <action id="-13" name="Set boolean" sid="847301917370334" type="New_Player">
+                            <param id="0" name="Instance variable">Is_Attacking</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
                         <action id="0" name="Call function" sid="452491609355975" type="Function">
                             <param id="0" name="Name">&quot;CheckForComboFollowup&quot;</param>
                             <param id="1" name="Parameter {n}"></param>
@@ -381,6 +385,10 @@
                             <param id="0" name="Instance variable">Current_Attack</param>
                             <param id="1" name="Value">&quot;none&quot;</param>
                         </action>
+                        <action id="-13" name="Set boolean" sid="575342651062150" type="New_Player">
+                            <param id="0" name="Instance variable">Is_Attacking</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
                     </actions>
                 </event-block>
                 <event-block sid="158190492555223">
@@ -396,6 +404,10 @@
                         </action>
                         <action id="11" name="Set collisions enabled" sid="732040255243193" type="Sword_Swipe">
                             <param id="0" name="Collisions">1</param>
+                        </action>
+                        <action id="-13" name="Set boolean" sid="964583915295567" type="New_Player">
+                            <param id="0" name="Instance variable">Is_Attacking</param>
+                            <param id="1" name="Value">1</param>
                         </action>
                     </actions>
                     <sub-events>
@@ -509,6 +521,28 @@
                     <param id="0" name="Degrees">New_Player.Mouse_Follow_Speed</param>
                     <param id="1" name="X">Mouse.X</param>
                     <param id="2" name="Y">Mouse.Y</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="640751358181750">
+            <conditions>
+                <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="757323203140186" type="New_Player">
+                    <param id="0" name="Instance variable">Is_Attacking</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action behavior="8Direction" id="4" name="Set max speed" sid="365726314726206" type="New_Player">
+                    <param id="0" name="Max Speed">New_Player.Base_Walk_Speed</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="550609723581712">
+            <conditions>
+                <condition id="-22" name="Else" sid="185647139957202" type="System" />
+            </conditions>
+            <actions>
+                <action behavior="8Direction" id="4" name="Set max speed" sid="322331553804899" type="New_Player">
+                    <param id="0" name="Max Speed">New_Player.Base_Walk_Speed / 2</param>
                 </action>
             </actions>
         </event-block>
