@@ -79,64 +79,7 @@
             <use-render-cells>0</use-render-cells>
             <blend-mode>0</blend-mode>
             <effect-fallback>0</effect-fallback>
-            <instances>
-                <instance type="New_Player" uid="47">
-                    <properties>
-                        <initial-visibility>Visible</initial-visibility>
-                        <initial-animation>Default</initial-animation>
-                        <initial-frame>0</initial-frame>
-                        <collisions>Enabled</collisions>
-                    </properties>
-                    <instance-variables>
-                        <Time_To_Max_Walk_Speed>0.2</Time_To_Max_Walk_Speed>
-                        <Time_To_Decelerate>0.2</Time_To_Decelerate>
-                        <Camera_Follow_Enabled>true</Camera_Follow_Enabled>
-                        <Camera_Follow_Threshold>0.1</Camera_Follow_Threshold>
-                        <Camera_Follow_Lerpval>0.1</Camera_Follow_Lerpval>
-                        <Mouse_Follow_Speed>5</Mouse_Follow_Speed>
-                        <State>idle</State>
-                        <Combo_Input>false</Combo_Input>
-                        <Attack_Cooldown>0.3</Attack_Cooldown>
-                        <Combo_Followup_Time>0.2</Combo_Followup_Time>
-                        <Can_Attack>true</Can_Attack>
-                        <Current_Attack>none</Current_Attack>
-                        <Is_Attacking>false</Is_Attacking>
-                        <Base_Walk_Speed>150</Base_Walk_Speed>
-                    </instance-variables>
-                    <behavior-instances>
-                        <behavior-instance type="8Direction">
-                            <properties>
-                                <max-speed>150</max-speed>
-                                <acceleration>600</acceleration>
-                                <deceleration>500</deceleration>
-                                <directions>8 directions</directions>
-                                <set-angle>No</set-angle>
-                                <default-controls>No</default-controls>
-                                <initial-state>Enabled</initial-state>
-                            </properties>
-                        </behavior-instance>
-                        <behavior-instance type="ScrollTo">
-                            <properties>
-                                <initial-state>Disabled</initial-state>
-                            </properties>
-                        </behavior-instance>
-                    </behavior-instances>
-                    <blend-mode>0</blend-mode>
-                    <effect-fallback>0</effect-fallback>
-                    <world>
-                        <x>220.977874756</x>
-                        <y>213.226104736</y>
-                        <z>0</z>
-                        <width>32</width>
-                        <height>32</height>
-                        <depth>0</depth>
-                        <hotspotX>0.5</hotspotX>
-                        <hotspotY>0.5</hotspotY>
-                        <angle>0</angle>
-                        <opacity>1</opacity>
-                    </world>
-                </instance>
-            </instances>
+            <instances />
             <effects />
         </layer>
         <layer name="VFX" sid="560181668409071">
@@ -170,6 +113,62 @@
                     <world>
                         <x>436.414031982</x>
                         <y>117.889022827</y>
+                        <z>0</z>
+                        <width>32</width>
+                        <height>32</height>
+                        <depth>0</depth>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="New_Player" uid="47">
+                    <properties>
+                        <initial-visibility>Visible</initial-visibility>
+                        <initial-animation>Default</initial-animation>
+                        <initial-frame>0</initial-frame>
+                        <collisions>Enabled</collisions>
+                    </properties>
+                    <instance-variables>
+                        <Time_To_Max_Walk_Speed>0.2</Time_To_Max_Walk_Speed>
+                        <Time_To_Decelerate>0.2</Time_To_Decelerate>
+                        <Camera_Follow_Enabled>true</Camera_Follow_Enabled>
+                        <Camera_Follow_Threshold>0.1</Camera_Follow_Threshold>
+                        <Camera_Follow_Lerpval>0.1</Camera_Follow_Lerpval>
+                        <Mouse_Follow_Speed>5</Mouse_Follow_Speed>
+                        <State>idle</State>
+                        <Combo_Input>false</Combo_Input>
+                        <Attack_Cooldown>0.3</Attack_Cooldown>
+                        <Combo_Followup_Time>0.2</Combo_Followup_Time>
+                        <Can_Attack>true</Can_Attack>
+                        <Current_Attack>none</Current_Attack>
+                        <Is_Attacking>false</Is_Attacking>
+                        <Base_Walk_Speed>150</Base_Walk_Speed>
+                    </instance-variables>
+                    <behavior-instances>
+                        <behavior-instance type="8Direction">
+                            <properties>
+                                <max-speed>200</max-speed>
+                                <acceleration>600</acceleration>
+                                <deceleration>500</deceleration>
+                                <directions>8 directions</directions>
+                                <set-angle>No</set-angle>
+                                <default-controls>Yes</default-controls>
+                                <initial-state>Enabled</initial-state>
+                            </properties>
+                        </behavior-instance>
+                        <behavior-instance type="ScrollTo">
+                            <properties>
+                                <initial-state>Enabled</initial-state>
+                            </properties>
+                        </behavior-instance>
+                    </behavior-instances>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>264.294433594</x>
+                        <y>187.555923462</y>
                         <z>0</z>
                         <width>32</width>
                         <height>32</height>

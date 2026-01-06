@@ -1020,6 +1020,7 @@
             <container>
                 <type>New_Player</type>
                 <type>Sword_Swipe</type>
+                <type>New_Player_Visual</type>
             </container>
             <animation-folder>
                 <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="519989949735302" speed="5">
@@ -1044,6 +1045,7 @@
             <container>
                 <type>New_Player</type>
                 <type>Sword_Swipe</type>
+                <type>New_Player_Visual</type>
             </container>
             <animation-folder>
                 <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="967290868991436" speed="5">
@@ -1187,6 +1189,34 @@
             <animation-folder>
                 <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="482753781726035" speed="5">
                     <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="New_Player_Visual" sid="363439328997401">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="Pin" sid="134171266706630">
+                    <behavior id="Pin" />
+                </behavior-type>
+            </behaviors>
+            <container>
+                <type>New_Player</type>
+                <type>Sword_Swipe</type>
+                <type>New_Player_Visual</type>
+            </container>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="236702951814629" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.516129" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\rogues.png">
+                        <collision-poly>
+                            <point x="0.431973" y="0.387097" />
+                            <point x="0.663265" y="0.387097" />
+                            <point x="0.663265" y="0.637097" />
+                            <point x="0.663265" y="0.637097" />
+                            <point x="0.663265" y="0.637097" />
+                            <point x="0.663265" y="0.637097" />
+                            <point x="0.377551" y="0.637097" />
+                        </collision-poly>
+                    </frame>
                 </animation>
             </animation-folder>
         </object-type>

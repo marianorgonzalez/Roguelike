@@ -177,6 +177,20 @@
                         </action>
                     </actions>
                 </event-block>
+                <event-block sid="841975649809110">
+                    <conditions>
+                        <condition id="-18" name="On created" sid="544004912221616" type="New_Player_Visual" />
+                    </conditions>
+                    <actions>
+                        <action behavior="Pin" id="0" name="Pin to object" sid="254028865960019" type="New_Player_Visual">
+                            <param id="0" name="Pin to">New_Player</param>
+                            <param id="1" name="Mode">1</param>
+                        </action>
+                        <action id="11" name="Set collisions enabled" sid="385176811852284" type="New_Player_Visual">
+                            <param id="0" name="Collisions">0</param>
+                        </action>
+                    </actions>
+                </event-block>
                 <event-block sid="192838954709316">
                     <conditions>
                         <condition id="-14" name="Compare variable" sid="414087456595892" type="System">
@@ -506,21 +520,12 @@
         </event-group>
         <event-block sid="962504030683961">
             <conditions>
-                <condition id="-11" inverted="1" name="Is within angle" sid="282654205007385" type="New_Player">
-                    <param id="0" name="Within">1</param>
-                    <param id="1" name="Angle">angle(New_Player.X, New_Player.Y, Mouse.X, Mouse.Y)</param>
-                </condition>
-                <condition id="-7" name="Compare instance variable" sid="609967097115986" type="New_Player">
-                    <param id="0" name="Instance variable">State</param>
-                    <param id="1" name="Comparison">0</param>
-                    <param id="2" name="Value">&quot;idle&quot;</param>
-                </condition>
+                <condition id="-1" name="Every tick" sid="540460044760670" type="System" />
             </conditions>
             <actions>
-                <action id="-21" name="Rotate toward position" sid="773068177970518" type="New_Player">
-                    <param id="0" name="Degrees">New_Player.Mouse_Follow_Speed</param>
-                    <param id="1" name="X">Mouse.X</param>
-                    <param id="2" name="Y">Mouse.Y</param>
+                <action id="-22" name="Set angle toward position" sid="547913685158581" type="Sword_Swipe">
+                    <param id="0" name="X">Mouse.X</param>
+                    <param id="1" name="Y">Mouse.Y</param>
                 </action>
             </actions>
         </event-block>
