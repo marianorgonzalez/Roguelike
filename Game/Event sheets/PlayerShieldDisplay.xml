@@ -1,0 +1,134 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>PlayerShieldDisplay</name>
+    <events>
+        <event-block sid="992227863876967">
+            <conditions>
+                <condition id="-18" name="On created" sid="967177284754754" type="ShieldCooldownText" />
+            </conditions>
+            <actions>
+                <action id="5" name="Set web font" sid="527871964063674" type="ShieldCooldownText">
+                    <param id="0" name="Family name">&quot;dungeon_moderegular&quot;</param>
+                    <param id="1" name="CSS URL">&quot;stylesheet.css&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="891172707576351">
+            <conditions>
+                <condition id="0" name="On function" sid="975916558867675" type="Function">
+                    <param id="0" name="Name">&quot;DrawShieldUI&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Destroy" sid="799886837727704" type="ShieldIcon" />
+                <action id="-9" name="Destroy" sid="458305277296974" type="ShieldCooldownText" />
+                <action id="-9" name="Destroy" sid="344329586688947" type="CooldownTimerBackground" />
+                <action id="-3" name="Create object" sid="641427981654800" type="System">
+                    <param id="0" name="Object to create">ShieldIcon</param>
+                    <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
+                    <param id="2" name="X">32</param>
+                    <param id="3" name="Y">ViewportBottom(&quot;UI_Fixed_To_Screen&quot;) - 32</param>
+                </action>
+                <action id="-3" name="Create object" sid="565162835968031" type="System">
+                    <param id="0" name="Object to create">ShieldCooldownText</param>
+                    <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
+                    <param id="2" name="X">32 + ShieldIcon.Width / 3</param>
+                    <param id="3" name="Y">ShieldIcon.Y + ShieldIcon.Height / 3</param>
+                </action>
+                <action id="-3" name="Create object" sid="154412822800905" type="System">
+                    <param id="0" name="Object to create">CooldownTimerBackground</param>
+                    <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
+                    <param id="2" name="X">ShieldCooldownText.X</param>
+                    <param id="3" name="Y">ShieldCooldownText.Y</param>
+                </action>
+                <action id="-24" name="Move to top" sid="196632515245887" type="CooldownTimerBackground" />
+                <action id="-24" name="Move to top" sid="109861691762459" type="ShieldCooldownText" />
+                <action id="-10" name="Set value" sid="119709861117041" type="ShieldIcon">
+                    <param id="0" name="Instance variable">ShieldCooldown</param>
+                    <param id="1" name="Value">Player.Player_Shield_Cooldown</param>
+                </action>
+                <action id="0" name="Set text" sid="280890769625152" type="ShieldCooldownText">
+                    <param id="0" name="Text">ShieldIcon.ShieldCooldown</param>
+                </action>
+                <action id="-15" name="Set visible" sid="405791006498894" type="ShieldCooldownText">
+                    <param id="0" name="Visibility">0</param>
+                </action>
+                <action id="-15" name="Set visible" sid="433808316977476" type="CooldownTimerBackground">
+                    <param id="0" name="Visibility">0</param>
+                </action>
+                <action id="-5" name="Set width" sid="976404701648606" type="ShieldCooldownText">
+                    <param id="0" name="Width">CooldownTimerBackground.Width</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="593538652428096">
+            <conditions>
+                <condition id="-18" name="On created" sid="175410913151490" type="Turn" />
+                <condition id="-7" name="Compare instance variable" sid="820391071397383" type="ShieldIcon">
+                    <param id="0" name="Instance variable">CooldownTimer</param>
+                    <param id="1" name="Comparison">4</param>
+                    <param id="2" name="Value">0</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-12" name="Subtract from" sid="953806795744623" type="ShieldIcon">
+                    <param id="0" name="Instance variable">CooldownTimer</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action id="0" name="Set text" sid="122424167726448" type="ShieldCooldownText">
+                    <param id="0" name="Text">ShieldIcon.CooldownTimer</param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="540582648310603">
+                    <conditions>
+                        <condition id="-7" name="Compare instance variable" sid="732897418329191" type="ShieldIcon">
+                            <param id="0" name="Instance variable">CooldownTimer</param>
+                            <param id="1" name="Comparison">3</param>
+                            <param id="2" name="Value">0</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="4" name="Set animation" sid="119800962800371" type="ShieldIcon">
+                            <param id="0" name="Animation">&quot;Default&quot;</param>
+                            <param id="1" name="From">1</param>
+                        </action>
+                        <action id="-15" name="Set visible" sid="268258332113258" type="ShieldCooldownText">
+                            <param id="0" name="Visibility">0</param>
+                        </action>
+                        <action id="-15" name="Set visible" sid="921463413908232" type="CooldownTimerBackground">
+                            <param id="0" name="Visibility">0</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="830131097515331">
+            <conditions>
+                <condition id="0" name="On function" sid="171739343818321" type="Function">
+                    <param id="0" name="Name">&quot;ShieldActivated&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-10" name="Set value" sid="956300992147795" type="ShieldIcon">
+                    <param id="0" name="Instance variable">CooldownTimer</param>
+                    <param id="1" name="Value">ShieldIcon.ShieldCooldown</param>
+                </action>
+                <action id="4" name="Set animation" sid="718452266215016" type="ShieldIcon">
+                    <param id="0" name="Animation">&quot;OnCooldown&quot;</param>
+                    <param id="1" name="From">1</param>
+                </action>
+                <action id="0" name="Set text" sid="948123057934448" type="ShieldCooldownText">
+                    <param id="0" name="Text">ShieldIcon.CooldownTimer</param>
+                </action>
+                <action id="-15" name="Set visible" sid="254304394482664" type="ShieldCooldownText">
+                    <param id="0" name="Visibility">1</param>
+                </action>
+                <action id="-15" name="Set visible" sid="495665813912274" type="CooldownTimerBackground">
+                    <param id="0" name="Visibility">1</param>
+                </action>
+            </actions>
+        </event-block>
+    </events>
+</c2eventsheet>

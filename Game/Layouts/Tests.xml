@@ -53,6 +53,7 @@
                         <Is_Invincible>false</Is_Invincible>
                         <Accepts_Input>0</Accepts_Input>
                         <Shielded_This_Tick>false</Shielded_This_Tick>
+                        <Player_Shield_Cooldown>6</Player_Shield_Cooldown>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="CollisionRaycast">

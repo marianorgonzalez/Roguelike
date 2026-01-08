@@ -342,6 +342,7 @@
                     <instance-variable name="Is_Invincible" sid="245693613350192" type="boolean" />
                     <instance-variable name="Accepts_Input" sid="562828567781608" type="number" />
                     <instance-variable name="Shielded_This_Tick" sid="409073051647050" type="boolean" />
+                    <instance-variable name="Player_Shield_Cooldown" sid="391237898388147" type="number" />
                 </instance-variables>
                 <behaviors>
                     <behavior-type name="BoundToLayout" sid="686772377767337">
@@ -524,6 +525,59 @@
             <object-type name="9patch" sid="519133248966094">
                 <plugin id="NinePatch" />
                 <texture original-source="C:\Users\Maria\Downloads\ui_big_pieces.png" />
+            </object-type>
+            <object-type name="ShieldIcon" sid="878704667965582">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="ShieldCooldown" sid="659300841822745" type="number" />
+                    <instance-variable name="CooldownTimer" sid="764743231220969" type="number" />
+                </instance-variables>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="158781327414867" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="1" />
+                                <point x="1" y="1" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                    <animation framecount="1" loop="0" name="OnCooldown" pingpong="0" repeatcount="1" repeatto="0" sid="327927885525073" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="1" />
+                                <point x="1" y="1" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="ShieldCooldownText" sid="666791531709023">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="CooldownTimerBackground" sid="853837480119989">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="559725947033231" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\Cooldown_Background.png">
+                            <collision-poly>
+                                <point x="0.15625" y="0.15625" />
+                                <point x="0.5" y="0" />
+                                <point x="0.84375" y="0.15625" />
+                                <point x="1" y="0.5" />
+                                <point x="0.84375" y="0.84375" />
+                                <point x="0.5" y="1" />
+                                <point x="0.15625" y="0.84375" />
+                                <point x="0" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
             </object-type>
         </object-folder>
         <object-folder name="VFX">
@@ -1058,7 +1112,6 @@
         <layout>Level Generation Test.xml</layout>
         <layout>Level Transition Tests.xml</layout>
         <layout>Main Menu.xml</layout>
-        <layout>Dynamic Lighting Test.xml</layout>
         <layout>End Level.xml</layout>
         <layout>Layout 1.xml</layout>
     </layout-folder>
@@ -1070,9 +1123,9 @@
             <event-sheet>Pursuer_Enemy.xml</event-sheet>
         </event-folder>
         <event-folder name="Tests">
-            <event-sheet>Tests.xml</event-sheet>
             <event-sheet>LevelGenerationTests.xml</event-sheet>
             <event-sheet>LevelTransitionTests.xml</event-sheet>
+            <event-sheet>Tests.xml</event-sheet>
         </event-folder>
         <event-sheet>LevelGeneration.xml</event-sheet>
         <event-sheet>Player.xml</event-sheet>
@@ -1086,6 +1139,7 @@
         <event-sheet>GlobalBehaviours.xml</event-sheet>
         <event-sheet>EndLevel.xml</event-sheet>
         <event-sheet>UI.xml</event-sheet>
+        <event-sheet>PlayerShieldDisplay.xml</event-sheet>
     </event-folder>
     <global-instances>
         <global-instance type="AJAX" uid="1" />

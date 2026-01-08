@@ -372,7 +372,6 @@
         <event-group description="" sid="802852722609700" title="Player_Shield">
             <sub-events>
                 <variable constant="0" name="Player_Shield_Timer" sid="784412129976320" static="1" type="number">0</variable>
-                <variable constant="1" name="PLAYER_SHIELD_COOLDOWN" sid="909670927710222" static="0" type="number">5</variable>
                 <event-block sid="357883093784947">
                     <conditions>
                         <condition id="-1" name="Every tick" sid="125585993246583" type="System" />
@@ -410,7 +409,7 @@
                         </action>
                         <action id="-9" name="Set value" sid="153924036935757" type="System">
                             <param id="0" name="Variable">Player_Shield_Timer</param>
-                            <param id="1" name="Value">PLAYER_SHIELD_COOLDOWN</param>
+                            <param id="1" name="Value">Player.Player_Shield_Cooldown</param>
                         </action>
                         <action id="0" name="Play" sid="367151706932218" type="Audio">
                             <param id="0" name="Audio file">shiel</param>
@@ -421,6 +420,10 @@
                         <action id="-13" name="Set boolean" sid="471692413260361" type="Player">
                             <param id="0" name="Instance variable">Shielded_This_Tick</param>
                             <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="0" name="Call function" sid="395372591077836" type="Function">
+                            <param id="0" name="Name">&quot;ShieldActivated&quot;</param>
+                            <param id="1" name="Parameter {n}"></param>
                         </action>
                     </actions>
                 </event-block>
