@@ -71,25 +71,29 @@
                         </action>
                     </actions>
                 </event-block>
-                <event-block sid="608207412190224">
+            </sub-events>
+        </event-group>
+        <event-group description="" sid="171226870183713" title="Player_Sprinting">
+            <sub-events>
+                <event-block sid="632613560457558">
                     <conditions>
-                        <condition id="2" name="Key is down" sid="860818153020078" type="Keyboard">
+                        <condition id="2" name="Key is down" sid="469815388968022" type="Keyboard">
                             <param id="0" name="Key">16</param>
                         </condition>
                     </conditions>
                     <actions>
-                        <action id="-10" name="Set value" sid="238647069270662" type="Player">
+                        <action id="-10" name="Set value" sid="624564989207725" type="Player">
                             <param id="0" name="Instance variable">Tiles_Per_Move</param>
                             <param id="1" name="Value">2</param>
                         </action>
                     </actions>
                 </event-block>
-                <event-block sid="299925291090667">
+                <event-block sid="139943412796136">
                     <conditions>
-                        <condition id="-22" name="Else" sid="415957557163124" type="System" />
+                        <condition id="-22" name="Else" sid="201632939559606" type="System" />
                     </conditions>
                     <actions>
-                        <action id="-10" name="Set value" sid="731071043304910" type="Player">
+                        <action id="-10" name="Set value" sid="107415821912728" type="Player">
                             <param id="0" name="Instance variable">Tiles_Per_Move</param>
                             <param id="1" name="Value">1</param>
                         </action>
@@ -543,6 +547,213 @@
                                     </actions>
                                 </event-block>
                             </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-group>
+        <event-group description="" sid="881044349721283" title="Player_Shield_UI">
+            <sub-events>
+                <event-block sid="395866363172073">
+                    <conditions>
+                        <condition id="-18" name="On created" sid="606504584385537" type="ShieldCooldownText" />
+                    </conditions>
+                    <actions>
+                        <action id="5" name="Set web font" sid="119649215120345" type="ShieldCooldownText">
+                            <param id="0" name="Family name">&quot;dungeon_moderegular&quot;</param>
+                            <param id="1" name="CSS URL">&quot;stylesheet.css&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="681182142163387">
+                    <conditions>
+                        <condition id="0" name="On function" sid="311192047550155" type="Function">
+                            <param id="0" name="Name">&quot;DrawShieldUI&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Destroy" sid="593842567338853" type="ShieldIcon" />
+                        <action id="-9" name="Destroy" sid="560277883462024" type="ShieldCooldownText" />
+                        <action id="-9" name="Destroy" sid="831663502088753" type="CooldownTimerBackground" />
+                        <action id="-3" name="Create object" sid="631346341333882" type="System">
+                            <param id="0" name="Object to create">ShieldIcon</param>
+                            <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
+                            <param id="2" name="X">32</param>
+                            <param id="3" name="Y">ViewportBottom(&quot;UI_Fixed_To_Screen&quot;) - 32</param>
+                        </action>
+                        <action id="-3" name="Create object" sid="150117768390425" type="System">
+                            <param id="0" name="Object to create">ShieldCooldownText</param>
+                            <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
+                            <param id="2" name="X">32 + ShieldIcon.Width / 3</param>
+                            <param id="3" name="Y">ShieldIcon.Y + ShieldIcon.Height / 3</param>
+                        </action>
+                        <action id="-3" name="Create object" sid="289650167040150" type="System">
+                            <param id="0" name="Object to create">CooldownTimerBackground</param>
+                            <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
+                            <param id="2" name="X">ShieldCooldownText.X</param>
+                            <param id="3" name="Y">ShieldCooldownText.Y</param>
+                        </action>
+                        <action id="-24" name="Move to top" sid="693325995505926" type="CooldownTimerBackground" />
+                        <action id="-24" name="Move to top" sid="374069696710285" type="ShieldCooldownText" />
+                        <action id="-10" name="Set value" sid="424963042205169" type="ShieldIcon">
+                            <param id="0" name="Instance variable">ShieldCooldown</param>
+                            <param id="1" name="Value">Player.Player_Shield_Cooldown</param>
+                        </action>
+                        <action id="0" name="Set text" sid="534138497467156" type="ShieldCooldownText">
+                            <param id="0" name="Text">ShieldIcon.ShieldCooldown</param>
+                        </action>
+                        <action id="-15" name="Set visible" sid="509851683538754" type="ShieldCooldownText">
+                            <param id="0" name="Visibility">0</param>
+                        </action>
+                        <action id="-15" name="Set visible" sid="209309933302101" type="CooldownTimerBackground">
+                            <param id="0" name="Visibility">0</param>
+                        </action>
+                        <action id="-5" name="Set width" sid="594446832618585" type="ShieldCooldownText">
+                            <param id="0" name="Width">CooldownTimerBackground.Width</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="406018816062211">
+                    <conditions>
+                        <condition id="-18" name="On created" sid="837501062120631" type="Turn" />
+                        <condition id="-7" name="Compare instance variable" sid="372326723026690" type="ShieldIcon">
+                            <param id="0" name="Instance variable">CooldownTimer</param>
+                            <param id="1" name="Comparison">4</param>
+                            <param id="2" name="Value">0</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-12" name="Subtract from" sid="168451908868405" type="ShieldIcon">
+                            <param id="0" name="Instance variable">CooldownTimer</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="0" name="Set text" sid="945697277763169" type="ShieldCooldownText">
+                            <param id="0" name="Text">ShieldIcon.CooldownTimer</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="438239803733506">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="409343187680466" type="ShieldIcon">
+                                    <param id="0" name="Instance variable">CooldownTimer</param>
+                                    <param id="1" name="Comparison">3</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="4" name="Set animation" sid="792259807814062" type="ShieldIcon">
+                                    <param id="0" name="Animation">&quot;Default&quot;</param>
+                                    <param id="1" name="From">1</param>
+                                </action>
+                                <action id="-15" name="Set visible" sid="675755262430197" type="ShieldCooldownText">
+                                    <param id="0" name="Visibility">0</param>
+                                </action>
+                                <action id="-15" name="Set visible" sid="806751781907642" type="CooldownTimerBackground">
+                                    <param id="0" name="Visibility">0</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="148580624949215">
+                    <conditions>
+                        <condition id="0" name="On function" sid="685165248759646" type="Function">
+                            <param id="0" name="Name">&quot;ShieldActivated&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Set value" sid="785019543511082" type="ShieldIcon">
+                            <param id="0" name="Instance variable">CooldownTimer</param>
+                            <param id="1" name="Value">ShieldIcon.ShieldCooldown</param>
+                        </action>
+                        <action id="4" name="Set animation" sid="581450792487524" type="ShieldIcon">
+                            <param id="0" name="Animation">&quot;OnCooldown&quot;</param>
+                            <param id="1" name="From">1</param>
+                        </action>
+                        <action id="0" name="Set text" sid="433402543117094" type="ShieldCooldownText">
+                            <param id="0" name="Text">ShieldIcon.CooldownTimer</param>
+                        </action>
+                        <action id="-15" name="Set visible" sid="365895553083241" type="ShieldCooldownText">
+                            <param id="0" name="Visibility">1</param>
+                        </action>
+                        <action id="-15" name="Set visible" sid="122782032069812" type="CooldownTimerBackground">
+                            <param id="0" name="Visibility">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-group>
+        <event-group description="" sid="463851580248517" title="Player_Health_UI">
+            <sub-events>
+                <event-block sid="150945444194215">
+                    <conditions>
+                        <condition id="0" name="On function" sid="353881933764704" type="Function">
+                            <param id="0" name="Name">&quot;DrawPlayerHealthDisplay&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Destroy" sid="497397902778964" type="UI_Heart_Container" />
+                    </actions>
+                    <sub-events>
+                        <event-block sid="940600939099091">
+                            <conditions>
+                                <condition id="-12" name="Repeat" sid="374887250621507" type="System">
+                                    <param id="0" name="Count">Player.Max_Health</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-3" name="Create object" sid="125619114050830" type="System">
+                                    <param id="0" name="Object to create">UI_Heart_Container</param>
+                                    <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
+                                    <param id="2" name="X">32 </param>
+                                    <param id="3" name="Y">32</param>
+                                </action>
+                                <action id="-1" name="Set X" sid="878866456654462" type="UI_Heart_Container">
+                                    <param id="0" name="X">32 +UI_Heart_Container.Width * loopindex</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="594430911991307">
+                    <conditions>
+                        <condition id="0" name="On function" sid="102007159920379" type="Function">
+                            <param id="0" name="Name">&quot;OnPlayerHit&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="177402815531834">
+                            <conditions>
+                                <condition id="-33" name="Pick by comparison" sid="694223417517933" type="System">
+                                    <param id="0" name="Object">UI_Heart_Container</param>
+                                    <param id="1" name="Expression">UI_Heart_Container.IID + 1</param>
+                                    <param id="2" name="Comparison">4</param>
+                                    <param id="3" name="Value">Player.Current_Health</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="4" name="Set animation" sid="973829696419005" type="UI_Heart_Container">
+                                    <param id="0" name="Animation">&quot;Empty&quot;</param>
+                                    <param id="1" name="From">1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="689518727560343">
+                            <conditions>
+                                <condition id="-33" name="Pick by comparison" sid="584086534032555" type="System">
+                                    <param id="0" name="Object">UI_Heart_Container</param>
+                                    <param id="1" name="Expression">UI_Heart_Container.IID + 1</param>
+                                    <param id="2" name="Comparison">2</param>
+                                    <param id="3" name="Value">Player.Current_Health</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="4" name="Set animation" sid="691363299350827" type="UI_Heart_Container">
+                                    <param id="0" name="Animation">&quot;Full&quot;</param>
+                                    <param id="1" name="From">1</param>
+                                </action>
+                            </actions>
                         </event-block>
                     </sub-events>
                 </event-block>

@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <c2eventsheet>
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
-    <name>EnemyGlobal</name>
+    <name>Enemy</name>
     <events>
         <include>Pursuer_Enemy</include>
         <include>Archer_Enemy</include>
@@ -115,5 +115,103 @@
                 <action id="-9" name="Destroy" sid="616035741993611" type="Enemy" />
             </actions>
         </event-block>
+        <event-group description="" sid="464799933323179" title="Enemy_Health_UI">
+            <sub-events>
+                <variable constant="1" name="HEALTH_DISPLAY_VISIBILITY_DISTANCE" sid="240864534306039" static="0" type="number">32</variable>
+                <event-block sid="344694675149273">
+                    <conditions>
+                        <condition id="-18" name="On created" sid="804201279261717" type="Enemy" />
+                    </conditions>
+                    <actions>
+                        <action id="-3" name="Create object" sid="912279726173115" type="System">
+                            <param id="0" name="Object to create">Health_Display</param>
+                            <param id="1" name="Layer">&quot;UI_Dynamic&quot;</param>
+                            <param id="2" name="X">Enemy.X - (16 * Enemy.Health) / 2 </param>
+                            <param id="3" name="Y">Enemy.Y  - Enemy.Height</param>
+                        </action>
+                        <action id="-7" name="Set size" sid="568713917072428" type="Health_Display">
+                            <param id="0" name="Width">16 * Enemy.Health</param>
+                            <param id="1" name="Height">16</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="226717148779761" type="Health_Display">
+                            <param id="0" name="Instance variable">ParentEnemyUID</param>
+                            <param id="1" name="Value">Enemy.UID</param>
+                        </action>
+                        <action behavior="Pin" id="0" name="Pin to object" sid="941393297100154" type="Health_Display">
+                            <param id="0" name="Pin to">Enemy</param>
+                            <param id="1" name="Mode">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block any="1" sid="526138449247089">
+                    <conditions>
+                        <condition id="-18" name="On created" sid="186535679269444" type="Turn" />
+                        <condition id="-18" name="On created" sid="300671532736373" type="Player" />
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="291464334050875">
+                            <conditions>
+                                <condition id="-11" name="For Each" sid="126854518728888" type="System">
+                                    <param id="0" name="Object">Enemy</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="781568974950303" type="Health_Display">
+                                    <param id="0" name="Instance variable">ParentEnemyUID</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">Enemy.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-41" name="Wait for signal" sid="911158640518836" type="System">
+                                    <param id="0" name="Tag">&quot;MovementTickFinished&quot; &amp; Enemy.UID</param>
+                                </action>
+                            </actions>
+                            <sub-events>
+                                <event-block sid="913709141421676">
+                                    <conditions>
+                                        <condition id="-8" name="Compare two values" sid="555330028248909" type="System">
+                                            <param id="0" name="First value">distance(Player.X,Player.Y, Enemy.X, Enemy.Y)</param>
+                                            <param id="1" name="Comparison">3</param>
+                                            <param id="2" name="Second value">HEALTH_DISPLAY_VISIBILITY_DISTANCE</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-15" name="Set visible" sid="231703308716580" type="Health_Display">
+                                            <param id="0" name="Visibility">1</param>
+                                        </action>
+                                        <action id="-5" name="Set width" sid="673699745300407" type="Health_Display">
+                                            <param id="0" name="Width">Enemy.Health * 16</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="612298138614836">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="185405200937945" type="System" />
+                                    </conditions>
+                                    <actions>
+                                        <action id="-15" name="Set visible" sid="932931037320262" type="Health_Display">
+                                            <param id="0" name="Visibility">0</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="308802143156298">
+                    <conditions>
+                        <condition id="-19" name="On destroyed" sid="237352559269143" type="Enemy" />
+                        <condition id="-7" name="Compare instance variable" sid="114508518266450" type="Health_Display">
+                            <param id="0" name="Instance variable">ParentEnemyUID</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">Enemy.UID</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Destroy" sid="992808639753961" type="Health_Display" />
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-group>
     </events>
 </c2eventsheet>

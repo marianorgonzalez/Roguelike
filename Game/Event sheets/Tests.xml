@@ -3,11 +3,8 @@
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
     <name>Tests</name>
     <events>
-        <include>PlayerShieldDisplay</include>
         <include>GlobalBehaviours</include>
-        <include>PlayerHealthDisplay</include>
-        <include>EnemyHealthDisplay</include>
-        <include>EnemyGlobal</include>
+        <include>Enemy</include>
         <include>Player</include>
         <event-block disabled="1" sid="245718222559662">
             <conditions>

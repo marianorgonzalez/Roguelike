@@ -5,10 +5,8 @@
     <events>
         <include>UI</include>
         <include>GlobalBehaviours</include>
-        <include>PlayerHealthDisplay</include>
-        <include>EnemyHealthDisplay</include>
         <include>LevelTransitions</include>
-        <include>EnemyGlobal</include>
+        <include>Enemy</include>
         <include>Player</include>
         <include>LevelGeneration</include>
         <event-block sid="917697306825067">

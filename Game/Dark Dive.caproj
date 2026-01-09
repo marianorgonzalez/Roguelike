@@ -1134,15 +1134,12 @@
         <event-sheet>Player.xml</event-sheet>
         <event-sheet>MainLevel.xml</event-sheet>
         <event-sheet>TileMovement.xml</event-sheet>
-        <event-sheet>EnemyGlobal.xml</event-sheet>
+        <event-sheet>Enemy.xml</event-sheet>
         <event-sheet>LevelTransitions.xml</event-sheet>
-        <event-sheet>EnemyHealthDisplay.xml</event-sheet>
-        <event-sheet>PlayerHealthDisplay.xml</event-sheet>
         <event-sheet>MainMenu.xml</event-sheet>
         <event-sheet>GlobalBehaviours.xml</event-sheet>
         <event-sheet>EndLevel.xml</event-sheet>
         <event-sheet>UI.xml</event-sheet>
-        <event-sheet>PlayerShieldDisplay.xml</event-sheet>
     </event-folder>
     <global-instances>
         <global-instance type="AJAX" uid="1" />
