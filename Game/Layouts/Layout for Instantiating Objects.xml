@@ -68,6 +68,9 @@
                         <Last_Movement_Angle>0</Last_Movement_Angle>
                         <Is_Mirrored>false</Is_Mirrored>
                         <Squash_And_Stretch_Magnitude>2</Squash_And_Stretch_Magnitude>
+                        <Tiles_Per_Move>1</Tiles_Per_Move>
+                        <Horizontal_Direction>0</Horizontal_Direction>
+                        <Vertical_Direction>0</Vertical_Direction>
                         <Damage>1</Damage>
                         <Max_Health>4</Max_Health>
                         <Current_Health>0</Current_Health>
@@ -81,7 +84,7 @@
                         <behavior-instance type="CollisionRaycast">
                             <properties>
                                 <obstacles>Solids</obstacles>
-                                <range>32</range>
+                                <range>10000</range>
                                 <cone-of-view>360</cone-of-view>
                                 <use-collision-cells>Yes</use-collision-cells>
                             </properties>
@@ -655,6 +658,9 @@
                         <Last_Movement_Angle>0</Last_Movement_Angle>
                         <Is_Mirrored>false</Is_Mirrored>
                         <Squash_And_Stretch_Magnitude>2</Squash_And_Stretch_Magnitude>
+                        <Tiles_Per_Move>1</Tiles_Per_Move>
+                        <Horizontal_Direction>0</Horizontal_Direction>
+                        <Vertical_Direction>0</Vertical_Direction>
                         <Health>2</Health>
                         <Damage>1</Damage>
                         <Magnitude>2</Magnitude>
@@ -664,7 +670,7 @@
                         <behavior-instance type="CollisionRaycast">
                             <properties>
                                 <obstacles>Solids</obstacles>
-                                <range>32</range>
+                                <range>10000</range>
                                 <cone-of-view>360</cone-of-view>
                                 <use-collision-cells>Yes</use-collision-cells>
                             </properties>
@@ -733,6 +739,9 @@
                         <Last_Movement_Angle>0</Last_Movement_Angle>
                         <Is_Mirrored>false</Is_Mirrored>
                         <Squash_And_Stretch_Magnitude>2</Squash_And_Stretch_Magnitude>
+                        <Tiles_Per_Move>1</Tiles_Per_Move>
+                        <Horizontal_Direction>0</Horizontal_Direction>
+                        <Vertical_Direction>0</Vertical_Direction>
                         <Health>2</Health>
                         <Damage>1</Damage>
                         <Magnitude>2</Magnitude>
@@ -742,7 +751,7 @@
                         <behavior-instance type="CollisionRaycast">
                             <properties>
                                 <obstacles>Solids</obstacles>
-                                <range>32</range>
+                                <range>10000</range>
                                 <cone-of-view>360</cone-of-view>
                                 <use-collision-cells>Yes</use-collision-cells>
                             </properties>
@@ -811,6 +820,9 @@
                         <Last_Movement_Angle>0</Last_Movement_Angle>
                         <Is_Mirrored>false</Is_Mirrored>
                         <Squash_And_Stretch_Magnitude>2</Squash_And_Stretch_Magnitude>
+                        <Tiles_Per_Move>1</Tiles_Per_Move>
+                        <Horizontal_Direction>0</Horizontal_Direction>
+                        <Vertical_Direction>0</Vertical_Direction>
                         <Health>1</Health>
                         <Damage>1</Damage>
                         <Magnitude>2</Magnitude>
@@ -902,6 +914,9 @@
                         <Last_Movement_Angle>0</Last_Movement_Angle>
                         <Is_Mirrored>false</Is_Mirrored>
                         <Squash_And_Stretch_Magnitude>2</Squash_And_Stretch_Magnitude>
+                        <Tiles_Per_Move>1</Tiles_Per_Move>
+                        <Horizontal_Direction>0</Horizontal_Direction>
+                        <Vertical_Direction>0</Vertical_Direction>
                         <Health>1</Health>
                         <Damage>1</Damage>
                         <Magnitude>2</Magnitude>

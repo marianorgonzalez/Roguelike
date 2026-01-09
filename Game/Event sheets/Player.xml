@@ -71,6 +71,30 @@
                         </action>
                     </actions>
                 </event-block>
+                <event-block sid="608207412190224">
+                    <conditions>
+                        <condition id="2" name="Key is down" sid="860818153020078" type="Keyboard">
+                            <param id="0" name="Key">16</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Set value" sid="238647069270662" type="Player">
+                            <param id="0" name="Instance variable">Tiles_Per_Move</param>
+                            <param id="1" name="Value">2</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="299925291090667">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="415957557163124" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Set value" sid="731071043304910" type="Player">
+                            <param id="0" name="Instance variable">Tiles_Per_Move</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                    </actions>
+                </event-block>
             </sub-events>
         </event-group>
         <event-group description="" sid="598558326184031" title="Player_Camera_Follow">

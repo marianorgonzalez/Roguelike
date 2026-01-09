@@ -1060,6 +1060,9 @@
                 <instance-variable name="Last_Movement_Angle" sid="926995620138265" type="number" />
                 <instance-variable name="Is_Mirrored" sid="876890709775450" type="boolean" />
                 <instance-variable name="Squash_And_Stretch_Magnitude" sid="998944266434918" type="number" />
+                <instance-variable name="Tiles_Per_Move" sid="229603560306525" type="number" />
+                <instance-variable name="Horizontal_Direction" sid="802178351056985" type="number" />
+                <instance-variable name="Vertical_Direction" sid="210181459211658" type="number" />
             </instance-variables>
             <behaviors>
                 <behavior-type name="CollisionRaycast" sid="540402499441687">

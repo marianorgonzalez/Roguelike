@@ -1,4 +1,3 @@
-Make the shield work on a cooldown, add a UI indicator for it
 Tutorial
 Run button
 More enemy variety

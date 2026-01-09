@@ -43,6 +43,10 @@
                     <param id="0" name="Name">&quot;DrawPlayerHealthDisplay&quot;</param>
                     <param id="1" name="Parameter {n}"></param>
                 </action>
+                <action id="0" name="Call function" sid="393860771176495" type="Function">
+                    <param id="0" name="Name">&quot;DrawShieldUI&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
                 <action id="0" name="Call function" sid="944291296139190" type="Function">
                     <param id="0" name="Name">&quot;BlackScreenDetransition&quot;</param>
                     <param id="1" name="Parameter {n}"></param>
@@ -302,5 +306,6 @@
         <include>EnemyGlobal</include>
         <include>Player</include>
         <include>LevelGeneration</include>
+        <include>PlayerShieldDisplay</include>
     </events>
 </c2eventsheet>
