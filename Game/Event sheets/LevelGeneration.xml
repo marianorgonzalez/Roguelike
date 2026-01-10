@@ -232,8 +232,8 @@
                                 <action id="-3" name="Create object" sid="192033659453383" type="System">
                                     <param id="0" name="Object to create">Room_Data</param>
                                     <param id="1" name="Layer">&quot;Room_Data&quot;</param>
-                                    <param id="2" name="X"> 32 * 8 * loopindex(&quot;room_column&quot;)</param>
-                                    <param id="3" name="Y">32 * 8 * loopindex(&quot;room_row&quot;)</param>
+                                    <param id="2" name="X"> 32 * 16 * loopindex(&quot;room_column&quot;)</param>
+                                    <param id="3" name="Y">32 * 16 * loopindex(&quot;room_row&quot;)</param>
                                 </action>
                                 <action id="-9" name="Set value" sid="371252079265424" type="System">
                                     <param id="0" name="Variable">Current_Room</param>
@@ -248,8 +248,8 @@
                                     <param id="1" name="Value">loopindex(&quot;room_column&quot;)</param>
                                 </action>
                                 <action id="-7" name="Set size" sid="197995322175392" type="Room_Data">
-                                    <param id="0" name="Width">32 * 8</param>
-                                    <param id="1" name="Height">32 * 8</param>
+                                    <param id="0" name="Width">32 * 16</param>
+                                    <param id="1" name="Height">32 * 16</param>
                                 </action>
                                 <action id="-9" name="Set value" sid="745438160578314" type="System">
                                     <param id="0" name="Variable">Room_Door_Directions</param>
