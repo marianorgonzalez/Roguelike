@@ -1,0 +1,196 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>Cultist_Enemy</name>
+    <events>
+        <event-block sid="823943153768728">
+            <conditions>
+                <condition id="0" name="On function" sid="646679476200262" type="Function">
+                    <param id="0" name="Name">&quot;CultistNormalTurn&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="966671959412536">
+                    <conditions>
+                        <condition id="-8" name="Compare two values" sid="751498486410968" type="System">
+                            <param id="0" name="First value">distance(Player.X, Player.Y, Cultist_Enemy.X, Cultist_Enemy.Y) / 32</param>
+                            <param id="1" name="Comparison">3</param>
+                            <param id="2" name="Second value">3</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block any="1" sid="580370105068061">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="428518880503548" type="Cultist_Enemy">
+                                    <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="444631419520725" type="Function">
+                                    <param id="0" name="Name">&quot;MoveLeft&quot;</param>
+                                    <param id="1" name="Parameter {n}">Cultist_Enemy.UID</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block any="1" sid="694525202718853">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="871038405703690" type="Cultist_Enemy">
+                                    <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">90</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="602541789767989" type="Function">
+                                    <param id="0" name="Name">&quot;MoveUp&quot;</param>
+                                    <param id="1" name="Parameter {n}">Cultist_Enemy.UID</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block any="1" sid="431367673686089">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="360302054504079" type="Cultist_Enemy">
+                                    <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">180</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="151610566949648" type="Cultist_Enemy">
+                                    <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">-180</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="662500101623081" type="Function">
+                                    <param id="0" name="Name">&quot;MoveRight&quot;</param>
+                                    <param id="1" name="Parameter {n}">Cultist_Enemy.UID</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block any="1" sid="258779676343949">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="931891628379582" type="Cultist_Enemy">
+                                    <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">-90</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="552896781325795" type="Function">
+                                    <param id="0" name="Name">&quot;MoveDown&quot;</param>
+                                    <param id="1" name="Parameter {n}">Cultist_Enemy.UID</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="400360490430997">
+            <conditions>
+                <condition id="0" name="On function" sid="735012334565609" type="Function">
+                    <param id="0" name="Name">&quot;CultistAimAtPlayerIfInRange&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="917888039166757">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="807018164641575" type="Cultist_Enemy">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="165360959024430" type="System">
+                            <param id="0" name="First value">Cultist_Enemy.Angle_Of_Enemy_To_Player %  90</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Second value">0</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="850842111544600" type="System">
+                            <param id="0" name="First value">distance(Cultist_Enemy.X, Cultist_Enemy.Y, Player.X, Player.Y)</param>
+                            <param id="1" name="Comparison">3</param>
+                            <param id="2" name="Second value">Cultist_Enemy.Range * 32</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-13" name="Set boolean" sid="964954118194770" type="Cultist_Enemy">
+                            <param id="0" name="Instance variable">Is_Aiming</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="803040220287806">
+                            <conditions>
+                                <condition id="-10" name="For" sid="632370286925207" type="System">
+                                    <param id="0" name="Name">&quot;Explosion_Width&quot;</param>
+                                    <param id="1" name="Start index">0</param>
+                                    <param id="2" name="End index">1</param>
+                                </condition>
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="124287392018282">
+                                    <conditions>
+                                        <condition id="-10" name="For" sid="128903337546687" type="System">
+                                            <param id="0" name="Name">&quot;Explosion_Height&quot;</param>
+                                            <param id="1" name="Start index">-1</param>
+                                            <param id="2" name="End index">1</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions />
+                                    <sub-events>
+                                        <event-block any="1" sid="742746650339259">
+                                            <conditions>
+                                                <condition id="-7" name="Compare instance variable" sid="584092631238345" type="Cultist_Enemy">
+                                                    <param id="0" name="Instance variable">Angle_Of_Enemy_To_Player</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">90</param>
+                                                </condition>
+                                                <condition id="-7" name="Compare instance variable" sid="201492301289801" type="Cultist_Enemy">
+                                                    <param id="0" name="Instance variable">Angle_Of_Enemy_To_Player</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">-90</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="-3" name="Create object" sid="892674137610078" type="System">
+                                                    <param id="0" name="Object to create">Warning</param>
+                                                    <param id="1" name="Layer">&quot;Warnings&quot;</param>
+                                                    <param id="2" name="X">Player.X  + 32 * loopindex(&quot;Explosion_Height&quot;)</param>
+                                                    <param id="3" name="Y">Player.Y + 32 * loopindex(&quot;Explosion_Width&quot;) * (Player.Y &lt; Cultist_Enemy.Y ? 1 : -1)</param>
+                                                </action>
+                                                <action id="-10" name="Set value" sid="875833552174560" type="Warning">
+                                                    <param id="0" name="Instance variable">Enemy_Parent</param>
+                                                    <param id="1" name="Value">Cultist_Enemy.UID</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="437817722366237">
+                                            <conditions>
+                                                <condition id="-22" name="Else" sid="747457753544623" type="System" />
+                                            </conditions>
+                                            <actions>
+                                                <action id="-3" name="Create object" sid="842958684620758" type="System">
+                                                    <param id="0" name="Object to create">Warning</param>
+                                                    <param id="1" name="Layer">&quot;Warnings&quot;</param>
+                                                    <param id="2" name="X">Player.X + 32 * loopindex(&quot;Explosion_Width&quot;) * (Player.X &lt; Cultist_Enemy.X ? 1 : -1)</param>
+                                                    <param id="3" name="Y">Player.Y  + 32 * loopindex(&quot;Explosion_Height&quot;)</param>
+                                                </action>
+                                                <action id="-10" name="Set value" sid="896749642437223" type="Warning">
+                                                    <param id="0" name="Instance variable">Enemy_Parent</param>
+                                                    <param id="1" name="Value">Cultist_Enemy.UID</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+    </events>
+</c2eventsheet>

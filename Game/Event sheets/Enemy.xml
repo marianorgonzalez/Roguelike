@@ -3,6 +3,7 @@
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
     <name>Enemy</name>
     <events>
+        <include>Cultist_Enemy</include>
         <include>Ranged_Enemies</include>
         <include>Mage_Enemy</include>
         <include>Pursuer_Enemy</include>
