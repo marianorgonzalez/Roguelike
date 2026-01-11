@@ -1,5 +1,4 @@
 Tutorial
+Add traps
 More enemy variety
-Make rooms be generated 16x16 and add more room variety
 Final boss
-Shorter floors

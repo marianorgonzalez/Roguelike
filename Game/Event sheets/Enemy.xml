@@ -3,6 +3,8 @@
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
     <name>Enemy</name>
     <events>
+        <include>Ranged_Enemies</include>
+        <include>Mage_Enemy</include>
         <include>Pursuer_Enemy</include>
         <include>Archer_Enemy</include>
         <include>TileMovement</include>
@@ -213,5 +215,97 @@
                 </event-block>
             </sub-events>
         </event-group>
+        <event-block sid="447725568301040">
+            <conditions>
+                <condition id="0" name="On function" sid="905764308763003" type="Function">
+                    <param id="0" name="Name">&quot;MoveVerticallyTowardPlayer&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="369946758534324">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="471221608336021" type="Enemy">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="218773447401667">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="558478014275815" type="System">
+                                    <param id="0" name="First value">Enemy.Y</param>
+                                    <param id="1" name="Comparison">2</param>
+                                    <param id="2" name="Second value">Player.Y</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="766090699962087" type="Function">
+                                    <param id="0" name="Name">&quot;MoveDown&quot;</param>
+                                    <param id="1" name="Parameter {n}">Enemy.UID</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="902590569459398">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="529758225867862" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="358908162250310" type="Function">
+                                    <param id="0" name="Name">&quot;MoveUp&quot;</param>
+                                    <param id="1" name="Parameter {n}">Enemy.UID</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="172935505115522">
+            <conditions>
+                <condition id="0" name="On function" sid="185906706684994" type="Function">
+                    <param id="0" name="Name">&quot;MoveHorizontallyTowardPlayer&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="271819726282819">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="753847082593940" type="Enemy">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="733809566971370">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="123385900276817" type="System">
+                                    <param id="0" name="First value">Enemy.X</param>
+                                    <param id="1" name="Comparison">2</param>
+                                    <param id="2" name="Second value">Player.X</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="273619172436081" type="Function">
+                                    <param id="0" name="Name">&quot;MoveRight&quot;</param>
+                                    <param id="1" name="Parameter {n}">Enemy.UID</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="816966947291899">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="910071691358131" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="519712632039124" type="Function">
+                                    <param id="0" name="Name">&quot;MoveLeft&quot;</param>
+                                    <param id="1" name="Parameter {n}">Enemy.UID</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
     </events>
 </c2eventsheet>

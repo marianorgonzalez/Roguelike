@@ -304,5 +304,6 @@
         <include>Enemy</include>
         <include>Player</include>
         <include>LevelGeneration</include>
+        <include>Traps</include>
     </events>
 </c2eventsheet>

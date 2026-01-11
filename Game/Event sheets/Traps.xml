@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>Traps</name>
+    <events>
+        <event-group description="" sid="344131595412193" title="Spike_Trap">
+            <sub-events>
+                <event-block sid="350630163148377">
+                    <conditions>
+                        <condition id="0" name="On collision with another object" sid="582093847915224" type="SpikeTrap">
+                            <param id="0" name="Object">Player</param>
+                        </condition>
+                        <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="393479339915943" type="Player">
+                            <param id="0" name="Instance variable">Is_Invincible</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-12" name="Subtract from" sid="526247262459986" type="Player">
+                            <param id="0" name="Instance variable">Current_Health</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="0" name="Call function" sid="249885511436298" type="Function">
+                            <param id="0" name="Name">&quot;OnPlayerHit&quot;</param>
+                            <param id="1" name="Parameter {n}"></param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="719223951181346">
+                    <conditions>
+                        <condition id="0" name="On collision with another object" sid="829871622789997" type="SpikeTrap">
+                            <param id="0" name="Object">Enemy</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-12" name="Subtract from" sid="380185398657530" type="Enemy">
+                            <param id="0" name="Instance variable">Health</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="0" name="Call function" sid="620050315466047" type="Function">
+                            <param id="0" name="Name">&quot;OnEnemyHit&quot;</param>
+                            <param id="1" name="Parameter {n}">Enemy.UID</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-group>
+    </events>
+</c2eventsheet>
