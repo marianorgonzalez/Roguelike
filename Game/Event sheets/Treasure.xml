@@ -15,7 +15,7 @@
                         <condition id="-8" name="Compare two values" sid="519715377120480" type="System">
                             <param id="0" name="First value">random(0,1)</param>
                             <param id="1" name="Comparison">2</param>
-                            <param id="2" name="Second value">0.7</param>
+                            <param id="2" name="Second value">1</param>
                         </condition>
                     </conditions>
                     <actions>
@@ -126,6 +126,46 @@
             </conditions>
             <actions>
                 <action id="0" name="Set text" sid="462111265216482" type="Coin_Counter">
+                    <param id="0" name="Text">Coin_Count</param>
+                </action>
+                <action id="5" name="Set web font" sid="586774880135998" type="Coin_Counter">
+                    <param id="0" name="Family name">&quot;dungeon_moderegular&quot;</param>
+                    <param id="1" name="CSS URL">&quot;stylesheet.css&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="881651276531126">
+            <conditions>
+                <condition id="0" name="On function" sid="445423929822699" type="Function">
+                    <param id="0" name="Name">&quot;DrawCoinsUI&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Destroy" sid="335329967563032" type="Coins_UI_Icon" />
+                <action id="-9" name="Destroy" sid="660907801427263" type="Coin_Counter" />
+                <action id="-9" name="Destroy" sid="653100452930438" type="CoinBackground" />
+                <action id="-3" name="Create object" sid="543839659556531" type="System">
+                    <param id="0" name="Object to create">CoinBackground</param>
+                    <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
+                    <param id="2" name="X">ViewportRight(&quot;UI_Fixed_To_Screen&quot;)</param>
+                    <param id="3" name="Y">ViewportTop(&quot;UI_Fixed_To_Screen&quot;) + 32</param>
+                </action>
+                <action id="-1" name="Set X" sid="820554409766058" type="CoinBackground">
+                    <param id="0" name="X">CoinBackground.X - CoinBackground.Width / 2 - 16</param>
+                </action>
+                <action id="-3" name="Create object" sid="715253472458511" type="System">
+                    <param id="0" name="Object to create">Coins_UI_Icon</param>
+                    <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
+                    <param id="2" name="X">CoinBackground.ImagePointX(1)</param>
+                    <param id="3" name="Y">CoinBackground.ImagePointY(1)</param>
+                </action>
+                <action id="-3" name="Create object" sid="495411616751204" type="System">
+                    <param id="0" name="Object to create">Coin_Counter</param>
+                    <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
+                    <param id="2" name="X">CoinBackground.ImagePointX(2)</param>
+                    <param id="3" name="Y">CoinBackground.ImagePointY(2)</param>
+                </action>
+                <action id="0" name="Set text" sid="849768723542302" type="Coin_Counter">
                     <param id="0" name="Text">Coin_Count</param>
                 </action>
             </actions>

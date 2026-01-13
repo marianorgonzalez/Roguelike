@@ -39,12 +39,8 @@
                 <action id="-41" name="Wait for signal" sid="218558199929233" type="System">
                     <param id="0" name="Tag">&quot;LevelFinishedGenerating&quot;</param>
                 </action>
-                <action id="0" name="Call function" sid="729982637979208" type="Function">
-                    <param id="0" name="Name">&quot;DrawPlayerHealthDisplay&quot;</param>
-                    <param id="1" name="Parameter {n}"></param>
-                </action>
-                <action id="0" name="Call function" sid="393860771176495" type="Function">
-                    <param id="0" name="Name">&quot;DrawShieldUI&quot;</param>
+                <action id="0" name="Call function" sid="630007143349851" type="Function">
+                    <param id="0" name="Name">&quot;DrawFullUI&quot;</param>
                     <param id="1" name="Parameter {n}"></param>
                 </action>
                 <action id="0" name="Call function" sid="944291296139190" type="Function">
@@ -179,8 +175,8 @@
                         <action id="-41" name="Wait for signal" sid="994878002799135" type="System">
                             <param id="0" name="Tag">&quot;LevelFinishedGenerating&quot;</param>
                         </action>
-                        <action id="0" name="Call function" sid="694457045025513" type="Function">
-                            <param id="0" name="Name">&quot;DrawPlayerHealthDisplay&quot;</param>
+                        <action id="0" name="Call function" sid="918545567613076" type="Function">
+                            <param id="0" name="Name">&quot;DrawFullUI&quot;</param>
                             <param id="1" name="Parameter {n}"></param>
                         </action>
                         <action id="0" name="Call function" sid="846164409518066" type="Function">

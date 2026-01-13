@@ -55,111 +55,134 @@
                                             <param id="0" name="Object">Player</param>
                                         </condition>
                                     </conditions>
-                                    <actions>
-                                        <action id="-10" name="Set value" sid="888158609890863" type="Pursuer_Enemy">
-                                            <param id="0" name="Instance variable">Angle_Of_Enemy_To_Player</param>
-                                            <param id="1" name="Value">angle(Pursuer_Enemy.X, Pursuer_Enemy.Y, Player.X, Player.Y)</param>
-                                        </action>
-                                        <action id="-10" name="Set value" sid="935667598681331" type="Pursuer_Enemy">
-                                            <param id="0" name="Instance variable">Closest_Multiple_Of_90</param>
-                                            <param id="1" name="Value">abs(round(Pursuer_Enemy.Angle_Of_Enemy_To_Player / 90) * 90)</param>
-                                        </action>
-                                    </actions>
+                                    <actions />
                                     <sub-events>
-                                        <event-block sid="842676273143743">
+                                        <event-block sid="455777336176045">
                                             <conditions>
-                                                <condition id="-8" name="Compare two values" sid="273847470087302" type="System">
-                                                    <param id="0" name="First value">Pursuer_Enemy.Angle_Of_Enemy_To_Player % 90</param>
+                                                <condition id="-7" name="Compare instance variable" sid="443625646906186" type="Warning">
+                                                    <param id="0" name="Instance variable">Enemy_Parent</param>
                                                     <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">Pursuer_Enemy.UID</param>
+                                                </condition>
+                                                <condition id="-8" name="Compare two values" sid="139055208190430" type="System">
+                                                    <param id="0" name="First value">Warning.PickedCount</param>
+                                                    <param id="1" name="Comparison">4</param>
                                                     <param id="2" name="Second value">0</param>
                                                 </condition>
                                             </conditions>
                                             <actions />
                                             <sub-events>
-                                                <event-block any="1" sid="235306291218468">
+                                                <event-block any="1" sid="299064301905960">
                                                     <conditions>
-                                                        <condition id="-7" name="Compare instance variable" sid="371284725949016" type="Pursuer_Enemy">
-                                                            <param id="0" name="Instance variable">Angle_Of_Enemy_To_Player</param>
-                                                            <param id="1" name="Comparison">0</param>
-                                                            <param id="2" name="Value">0</param>
-                                                        </condition>
-                                                        <condition id="-7" name="Compare instance variable" sid="123737589822767" type="Pursuer_Enemy">
-                                                            <param id="0" name="Instance variable">Angle_Of_Enemy_To_Player</param>
+                                                        <condition id="-7" name="Compare instance variable" sid="357912500503154" type="Pursuer_Enemy">
+                                                            <param id="0" name="Instance variable">Closest_Multiple_Of_90</param>
                                                             <param id="1" name="Comparison">0</param>
                                                             <param id="2" name="Value">180</param>
                                                         </condition>
+                                                        <condition id="-7" name="Compare instance variable" sid="994725361717380" type="Pursuer_Enemy">
+                                                            <param id="0" name="Instance variable">Closest_Multiple_Of_90</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">-180</param>
+                                                        </condition>
                                                     </conditions>
                                                     <actions>
-                                                        <action id="0" name="Call function" sid="222254583842673" type="Function">
-                                                            <param id="0" name="Name">&quot;MoveHorizontallyTowardPlayer&quot;</param>
+                                                        <action id="0" name="Call function" sid="400259008453367" type="Function">
+                                                            <param id="0" name="Name">&quot;MoveLeft&quot;</param>
                                                             <param id="1" name="Parameter {n}">Pursuer_Enemy.UID</param>
                                                         </action>
                                                     </actions>
                                                 </event-block>
-                                                <event-block any="1" sid="101672878695816">
+                                                <event-block sid="907727069359729">
                                                     <conditions>
-                                                        <condition id="-7" name="Compare instance variable" sid="706833424785517" type="Pursuer_Enemy">
-                                                            <param id="0" name="Instance variable">Angle_Of_Enemy_To_Player</param>
+                                                        <condition id="-22" name="Else" sid="722095607768124" type="System" />
+                                                        <condition id="-7" name="Compare instance variable" sid="729797278545975" type="Pursuer_Enemy">
+                                                            <param id="0" name="Instance variable">Closest_Multiple_Of_90</param>
                                                             <param id="1" name="Comparison">0</param>
                                                             <param id="2" name="Value">90</param>
                                                         </condition>
-                                                        <condition id="-7" name="Compare instance variable" sid="500154565394012" type="Pursuer_Enemy">
-                                                            <param id="0" name="Instance variable">Angle_Of_Enemy_To_Player</param>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="0" name="Call function" sid="425870248621986" type="Function">
+                                                            <param id="0" name="Name">&quot;MoveDown&quot;</param>
+                                                            <param id="1" name="Parameter {n}">Pursuer_Enemy.UID</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="862704583385954">
+                                                    <conditions>
+                                                        <condition id="-22" name="Else" sid="974748011736808" type="System" />
+                                                        <condition id="-7" name="Compare instance variable" sid="756061648469841" type="Pursuer_Enemy">
+                                                            <param id="0" name="Instance variable">Closest_Multiple_Of_90</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">0</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="0" name="Call function" sid="451127511331280" type="Function">
+                                                            <param id="0" name="Name">&quot;MoveRight&quot;</param>
+                                                            <param id="1" name="Parameter {n}">Pursuer_Enemy.UID</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="201867026240923">
+                                                    <conditions>
+                                                        <condition id="-22" name="Else" sid="622775013880005" type="System" />
+                                                        <condition id="-7" name="Compare instance variable" sid="277045165726329" type="Pursuer_Enemy">
+                                                            <param id="0" name="Instance variable">Closest_Multiple_Of_90</param>
                                                             <param id="1" name="Comparison">0</param>
                                                             <param id="2" name="Value">-90</param>
                                                         </condition>
                                                     </conditions>
                                                     <actions>
-                                                        <action id="0" name="Call function" sid="569807388514273" type="Function">
-                                                            <param id="0" name="Name">&quot;MoveVerticallyTowardPlayer&quot;</param>
+                                                        <action id="0" name="Call function" sid="636449676613438" type="Function">
+                                                            <param id="0" name="Name">&quot;MoveUp&quot;</param>
                                                             <param id="1" name="Parameter {n}">Pursuer_Enemy.UID</param>
                                                         </action>
                                                     </actions>
                                                 </event-block>
                                             </sub-events>
                                         </event-block>
-                                        <event-block sid="328677099883388">
+                                        <event-block sid="962516912882697">
                                             <conditions>
-                                                <condition id="-22" name="Else" sid="326221560517772" type="System" />
+                                                <condition id="-7" name="Compare instance variable" sid="760858867823499" type="Warning">
+                                                    <param id="0" name="Instance variable">Enemy_Parent</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">Pursuer_Enemy.UID</param>
+                                                </condition>
                                             </conditions>
-                                            <actions />
-                                            <sub-events>
-                                                <event-block any="1" sid="813192013383200">
-                                                    <conditions>
-                                                        <condition id="-7" name="Compare instance variable" sid="794577850171819" type="Pursuer_Enemy">
-                                                            <param id="0" name="Instance variable">Closest_Multiple_Of_90</param>
-                                                            <param id="1" name="Comparison">0</param>
-                                                            <param id="2" name="Value">0</param>
-                                                        </condition>
-                                                        <condition id="-7" name="Compare instance variable" sid="454030418411887" type="Pursuer_Enemy">
-                                                            <param id="0" name="Instance variable">Closest_Multiple_Of_90</param>
-                                                            <param id="1" name="Comparison">0</param>
-                                                            <param id="2" name="Value">180</param>
-                                                        </condition>
-                                                    </conditions>
-                                                    <actions>
-                                                        <action id="0" name="Call function" sid="734609168720737" type="Function">
-                                                            <param id="0" name="Name">&quot;MoveVerticallyTowardPlayer&quot;</param>
-                                                            <param id="1" name="Parameter {n}">Pursuer_Enemy.UID</param>
-                                                        </action>
-                                                    </actions>
-                                                </event-block>
-                                                <event-block any="1" sid="653628259538709">
-                                                    <conditions>
-                                                        <condition id="-7" name="Compare instance variable" sid="316001252174590" type="Pursuer_Enemy">
-                                                            <param id="0" name="Instance variable">Closest_Multiple_Of_90</param>
-                                                            <param id="1" name="Comparison">0</param>
-                                                            <param id="2" name="Value">90</param>
-                                                        </condition>
-                                                    </conditions>
-                                                    <actions>
-                                                        <action id="0" name="Call function" sid="519154450476618" type="Function">
-                                                            <param id="0" name="Name">&quot;MoveHorizontallyTowardPlayer&quot;</param>
-                                                            <param id="1" name="Parameter {n}">Pursuer_Enemy.UID</param>
-                                                        </action>
-                                                    </actions>
-                                                </event-block>
-                                            </sub-events>
+                                            <actions>
+                                                <action id="-9" name="Destroy" sid="268438772153615" type="Warning" />
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="998201300786032">
+                                            <conditions />
+                                            <actions>
+                                                <action id="-41" name="Wait for signal" sid="799309523566310" type="System">
+                                                    <param id="0" name="Tag">&quot;MovementTickFinished&quot; &amp; Player.UID</param>
+                                                </action>
+                                                <action id="-10" name="Set value" sid="941676487325261" type="Pursuer_Enemy">
+                                                    <param id="0" name="Instance variable">Angle_Of_Enemy_To_Player</param>
+                                                    <param id="1" name="Value">angle(Pursuer_Enemy.X, Pursuer_Enemy.Y, Player.X, Player.Y)</param>
+                                                </action>
+                                                <action id="-10" name="Set value" sid="973651806835454" type="Pursuer_Enemy">
+                                                    <param id="0" name="Instance variable">Closest_Multiple_Of_90</param>
+                                                    <param id="1" name="Value">round(Pursuer_Enemy.Angle_Of_Enemy_To_Player / 90) * 90</param>
+                                                </action>
+                                                <action id="-3" name="Create object" sid="359945191778775" type="System">
+                                                    <param id="0" name="Object to create">Warning</param>
+                                                    <param id="1" name="Layer">&quot;Warnings&quot;</param>
+                                                    <param id="2" name="X">Pursuer_Enemy.X</param>
+                                                    <param id="3" name="Y">Pursuer_Enemy.Y</param>
+                                                </action>
+                                                <action id="-23" name="Move at angle" sid="881991478251050" type="Warning">
+                                                    <param id="0" name="Angle">Pursuer_Enemy.Closest_Multiple_Of_90</param>
+                                                    <param id="1" name="Distance">32</param>
+                                                </action>
+                                                <action id="-10" name="Set value" sid="321891151174986" type="Warning">
+                                                    <param id="0" name="Instance variable">Enemy_Parent</param>
+                                                    <param id="1" name="Value">Pursuer_Enemy.UID</param>
+                                                </action>
+                                            </actions>
                                         </event-block>
                                     </sub-events>
                                 </event-block>

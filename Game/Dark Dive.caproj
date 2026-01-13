@@ -623,6 +623,17 @@
             <object-type name="Coin_Counter" sid="118720611633115">
                 <plugin id="Text" />
             </object-type>
+            <object-type name="CoinBackground" sid="469719866191631">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="515867460473060" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                            <image-point name="Coin_Bag_Icon " x="0.175" y="0.5" />
+                            <image-point name="Counter" x="0.425" y="0.5" />
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
         </object-folder>
         <object-folder name="VFX">
             <object-type name="Dust_Particle" sid="402623488970005">

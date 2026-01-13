@@ -55,5 +55,26 @@
                 </action>
             </actions>
         </event-block>
+        <event-block sid="253096615339134">
+            <conditions>
+                <condition id="0" name="On function" sid="760374124575936" type="Function">
+                    <param id="0" name="Name">&quot;DrawFullUI&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="0" name="Call function" sid="666291854567624" type="Function">
+                    <param id="0" name="Name">&quot;DrawPlayerHealthDisplay&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+                <action id="0" name="Call function" sid="270598918487803" type="Function">
+                    <param id="0" name="Name">&quot;DrawShieldUI&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+                <action id="0" name="Call function" sid="420633759348073" type="Function">
+                    <param id="0" name="Name">&quot;DrawCoinsUI&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+            </actions>
+        </event-block>
     </events>
 </c2eventsheet>
