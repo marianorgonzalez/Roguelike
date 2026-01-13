@@ -604,6 +604,25 @@
                     </animation>
                 </animation-folder>
             </object-type>
+            <object-type name="Coins_UI_Icon" sid="148866335294082">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="789890526604802" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.529412" original-source="C:\Users\Maria\Downloads\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="0" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Coin_Counter" sid="118720611633115">
+                <plugin id="Text" />
+            </object-type>
         </object-folder>
         <object-folder name="VFX">
             <object-type name="Dust_Particle" sid="402623488970005">
@@ -1073,6 +1092,23 @@
                 </animation>
             </animation-folder>
         </object-type>
+        <object-type name="Coin_Pickup" sid="993049961939484">
+            <plugin id="Sprite" />
+            <instance-variables>
+                <instance-variable name="Amount" sid="210855611382707" type="number" />
+            </instance-variables>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Small" pingpong="0" repeatcount="1" repeatto="0" sid="720902430715296" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.571429" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\Coins3\Default\000.png" />
+                </animation>
+                <animation framecount="1" loop="0" name="Medium" pingpong="0" repeatcount="1" repeatto="0" sid="701323319574680" speed="5">
+                    <frame duration="1" hotspotX="0.538462" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\Coins2\Default\000.png" />
+                </animation>
+                <animation framecount="1" loop="0" name="Large" pingpong="0" repeatcount="1" repeatto="0" sid="926876868665630" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\Coins1\Default\000.png" />
+                </animation>
+            </animation-folder>
+        </object-type>
     </object-folder>
     <families>
         <family name="TileMovableSprites" plugin-id="Sprite" sid="507460995887860">
@@ -1117,6 +1153,7 @@
             <instance-variables>
                 <instance-variable name="Health" sid="697622690820504" type="number" />
                 <instance-variable name="Damage" sid="204689706705652" type="number" />
+                <instance-variable name="Damages_On_Contact" sid="639255534386549" type="boolean" />
             </instance-variables>
             <behaviors>
                 <behavior-type name="Solid" sid="824018969671197">
@@ -1168,6 +1205,14 @@
                 </behavior-type>
             </behaviors>
         </family>
+        <family name="Pickups" plugin-id="Sprite" sid="582502028224094">
+            <members>
+                <member>Coin_Pickup</member>
+            </members>
+            <instance-variables>
+                <instance-variable name="Pickup_Name" sid="361567038057231" type="string" />
+            </instance-variables>
+        </family>
     </families>
     <layout-folder>
         <layout>Main Level.xml</layout>
@@ -1206,6 +1251,7 @@
         <event-sheet>EndLevel.xml</event-sheet>
         <event-sheet>UI.xml</event-sheet>
         <event-sheet>Traps.xml</event-sheet>
+        <event-sheet>Treasure.xml</event-sheet>
     </event-folder>
     <global-instances>
         <global-instance type="AJAX" uid="1" />

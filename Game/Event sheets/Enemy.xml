@@ -49,6 +49,9 @@
                                                 <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="963667799328497" type="Player">
                                                     <param id="0" name="Instance variable">Is_Invincible</param>
                                                 </condition>
+                                                <condition id="-8" name="Is boolean instance variable set" sid="126698831166050" type="Enemy">
+                                                    <param id="0" name="Instance variable">Damages_On_Contact</param>
+                                                </condition>
                                             </conditions>
                                             <actions>
                                                 <action id="-12" name="Subtract from" sid="713116576948773" type="Player">

@@ -3,6 +3,7 @@
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
     <name>Tests</name>
     <events>
+        <include>Treasure</include>
         <include>Traps</include>
         <include>GlobalBehaviours</include>
         <include>Enemy</include>

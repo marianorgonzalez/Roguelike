@@ -305,5 +305,6 @@
         <include>Player</include>
         <include>LevelGeneration</include>
         <include>Traps</include>
+        <include>Treasure</include>
     </events>
 </c2eventsheet>

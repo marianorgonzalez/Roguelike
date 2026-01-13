@@ -81,8 +81,8 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>256</x>
-                        <y>192</y>
+                        <x>320</x>
+                        <y>128</y>
                         <z>0</z>
                         <width>32</width>
                         <height>32</height>
@@ -256,102 +256,6 @@
                         <opacity>1</opacity>
                     </world>
                 </instance>
-                <instance type="Cultist_Enemy" uid="52">
-                    <properties>
-                        <initial-visibility>Visible</initial-visibility>
-                        <initial-animation>Default</initial-animation>
-                        <initial-frame>0</initial-frame>
-                        <collisions>Enabled</collisions>
-                    </properties>
-                    <instance-variables>
-                        <New_X>0</New_X>
-                        <New_Y>0</New_Y>
-                        <Collided_This_Tick>false</Collided_This_Tick>
-                        <Moved_This_Tick>false</Moved_This_Tick>
-                        <Last_Collision_X>0</Last_Collision_X>
-                        <Last_Collision_Y>0</Last_Collision_Y>
-                        <Last_Movement_Angle>0</Last_Movement_Angle>
-                        <Is_Mirrored>false</Is_Mirrored>
-                        <Squash_And_Stretch_Magnitude>2</Squash_And_Stretch_Magnitude>
-                        <Tiles_Per_Move>1</Tiles_Per_Move>
-                        <Horizontal_Direction>0</Horizontal_Direction>
-                        <Vertical_Direction>0</Vertical_Direction>
-                        <Health>1</Health>
-                        <Damage>1</Damage>
-                        <Magnitude>2</Magnitude>
-                        <Turn_Timer>0</Turn_Timer>
-                        <Is_Aiming>false</Is_Aiming>
-                        <Angle_Of_Enemy_To_Player>0</Angle_Of_Enemy_To_Player>
-                        <Closest_Aimable_Angle>0</Closest_Aimable_Angle>
-                        <Aimable_Angle>45</Aimable_Angle>
-                        <Attack_CoolDown_Turns>4</Attack_CoolDown_Turns>
-                        <Enemy_Name>Cultist</Enemy_Name>
-                        <Range>4</Range>
-                    </instance-variables>
-                    <behavior-instances>
-                        <behavior-instance type="CollisionRaycast">
-                            <properties>
-                                <obstacles>Solids</obstacles>
-                                <range>10000</range>
-                                <cone-of-view>360</cone-of-view>
-                                <use-collision-cells>Yes</use-collision-cells>
-                            </properties>
-                        </behavior-instance>
-                        <behavior-instance type="Solid">
-                            <properties>
-                                <initial-state>Enabled</initial-state>
-                            </properties>
-                        </behavior-instance>
-                        <behavior-instance type="Squash">
-                            <properties>
-                                <active-on-start>No</active-on-start>
-                                <movement>Width</movement>
-                                <wave>Sine</wave>
-                                <period>0.6</period>
-                                <period-random>0</period-random>
-                                <period-offset>0</period-offset>
-                                <period-offset-random>0</period-offset-random>
-                                <magnitude>50</magnitude>
-                                <magnitude-random>0</magnitude-random>
-                            </properties>
-                        </behavior-instance>
-                        <behavior-instance type="Stretch">
-                            <properties>
-                                <active-on-start>No</active-on-start>
-                                <movement>Height</movement>
-                                <wave>Sine</wave>
-                                <period>0.6</period>
-                                <period-random>0</period-random>
-                                <period-offset>0</period-offset>
-                                <period-offset-random>0</period-offset-random>
-                                <magnitude>50</magnitude>
-                                <magnitude-random>0</magnitude-random>
-                            </properties>
-                        </behavior-instance>
-                        <behavior-instance type="Vision">
-                            <properties>
-                                <obstacles>Custom</obstacles>
-                                <range>256</range>
-                                <cone-of-view>360</cone-of-view>
-                                <use-collision-cells>Yes</use-collision-cells>
-                            </properties>
-                        </behavior-instance>
-                    </behavior-instances>
-                    <blend-mode>0</blend-mode>
-                    <effect-fallback>0</effect-fallback>
-                    <world>
-                        <x>416</x>
-                        <y>192</y>
-                        <z>0</z>
-                        <width>32</width>
-                        <height>32</height>
-                        <depth>0</depth>
-                        <hotspotX>0.5</hotspotX>
-                        <hotspotY>0.5</hotspotY>
-                        <angle>0</angle>
-                        <opacity>1</opacity>
-                    </world>
-                </instance>
             </instances>
             <effects />
         </layer>
@@ -391,6 +295,47 @@
             <instances />
             <effects />
         </layer>
+        <layer name="Room_Walls" sid="599874932049392">
+            <initially-visible>1</initially-visible>
+            <background-color>255,255,255</background-color>
+            <transparent>1</transparent>
+            <parallax>
+                <x>1</x>
+                <y>1</y>
+            </parallax>
+            <zoom-rate>1</zoom-rate>
+            <opacity>1</opacity>
+            <force-own-texture>0</force-own-texture>
+            <global>0</global>
+            <use-render-cells>0</use-render-cells>
+            <blend-mode>0</blend-mode>
+            <effect-fallback>0</effect-fallback>
+            <instances>
+                <instance type="Coins_UI_Icon" uid="90">
+                    <properties>
+                        <initial-visibility>Visible</initial-visibility>
+                        <initial-animation>Default</initial-animation>
+                        <initial-frame>0</initial-frame>
+                        <collisions>Enabled</collisions>
+                    </properties>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>480</x>
+                        <y>64</y>
+                        <z>0</z>
+                        <width>12</width>
+                        <height>17</height>
+                        <depth>0</depth>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.529411793</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+            </instances>
+            <effects />
+        </layer>
         <layer name="UI" sid="243608487273170">
             <initially-visible>1</initially-visible>
             <background-color>255,255,255</background-color>
@@ -424,7 +369,35 @@
             <use-render-cells>0</use-render-cells>
             <blend-mode>0</blend-mode>
             <effect-fallback>0</effect-fallback>
-            <instances />
+            <instances>
+                <instance type="Coin_Counter" uid="92">
+                    <properties>
+                        <text>0</text>
+                        <initial-visibility>Visible</initial-visibility>
+                        <font>Arial,-16</font>
+                        <color>0,0,0</color>
+                        <horizontal-alignment>Left</horizontal-alignment>
+                        <vertical-alignment>Center</vertical-alignment>
+                        <hotspot>Center</hotspot>
+                        <wrapping>Word</wrapping>
+                        <line-height>0</line-height>
+                    </properties>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>516.634765625</x>
+                        <y>65.862670898</y>
+                        <z>0</z>
+                        <width>52.220581055</width>
+                        <height>30</height>
+                        <depth>0</depth>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+            </instances>
             <effects />
         </layer>
     </layers>

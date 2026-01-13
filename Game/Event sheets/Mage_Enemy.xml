@@ -8,6 +8,9 @@
                 <condition id="0" name="On function" sid="625529928811424" type="Function">
                     <param id="0" name="Name">&quot;MageNormalTurn&quot;</param>
                 </condition>
+                <condition id="-14" name="Pick by unique ID" sid="467096987680761" type="Mage_Enemy">
+                    <param id="0" name="Unique ID">Function.Param(0)</param>
+                </condition>
             </conditions>
             <actions />
             <sub-events>
@@ -16,75 +19,193 @@
                         <condition id="-8" name="Compare two values" sid="841610635308301" type="System">
                             <param id="0" name="First value">distance(Player.X, Player.Y, Mage_Enemy.X, Mage_Enemy.Y) / 32</param>
                             <param id="1" name="Comparison">3</param>
-                            <param id="2" name="Second value">3</param>
+                            <param id="2" name="Second value">Mage_Enemy.Range</param>
                         </condition>
                     </conditions>
                     <actions />
                     <sub-events>
-                        <event-block any="1" sid="991437623120097">
+                        <event-block sid="278578672954313">
                             <conditions>
-                                <condition id="-7" name="Compare instance variable" sid="959024930609859" type="Mage_Enemy">
-                                    <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                <condition id="-8" name="Compare two values" sid="274808957570347" type="System">
+                                    <param id="0" name="First value">Mage_Enemy.Closest_Aimable_Angle % 90</param>
                                     <param id="1" name="Comparison">0</param>
-                                    <param id="2" name="Value">0</param>
+                                    <param id="2" name="Second value">0</param>
                                 </condition>
                             </conditions>
-                            <actions>
-                                <action id="0" name="Call function" sid="963704541911119" type="Function">
-                                    <param id="0" name="Name">&quot;MoveLeft&quot;</param>
-                                    <param id="1" name="Parameter {n}">Mage_Enemy.UID</param>
-                                </action>
-                            </actions>
+                            <actions />
+                            <sub-events>
+                                <event-block any="1" sid="991437623120097">
+                                    <conditions>
+                                        <condition id="-7" name="Compare instance variable" sid="959024930609859" type="Mage_Enemy">
+                                            <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">0</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="0" name="Call function" sid="963704541911119" type="Function">
+                                            <param id="0" name="Name">&quot;MoveLeft&quot;</param>
+                                            <param id="1" name="Parameter {n}">Mage_Enemy.UID</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="777825298548531">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="714256003137234" type="System" />
+                                        <condition id="-7" name="Compare instance variable" sid="208176231228038" type="Mage_Enemy">
+                                            <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">90</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="0" name="Call function" sid="315571818674987" type="Function">
+                                            <param id="0" name="Name">&quot;MoveUp&quot;</param>
+                                            <param id="1" name="Parameter {n}">Mage_Enemy.UID</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="901662955811307">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="508818074773658" type="System" />
+                                        <condition id="-7" name="Compare instance variable" sid="392961820945836" type="Mage_Enemy">
+                                            <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">180</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="0" name="Call function" sid="647185460089588" type="Function">
+                                            <param id="0" name="Name">&quot;MoveRight&quot;</param>
+                                            <param id="1" name="Parameter {n}">Mage_Enemy.UID</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="582465512675694">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="543458243017021" type="System" />
+                                        <condition id="-7" name="Compare instance variable" sid="624566431483166" type="Mage_Enemy">
+                                            <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">-90</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="0" name="Call function" sid="326470594040103" type="Function">
+                                            <param id="0" name="Name">&quot;MoveDown&quot;</param>
+                                            <param id="1" name="Parameter {n}">Mage_Enemy.UID</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
                         </event-block>
-                        <event-block any="1" sid="777825298548531">
+                        <event-block sid="436119029729684">
                             <conditions>
-                                <condition id="-7" name="Compare instance variable" sid="208176231228038" type="Mage_Enemy">
-                                    <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
-                                    <param id="1" name="Comparison">0</param>
-                                    <param id="2" name="Value">90</param>
-                                </condition>
+                                <condition id="-22" name="Else" sid="781154931652479" type="System" />
                             </conditions>
-                            <actions>
-                                <action id="0" name="Call function" sid="315571818674987" type="Function">
-                                    <param id="0" name="Name">&quot;MoveUp&quot;</param>
-                                    <param id="1" name="Parameter {n}">Mage_Enemy.UID</param>
-                                </action>
-                            </actions>
-                        </event-block>
-                        <event-block any="1" sid="901662955811307">
-                            <conditions>
-                                <condition id="-7" name="Compare instance variable" sid="392961820945836" type="Mage_Enemy">
-                                    <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
-                                    <param id="1" name="Comparison">0</param>
-                                    <param id="2" name="Value">180</param>
-                                </condition>
-                                <condition id="-7" name="Compare instance variable" sid="988547725741354" type="Mage_Enemy">
-                                    <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
-                                    <param id="1" name="Comparison">0</param>
-                                    <param id="2" name="Value">-180</param>
-                                </condition>
-                            </conditions>
-                            <actions>
-                                <action id="0" name="Call function" sid="647185460089588" type="Function">
-                                    <param id="0" name="Name">&quot;MoveRight&quot;</param>
-                                    <param id="1" name="Parameter {n}">Mage_Enemy.UID</param>
-                                </action>
-                            </actions>
-                        </event-block>
-                        <event-block any="1" sid="582465512675694">
-                            <conditions>
-                                <condition id="-7" name="Compare instance variable" sid="624566431483166" type="Mage_Enemy">
-                                    <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
-                                    <param id="1" name="Comparison">0</param>
-                                    <param id="2" name="Value">-90</param>
-                                </condition>
-                            </conditions>
-                            <actions>
-                                <action id="0" name="Call function" sid="326470594040103" type="Function">
-                                    <param id="0" name="Name">&quot;MoveDown&quot;</param>
-                                    <param id="1" name="Parameter {n}">Mage_Enemy.UID</param>
-                                </action>
-                            </actions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="275203017105107">
+                                    <conditions>
+                                        <condition id="-8" name="Compare two values" sid="420570221165254" type="System">
+                                            <param id="0" name="First value">abs(Player.X - Mage_Enemy.X)</param>
+                                            <param id="1" name="Comparison">4</param>
+                                            <param id="2" name="Second value">abs(Player.Y - Mage_Enemy.Y)</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions />
+                                    <sub-events>
+                                        <event-block any="1" sid="470677733707482">
+                                            <conditions>
+                                                <condition id="-7" name="Compare instance variable" sid="843536487562280" type="Mage_Enemy">
+                                                    <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">135</param>
+                                                </condition>
+                                                <condition id="-7" name="Compare instance variable" sid="443564474174942" type="Mage_Enemy">
+                                                    <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">45</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="0" name="Call function" sid="630689817885840" type="Function">
+                                                    <param id="0" name="Name">&quot;MoveTop&quot;</param>
+                                                    <param id="1" name="Parameter {n}">Mage_Enemy.UID</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block any="1" sid="685696925137407">
+                                            <conditions>
+                                                <condition id="-7" name="Compare instance variable" sid="782507860651564" type="Mage_Enemy">
+                                                    <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">-135</param>
+                                                </condition>
+                                                <condition id="-7" name="Compare instance variable" sid="677570369191397" type="Mage_Enemy">
+                                                    <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">-45</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="0" name="Call function" sid="671791126699313" type="Function">
+                                                    <param id="0" name="Name">&quot;MoveDown&quot;</param>
+                                                    <param id="1" name="Parameter {n}">Mage_Enemy.UID</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
+                                <event-block sid="871624964250930">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="703934693187865" type="System" />
+                                    </conditions>
+                                    <actions />
+                                    <sub-events>
+                                        <event-block any="1" sid="733621371608554">
+                                            <conditions>
+                                                <condition id="-7" name="Compare instance variable" sid="244639091267225" type="Mage_Enemy">
+                                                    <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">135</param>
+                                                </condition>
+                                                <condition id="-7" name="Compare instance variable" sid="514253594248599" type="Mage_Enemy">
+                                                    <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">-135</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="0" name="Call function" sid="969777102496672" type="Function">
+                                                    <param id="0" name="Name">&quot;MoveRight&quot;</param>
+                                                    <param id="1" name="Parameter {n}">Mage_Enemy.UID</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block any="1" sid="152128793146938">
+                                            <conditions>
+                                                <condition id="-7" name="Compare instance variable" sid="461010556796641" type="Mage_Enemy">
+                                                    <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">-45</param>
+                                                </condition>
+                                                <condition id="-7" name="Compare instance variable" sid="280196124248870" type="Mage_Enemy">
+                                                    <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">45</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="0" name="Call function" sid="593311209318049" type="Function">
+                                                    <param id="0" name="Name">&quot;MoveLeft&quot;</param>
+                                                    <param id="1" name="Parameter {n}">Mage_Enemy.UID</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
+                            </sub-events>
                         </event-block>
                     </sub-events>
                 </event-block>
@@ -95,14 +216,14 @@
                 <condition id="0" name="On function" sid="132393638259880" type="Function">
                     <param id="0" name="Name">&quot;MageAimAtPlayerIfInRange&quot;</param>
                 </condition>
+                <condition id="-14" name="Pick by unique ID" sid="642876832073209" type="Mage_Enemy">
+                    <param id="0" name="Unique ID">Function.Param(0)</param>
+                </condition>
             </conditions>
             <actions />
             <sub-events>
                 <event-block sid="529012238862733">
                     <conditions>
-                        <condition id="-14" name="Pick by unique ID" sid="585774073804946" type="Mage_Enemy">
-                            <param id="0" name="Unique ID">Function.Param(0)</param>
-                        </condition>
                         <condition id="-8" name="Compare two values" sid="724141337008701" type="System">
                             <param id="0" name="First value">Mage_Enemy.Angle_Of_Enemy_To_Player %  45</param>
                             <param id="1" name="Comparison">0</param>
@@ -111,7 +232,7 @@
                         <condition id="-8" name="Compare two values" sid="228265172985145" type="System">
                             <param id="0" name="First value">distance(Mage_Enemy.X, Mage_Enemy.Y, Player.X, Player.Y)</param>
                             <param id="1" name="Comparison">3</param>
-                            <param id="2" name="Second value">Mage_Enemy.Range * 32</param>
+                            <param id="2" name="Second value">Mage_Enemy.Range * 33</param>
                         </condition>
                     </conditions>
                     <actions>
