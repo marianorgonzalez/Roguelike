@@ -17,12 +17,7 @@
                             <param id="0" name="Unique ID">Function.Param(0)</param>
                         </condition>
                     </conditions>
-                    <actions>
-                        <action id="14" name="Log" sid="899576056599112" type="Browser">
-                            <param id="0" name="Type">0</param>
-                            <param id="1" name="Message">&quot;Moving archer with UID &quot; &amp; Archer_Enemy.UID</param>
-                        </action>
-                    </actions>
+                    <actions />
                     <sub-events>
                         <event-block sid="641700209978159">
                             <conditions>

@@ -1120,6 +1120,36 @@
                 </animation>
             </animation-folder>
         </object-type>
+        <object-type name="Plate_Armor" sid="715185785701650">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="605480641587125" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.52" original-source="C:\Users\Maria\Downloads\32rogues\items.png" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="BlackPendant" sid="651460395443411">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="483164808999209" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\32rogues\items.png">
+                        <collision-poly>
+                            <point x="0" y="0" />
+                            <point x="1" y="0" />
+                            <point x="1" y="1" />
+                            <point x="1" y="1" />
+                            <point x="0" y="1" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Item_Text" sid="528804554054976">
+            <plugin id="Text" />
+            <instance-variables>
+                <instance-variable name="Parent_Item_UID" sid="136862598771020" type="number" />
+            </instance-variables>
+        </object-type>
     </object-folder>
     <families>
         <family name="TileMovableSprites" plugin-id="Sprite" sid="507460995887860">
@@ -1219,9 +1249,11 @@
         <family name="Pickups" plugin-id="Sprite" sid="582502028224094">
             <members>
                 <member>Coin_Pickup</member>
+                <member>Plate_Armor</member>
             </members>
             <instance-variables>
                 <instance-variable name="Pickup_Name" sid="361567038057231" type="string" />
+                <instance-variable name="Pickup_Text" sid="788423869605593" type="string" />
             </instance-variables>
         </family>
     </families>
@@ -1262,7 +1294,8 @@
         <event-sheet>EndLevel.xml</event-sheet>
         <event-sheet>UI.xml</event-sheet>
         <event-sheet>Traps.xml</event-sheet>
-        <event-sheet>Treasure.xml</event-sheet>
+        <event-sheet>Pickups.xml</event-sheet>
+        <event-sheet>Items.xml</event-sheet>
     </event-folder>
     <global-instances>
         <global-instance type="AJAX" uid="1" />

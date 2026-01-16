@@ -3,8 +3,9 @@
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
     <name>Tests</name>
     <events>
+        <include>Items</include>
         <include>UI</include>
-        <include>Treasure</include>
+        <include>Pickups</include>
         <include>Traps</include>
         <include>GlobalBehaviours</include>
         <include>Enemy</include>
@@ -67,7 +68,7 @@
             </conditions>
             <actions>
                 <action id="0" name="Call function" sid="953615827627207" type="Function">
-                    <param id="0" name="Name">&quot;DrawCoinsUI&quot;</param>
+                    <param id="0" name="Name">&quot;DrawFullUI&quot;</param>
                     <param id="1" name="Parameter {n}"></param>
                 </action>
             </actions>
