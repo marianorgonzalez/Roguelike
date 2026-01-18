@@ -1,4 +1,4 @@
-Tutorial
-Add traps
-More enemy variety
+There's a bug that makes it so that items sometimes cant be bought in store	
+Add VFX to enemies attacks
+Raise the health and attack of enemies at higher floors
 Final boss

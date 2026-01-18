@@ -15,7 +15,7 @@
     <layers>
         <layer name="Layer 0" sid="215261870403572">
             <initially-visible>1</initially-visible>
-            <background-color>255,255,255</background-color>
+            <background-color>0,0,0</background-color>
             <transparent>0</transparent>
             <parallax>
                 <x>1</x>
@@ -310,8 +310,26 @@
             <use-render-cells>0</use-render-cells>
             <blend-mode>0</blend-mode>
             <effect-fallback>0</effect-fallback>
+            <instances />
+            <effects />
+        </layer>
+        <layer name="Lights" sid="548079636206590">
+            <initially-visible>1</initially-visible>
+            <background-color>0,0,0</background-color>
+            <transparent>0</transparent>
+            <parallax>
+                <x>1</x>
+                <y>1</y>
+            </parallax>
+            <zoom-rate>1</zoom-rate>
+            <opacity>1</opacity>
+            <force-own-texture>1</force-own-texture>
+            <global>0</global>
+            <use-render-cells>0</use-render-cells>
+            <blend-mode>0</blend-mode>
+            <effect-fallback>0</effect-fallback>
             <instances>
-                <instance type="Plate_Armor" uid="90">
+                <instance type="PointLight" uid="113">
                     <properties>
                         <initial-visibility>Visible</initial-visibility>
                         <initial-animation>Default</initial-animation>
@@ -319,39 +337,47 @@
                         <collisions>Enabled</collisions>
                     </properties>
                     <instance-variables>
-                        <Pickup_Name>PlateArmor</Pickup_Name>
-                        <Pickup_Text>+2 Salud</Pickup_Text>
+                        <Persist>false</Persist>
                     </instance-variables>
-                    <blend-mode>0</blend-mode>
+                    <behavior-instances>
+                        <behavior-instance type="Pin" />
+                    </behavior-instances>
+                    <blend-mode>8</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>448</x>
-                        <y>224</y>
+                        <x>321.297088623</x>
+                        <y>93.119537354</y>
                         <z>0</z>
-                        <width>28</width>
-                        <height>25</height>
+                        <width>399.679870605</width>
+                        <height>399.679870605</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
-                        <hotspotY>0.519999981</hotspotY>
+                        <hotspotY>0.5</hotspotY>
                         <angle>0</angle>
                         <opacity>1</opacity>
                     </world>
                 </instance>
-                <instance type="BlackPendant" uid="92">
+                <instance type="PointLight" uid="111">
                     <properties>
                         <initial-visibility>Visible</initial-visibility>
                         <initial-animation>Default</initial-animation>
                         <initial-frame>0</initial-frame>
                         <collisions>Enabled</collisions>
                     </properties>
-                    <blend-mode>0</blend-mode>
+                    <instance-variables>
+                        <Persist>false</Persist>
+                    </instance-variables>
+                    <behavior-instances>
+                        <behavior-instance type="Pin" />
+                    </behavior-instances>
+                    <blend-mode>8</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>384</x>
-                        <y>192</y>
+                        <x>502.369140625</x>
+                        <y>226.656967163</y>
                         <z>0</z>
-                        <width>26</width>
-                        <height>28</height>
+                        <width>399.679870605</width>
+                        <height>399.679870605</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
                         <hotspotY>0.5</hotspotY>
@@ -399,6 +425,8 @@
             <effects />
         </layer>
     </layers>
-    <nonworld-instances />
+    <nonworld-instances>
+        <instance type="PickedupItems" uid="107" />
+    </nonworld-instances>
     <effects />
 </c2layout>

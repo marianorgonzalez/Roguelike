@@ -36,10 +36,6 @@
                             <param id="0" name="Instance variable">Health</param>
                             <param id="1" name="Value">1</param>
                         </action>
-                        <action id="0" name="Call function" sid="620050315466047" type="Function">
-                            <param id="0" name="Name">&quot;OnEnemyHit&quot;</param>
-                            <param id="1" name="Parameter {n}">Enemy.UID</param>
-                        </action>
                     </actions>
                 </event-block>
             </sub-events>

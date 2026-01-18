@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <c2eventsheet>
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
-    <name>Enemy</name>
+    <name>Enemies</name>
     <events>
         <include>Cultist_Enemy</include>
         <include>Ranged_Enemies</include>
@@ -124,31 +124,6 @@
         <event-group description="" sid="464799933323179" title="Enemy_Health_UI">
             <sub-events>
                 <variable constant="1" name="HEALTH_DISPLAY_VISIBILITY_DISTANCE" sid="240864534306039" static="0" type="number">32</variable>
-                <event-block sid="344694675149273">
-                    <conditions>
-                        <condition id="-18" name="On created" sid="804201279261717" type="Enemy" />
-                    </conditions>
-                    <actions>
-                        <action id="-3" name="Create object" sid="912279726173115" type="System">
-                            <param id="0" name="Object to create">Health_Display</param>
-                            <param id="1" name="Layer">&quot;UI_Dynamic&quot;</param>
-                            <param id="2" name="X">Enemy.X - (16 * Enemy.Health) / 2 </param>
-                            <param id="3" name="Y">Enemy.Y  - Enemy.Height</param>
-                        </action>
-                        <action id="-7" name="Set size" sid="568713917072428" type="Health_Display">
-                            <param id="0" name="Width">16 * Enemy.Health</param>
-                            <param id="1" name="Height">16</param>
-                        </action>
-                        <action id="-10" name="Set value" sid="226717148779761" type="Health_Display">
-                            <param id="0" name="Instance variable">ParentEnemyUID</param>
-                            <param id="1" name="Value">Enemy.UID</param>
-                        </action>
-                        <action behavior="Pin" id="0" name="Pin to object" sid="941393297100154" type="Health_Display">
-                            <param id="0" name="Pin to">Enemy</param>
-                            <param id="1" name="Mode">1</param>
-                        </action>
-                    </actions>
-                </event-block>
                 <event-block any="1" sid="526138449247089">
                     <conditions>
                         <condition id="-18" name="On created" sid="186535679269444" type="Turn" />
@@ -207,15 +182,22 @@
                 <event-block sid="308802143156298">
                     <conditions>
                         <condition id="-19" name="On destroyed" sid="237352559269143" type="Enemy" />
-                        <condition id="-7" name="Compare instance variable" sid="114508518266450" type="Health_Display">
-                            <param id="0" name="Instance variable">ParentEnemyUID</param>
-                            <param id="1" name="Comparison">0</param>
-                            <param id="2" name="Value">Enemy.UID</param>
-                        </condition>
                     </conditions>
-                    <actions>
-                        <action id="-9" name="Destroy" sid="992808639753961" type="Health_Display" />
-                    </actions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="418480584132097">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="500298608058779" type="Health_Display">
+                                    <param id="0" name="Instance variable">ParentEnemyUID</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">Enemy.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Destroy" sid="291515779576382" type="Health_Display" />
+                            </actions>
+                        </event-block>
+                    </sub-events>
                 </event-block>
             </sub-events>
         </event-group>

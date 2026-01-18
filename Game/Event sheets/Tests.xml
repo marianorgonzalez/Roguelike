@@ -3,12 +3,11 @@
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
     <name>Tests</name>
     <events>
-        <include>Items</include>
         <include>UI</include>
         <include>Pickups</include>
         <include>Traps</include>
         <include>GlobalBehaviours</include>
-        <include>Enemy</include>
+        <include>Enemies</include>
         <include>Player</include>
         <event-block disabled="1" sid="245718222559662">
             <conditions>
@@ -67,11 +66,31 @@
                 <condition id="-2" name="On start of layout" sid="483588134334724" type="System" />
             </conditions>
             <actions>
+                <action id="-9" name="Set value" sid="446944820213168" type="System">
+                    <param id="0" name="Variable">Coin_Count</param>
+                    <param id="1" name="Value">10</param>
+                </action>
                 <action id="0" name="Call function" sid="953615827627207" type="Function">
                     <param id="0" name="Name">&quot;DrawFullUI&quot;</param>
                     <param id="1" name="Parameter {n}"></param>
                 </action>
             </actions>
+            <sub-events>
+                <event-block sid="430515127661316">
+                    <conditions>
+                        <condition id="-13" name="Pick nth instance" sid="156085272385667" type="System">
+                            <param id="0" name="Object">PointLight</param>
+                            <param id="1" name="Instance">0</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action behavior="Pin" id="0" name="Pin to object" sid="869562391581619" type="PointLight">
+                            <param id="0" name="Pin to">Player</param>
+                            <param id="1" name="Mode">0</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
         </event-block>
     </events>
 </c2eventsheet>

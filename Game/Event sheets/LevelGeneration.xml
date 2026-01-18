@@ -3,7 +3,8 @@
     <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
     <name>LevelGeneration</name>
     <events>
-        <variable constant="1" name="SECOND_ZONE_FLOOR_THRESHOLD" sid="157377282849025" static="0" type="number">7</variable>
+        <variable constant="1" name="THIRD_ZONE_FLOOR_THRESHOLD" sid="923224400672853" static="0" type="number">5</variable>
+        <variable constant="1" name="SECOND_ZONE_FLOOR_THRESHOLD" sid="157377282849025" static="0" type="number">3</variable>
         <event-block sid="342152116817641">
             <conditions>
                 <condition id="0" name="On function" sid="654462245410697" type="Function">
@@ -72,15 +73,33 @@
                                                     <conditions>
                                                         <condition id="-14" name="Compare variable" sid="229372939164812" type="System">
                                                             <param id="0" name="Variable">Current_Floor</param>
-                                                            <param id="1" name="Comparison">3</param>
-                                                            <param id="2" name="Value">SECOND_ZONE_FLOOR_THRESHOLD</param>
+                                                            <param id="1" name="Comparison">5</param>
+                                                            <param id="2" name="Value">THIRD_ZONE_FLOOR_THRESHOLD</param>
                                                         </condition>
                                                     </conditions>
                                                     <actions>
                                                         <action id="1" name="Set tile" sid="217657934528763" type="Room_Walls">
                                                             <param id="0" name="Tile X">loopindex(&quot;tile_x&quot;)</param>
                                                             <param id="1" name="Tile Y">loopindex(&quot;tile_y&quot;)</param>
-                                                            <param id="2" name="Tile">70</param>
+                                                            <param id="2" name="Tile">34</param>
+                                                            <param id="3" name="State">0</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="288788931183515">
+                                                    <conditions>
+                                                        <condition id="-22" name="Else" sid="552530050353136" type="System" />
+                                                        <condition id="-14" name="Compare variable" sid="441376439837217" type="System">
+                                                            <param id="0" name="Variable">Current_Floor</param>
+                                                            <param id="1" name="Comparison">5</param>
+                                                            <param id="2" name="Value">SECOND_ZONE_FLOOR_THRESHOLD</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="1" name="Set tile" sid="970590972943829" type="Room_Walls">
+                                                            <param id="0" name="Tile X">loopindex(&quot;tile_x&quot;)</param>
+                                                            <param id="1" name="Tile Y">loopindex(&quot;tile_y&quot;)</param>
+                                                            <param id="2" name="Tile">0</param>
                                                             <param id="3" name="State">0</param>
                                                         </action>
                                                     </actions>
@@ -93,7 +112,7 @@
                                                         <action id="1" name="Set tile" sid="213451027307970" type="Room_Walls">
                                                             <param id="0" name="Tile X">loopindex(&quot;tile_x&quot;)</param>
                                                             <param id="1" name="Tile Y">loopindex(&quot;tile_y&quot;)</param>
-                                                            <param id="2" name="Tile">34</param>
+                                                            <param id="2" name="Tile">70</param>
                                                             <param id="3" name="State">0</param>
                                                         </action>
                                                     </actions>
@@ -382,6 +401,10 @@
                 <event-block sid="157871814130099">
                     <conditions />
                     <actions>
+                        <action id="0" name="Call function" sid="514413451654789" type="Function">
+                            <param id="0" name="Name">&quot;GenerateEnemies&quot;</param>
+                            <param id="1" name="Parameter {n}"></param>
+                        </action>
                         <action id="-42" name="Signal" sid="300735680845775" type="System">
                             <param id="0" name="Tag">&quot;LevelDataFinishedGenerating&quot;</param>
                         </action>
@@ -433,18 +456,29 @@
                                                     <param id="2" name="Comparison">0</param>
                                                     <param id="3" name="Tile">-1</param>
                                                 </condition>
+                                                <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="751410924592379" type="Room_Data">
+                                                    <param id="0" name="Instance variable">End_Room</param>
+                                                </condition>
+                                                <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="124334131510274" type="Room_Data">
+                                                    <param id="0" name="Instance variable">Start_Room</param>
+                                                </condition>
                                                 <condition id="-8" name="Compare two values" sid="157212752657867" type="System">
                                                     <param id="0" name="First value">random(0, 1)</param>
                                                     <param id="1" name="Comparison">2</param>
-                                                    <param id="2" name="Second value">0.01</param>
+                                                    <param id="2" name="Second value">0.05</param>
+                                                </condition>
+                                                <condition id="-14" name="Compare variable" sid="171501151058953" type="System">
+                                                    <param id="0" name="Variable">Current_Floor</param>
+                                                    <param id="1" name="Comparison">5</param>
+                                                    <param id="2" name="Value">SECOND_ZONE_FLOOR_THRESHOLD</param>
                                                 </condition>
                                             </conditions>
                                             <actions>
                                                 <action id="-3" name="Create object" sid="917795001711315" type="System">
                                                     <param id="0" name="Object to create">SpikeTrap</param>
                                                     <param id="1" name="Layer">&quot;Room_Walls&quot;</param>
-                                                    <param id="2" name="X">Function.Param(0)</param>
-                                                    <param id="3" name="Y">Function.Param(1)</param>
+                                                    <param id="2" name="X">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;))</param>
+                                                    <param id="3" name="Y">Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
                                                 </action>
                                             </actions>
                                         </event-block>
@@ -485,10 +519,6 @@
                                                 </condition>
                                             </conditions>
                                             <actions>
-                                                <action id="0" name="Call function" sid="864766735484396" type="Function">
-                                                    <param id="0" name="Name">&quot;PlaceEnemyTile&quot;</param>
-                                                    <param id="1" name="Parameter {n}">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;)){###}Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
-                                                </action>
                                                 <action id="5" name="Push" sid="265435987288231" type="PossibleEnemyPositions">
                                                     <param id="0" name="Where">0</param>
                                                     <param id="1" name="Value">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;)) &amp; &quot;,&quot; &amp; Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
@@ -649,6 +679,28 @@
                                                     <param id="1" name="Value">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;)) &amp; &quot;,&quot; &amp; Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
                                                     <param id="2" name="Axis">0</param>
                                                 </action>
+                                                <action id="-3" name="Create object" sid="352075986534675" type="System">
+                                                    <param id="0" name="Object to create">Torch</param>
+                                                    <param id="1" name="Layer">&quot;Room_Walls&quot;</param>
+                                                    <param id="2" name="X">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;))</param>
+                                                    <param id="3" name="Y">Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;)) + 32</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="406834295696567">
+                                            <conditions>
+                                                <condition id="0" name="Compare tile at" sid="793622977920359" type="Room_Data">
+                                                    <param id="0" name="Tile X">loopindex(&quot;tile_x&quot;)</param>
+                                                    <param id="1" name="Tile Y">loopindex(&quot;tile_y&quot;)</param>
+                                                    <param id="2" name="Comparison">0</param>
+                                                    <param id="3" name="Tile">48</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="0" name="Call function" sid="681736006316069" type="Function">
+                                                    <param id="0" name="Name">&quot;SpawnMerchant&quot;</param>
+                                                    <param id="1" name="Parameter {n}">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;)){###}Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
+                                                </action>
                                             </actions>
                                         </event-block>
                                         <event-block sid="148906794002535">
@@ -713,6 +765,48 @@
                         </action>
                     </actions>
                     <sub-events>
+                        <event-block sid="936990193316314">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="962828049242728" type="System">
+                                    <param id="0" name="Variable">Current_Floor</param>
+                                    <param id="1" name="Comparison">5</param>
+                                    <param id="2" name="Value">THIRD_ZONE_FLOOR_THRESHOLD</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="388034989244252" type="System">
+                                    <param id="0" name="Variable">Chosen_Wall_Tile</param>
+                                    <param id="1" name="Value">34</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="791146365140133">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="424699124639085" type="System" />
+                                <condition id="-14" name="Compare variable" sid="138429805312912" type="System">
+                                    <param id="0" name="Variable">Current_Floor</param>
+                                    <param id="1" name="Comparison">5</param>
+                                    <param id="2" name="Value">SECOND_ZONE_FLOOR_THRESHOLD</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="870617705990472" type="System">
+                                    <param id="0" name="Variable">Chosen_Wall_Tile</param>
+                                    <param id="1" name="Value">0</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="836348262040131">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="846110925622207" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="193680667564714" type="System">
+                                    <param id="0" name="Variable">Chosen_Wall_Tile</param>
+                                    <param id="1" name="Value">68</param>
+                                </action>
+                            </actions>
+                        </event-block>
                         <event-block sid="518395506549400">
                             <conditions>
                                 <condition id="-8" name="Compare two values" sid="655196313858609" type="System">
@@ -727,69 +821,16 @@
                                     <param id="3" name="Tile">0</param>
                                 </condition>
                             </conditions>
-                            <actions />
-                            <sub-events>
-                                <event-block sid="509488553182048">
-                                    <conditions>
-                                        <condition id="-14" name="Compare variable" sid="525176244373708" type="System">
-                                            <param id="0" name="Variable">Current_Floor</param>
-                                            <param id="1" name="Comparison">3</param>
-                                            <param id="2" name="Value">SECOND_ZONE_FLOOR_THRESHOLD</param>
-                                        </condition>
-                                    </conditions>
-                                    <actions>
-                                        <action id="-9" name="Set value" sid="227444383484197" type="System">
-                                            <param id="0" name="Variable">Chosen_Wall_Tile</param>
-                                            <param id="1" name="Value">69</param>
-                                        </action>
-                                    </actions>
-                                </event-block>
-                                <event-block sid="137993789792303">
-                                    <conditions>
-                                        <condition id="-22" name="Else" sid="341461466635934" type="System" />
-                                    </conditions>
-                                    <actions>
-                                        <action id="-9" name="Set value" sid="910836292118677" type="System">
-                                            <param id="0" name="Variable">Chosen_Wall_Tile</param>
-                                            <param id="1" name="Value">35</param>
-                                        </action>
-                                    </actions>
-                                </event-block>
-                            </sub-events>
+                            <actions>
+                                <action id="-10" name="Add to" sid="245513574679049" type="System">
+                                    <param id="0" name="Variable">Chosen_Wall_Tile</param>
+                                    <param id="1" name="Value">1</param>
+                                </action>
+                            </actions>
                         </event-block>
                         <event-block sid="272012102726952">
-                            <conditions>
-                                <condition id="-22" name="Else" sid="575119728295139" type="System" />
-                            </conditions>
+                            <conditions />
                             <actions />
-                            <sub-events>
-                                <event-block sid="522627707835539">
-                                    <conditions>
-                                        <condition id="-14" name="Compare variable" sid="588447291306914" type="System">
-                                            <param id="0" name="Variable">Current_Floor</param>
-                                            <param id="1" name="Comparison">3</param>
-                                            <param id="2" name="Value">SECOND_ZONE_FLOOR_THRESHOLD</param>
-                                        </condition>
-                                    </conditions>
-                                    <actions>
-                                        <action id="-9" name="Set value" sid="176958580942543" type="System">
-                                            <param id="0" name="Variable">Chosen_Wall_Tile</param>
-                                            <param id="1" name="Value">68</param>
-                                        </action>
-                                    </actions>
-                                </event-block>
-                                <event-block sid="314668147443197">
-                                    <conditions>
-                                        <condition id="-22" name="Else" sid="394305761945552" type="System" />
-                                    </conditions>
-                                    <actions>
-                                        <action id="-9" name="Set value" sid="837554534594194" type="System">
-                                            <param id="0" name="Variable">Chosen_Wall_Tile</param>
-                                            <param id="1" name="Value">34</param>
-                                        </action>
-                                    </actions>
-                                </event-block>
-                            </sub-events>
                         </event-block>
                         <event-block sid="467126625878665">
                             <conditions />
@@ -806,34 +847,6 @@
                 </event-block>
             </sub-events>
         </event-block>
-        <event-block sid="131447497034946">
-            <conditions>
-                <condition id="0" name="On function" sid="518241444873275" type="Function">
-                    <param id="0" name="Name">&quot;PlaceEnemyTile&quot;</param>
-                </condition>
-            </conditions>
-            <actions />
-            <sub-events>
-                <variable constant="1" name="Enemy_Spawn_Chance" sid="518095469894726" static="0" type="number">0.5</variable>
-                <event-block sid="674745005353513">
-                    <conditions>
-                        <condition id="-14" name="Compare variable" sid="805978566227362" type="System">
-                            <param id="0" name="Variable">ENEMY_SPAWN_CHANCE</param>
-                            <param id="1" name="Comparison">4</param>
-                            <param id="2" name="Value">random(1)</param>
-                        </condition>
-                    </conditions>
-                    <actions>
-                        <action id="-3" name="Create object" sid="158120739962830" type="System">
-                            <param id="0" name="Object to create">Enemy</param>
-                            <param id="1" name="Layer">&quot;Enemy&quot;</param>
-                            <param id="2" name="X">Function.Param(0)</param>
-                            <param id="3" name="Y">Function.Param(1)</param>
-                        </action>
-                    </actions>
-                </event-block>
-            </sub-events>
-        </event-block>
         <event-block sid="335893471572444">
             <conditions>
                 <condition id="0" name="On function" sid="913895987617635" type="Function">
@@ -842,29 +855,47 @@
             </conditions>
             <actions />
             <sub-events>
-                <variable constant="1" name="TREASURE_SPAWN_CHANCE" sid="171792566095679" static="0" type="number">0.3</variable>
-                <event-block sid="579336426322828">
+                <event-block sid="879606813305874">
                     <conditions>
-                        <condition id="-14" name="Compare variable" sid="931031612851476" type="System">
-                            <param id="0" name="Variable">TREASURE_SPAWN_CHANCE</param>
-                            <param id="1" name="Comparison">4</param>
-                            <param id="2" name="Value">random(1)</param>
-                        </condition>
+                        <condition id="-23" name="While" sid="856886713278173" type="System" />
                     </conditions>
                     <actions>
-                        <action disabled="1" id="-3" name="Create object" sid="775337623450439" type="System">
-                            <param id="0" name="Object to create">Moneda</param>
-                            <param id="1" name="Layer">0</param>
+                        <action id="-3" name="Create object" sid="751564299656072" type="System">
+                            <param id="0" name="Object to create">Pickups</param>
+                            <param id="1" name="Layer">&quot;Room_Walls&quot;</param>
                             <param id="2" name="X">Function.Param(0)</param>
                             <param id="3" name="Y">Function.Param(1)</param>
                         </action>
-                        <action disabled="1" id="1" name="Set tile" sid="265538694937573" type="Room_Walls">
-                            <param id="0" name="Tile X">Room_Walls.PositionToTileX(Function.Param(0))</param>
-                            <param id="1" name="Tile Y">Room_Walls.PositionToTileY(Function.Param(1))</param>
-                            <param id="2" name="Tile">407</param>
-                            <param id="3" name="State">0</param>
+                        <action id="-13" name="Set boolean" sid="952822381828300" type="Pickups">
+                            <param id="0" name="Instance variable">Must_Be_Bought</param>
+                            <param id="1" name="Value">1</param>
                         </action>
                     </actions>
+                    <sub-events>
+                        <event-block any="1" sid="682582633743018">
+                            <conditions>
+                                <condition id="3" name="Has key" sid="291845775079277" type="PickedupItems">
+                                    <param id="0" name="Key">Pickups.Pickup_Name</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="609721039194613" type="Pickups">
+                                    <param id="0" name="Instance variable">Pickup_Name</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">&quot;Coins&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Destroy" sid="563666702213370" type="Pickups" />
+                            </actions>
+                        </event-block>
+                        <event-block sid="750615995710728">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="269579734108078" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="-24" name="Stop loop" sid="611522857018546" type="System" />
+                            </actions>
+                        </event-block>
+                    </sub-events>
                 </event-block>
             </sub-events>
         </event-block>
@@ -878,96 +909,96 @@
             <sub-events>
                 <variable constant="0" name="Chosen_Floor_Tile" sid="124497341071696" static="0" type="number">0</variable>
                 <variable constant="1" name="FLOOR_VARIANT_GENERATION_CHANCE" sid="130625021882696" static="0" type="number">0.15</variable>
-                <event-block sid="899479476125076">
+                <event-block sid="516551462758179">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="523912127493535" type="System">
+                            <param id="0" name="Variable">Current_Floor</param>
+                            <param id="1" name="Comparison">5</param>
+                            <param id="2" name="Value">THIRD_ZONE_FLOOR_THRESHOLD</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="810237991136240" type="System">
+                            <param id="0" name="Variable">Chosen_Floor_Tile</param>
+                            <param id="1" name="Value">204</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="923212439830261">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="736329702001838" type="System" />
+                        <condition id="-14" name="Compare variable" sid="182645206671216" type="System">
+                            <param id="0" name="Variable">Current_Floor</param>
+                            <param id="1" name="Comparison">5</param>
+                            <param id="2" name="Value">SECOND_ZONE_FLOOR_THRESHOLD</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="682623592843084" type="System">
+                            <param id="0" name="Variable">Chosen_Floor_Tile</param>
+                            <param id="1" name="Value">102</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="859474377645685">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="664021984650606" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="885715847528956" type="System">
+                            <param id="0" name="Variable">Chosen_Floor_Tile</param>
+                            <param id="1" name="Value">187</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="351108011074524">
+                    <conditions>
+                        <condition id="-8" name="Compare two values" sid="912326694812465" type="System">
+                            <param id="0" name="First value">random(0, 1)</param>
+                            <param id="1" name="Comparison">2</param>
+                            <param id="2" name="Second value">FLOOR_VARIANT_GENERATION_CHANCE</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Add to" sid="605597210817665" type="System">
+                            <param id="0" name="Variable">Chosen_Floor_Tile</param>
+                            <param id="1" name="Value">choose(1, 2, 3)</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="898278550797231">
                     <conditions />
-                    <actions />
-                    <sub-events>
-                        <event-block sid="897087840586657">
-                            <conditions>
-                                <condition id="-8" name="Compare two values" sid="419087210628778" type="System">
-                                    <param id="0" name="First value">random(0, 1)</param>
-                                    <param id="1" name="Comparison">2</param>
-                                    <param id="2" name="Second value">FLOOR_VARIANT_GENERATION_CHANCE</param>
-                                </condition>
-                            </conditions>
-                            <actions />
-                            <sub-events>
-                                <event-block sid="409655101521605">
-                                    <conditions>
-                                        <condition id="-14" name="Compare variable" sid="782579821790778" type="System">
-                                            <param id="0" name="Variable">Current_Floor</param>
-                                            <param id="1" name="Comparison">3</param>
-                                            <param id="2" name="Value">SECOND_ZONE_FLOOR_THRESHOLD</param>
-                                        </condition>
-                                    </conditions>
-                                    <actions>
-                                        <action id="-9" name="Set value" sid="440494517430734" type="System">
-                                            <param id="0" name="Variable">Chosen_Floor_Tile</param>
-                                            <param id="1" name="Value">choose(188, 189, 190)</param>
-                                        </action>
-                                    </actions>
-                                </event-block>
-                                <event-block sid="928926419354509">
-                                    <conditions>
-                                        <condition id="-22" name="Else" sid="654527528860434" type="System" />
-                                    </conditions>
-                                    <actions>
-                                        <action id="-9" name="Set value" sid="897530028269612" type="System">
-                                            <param id="0" name="Variable">Chosen_Floor_Tile</param>
-                                            <param id="1" name="Value">choose(154, 155, 156)</param>
-                                        </action>
-                                    </actions>
-                                </event-block>
-                            </sub-events>
-                        </event-block>
-                        <event-block sid="131412865405939">
-                            <conditions>
-                                <condition id="-22" name="Else" sid="773662535505894" type="System" />
-                            </conditions>
-                            <actions />
-                            <sub-events>
-                                <event-block sid="923212439830261">
-                                    <conditions>
-                                        <condition id="-14" name="Compare variable" sid="182645206671216" type="System">
-                                            <param id="0" name="Variable">Current_Floor</param>
-                                            <param id="1" name="Comparison">3</param>
-                                            <param id="2" name="Value">SECOND_ZONE_FLOOR_THRESHOLD</param>
-                                        </condition>
-                                    </conditions>
-                                    <actions>
-                                        <action id="-9" name="Set value" sid="682623592843084" type="System">
-                                            <param id="0" name="Variable">Chosen_Floor_Tile</param>
-                                            <param id="1" name="Value">187</param>
-                                        </action>
-                                    </actions>
-                                </event-block>
-                                <event-block sid="859474377645685">
-                                    <conditions>
-                                        <condition id="-22" name="Else" sid="664021984650606" type="System" />
-                                    </conditions>
-                                    <actions>
-                                        <action id="-9" name="Set value" sid="885715847528956" type="System">
-                                            <param id="0" name="Variable">Chosen_Floor_Tile</param>
-                                            <param id="1" name="Value">102</param>
-                                        </action>
-                                    </actions>
-                                </event-block>
-                            </sub-events>
-                        </event-block>
-                        <event-block sid="898278550797231">
-                            <conditions />
-                            <actions>
-                                <action id="1" name="Set tile" sid="919102276003985" type="Room_Floor">
-                                    <param id="0" name="Tile X">Room_Floor.PositionToTileX(Function.Param(0))</param>
-                                    <param id="1" name="Tile Y">Room_Floor.PositionToTileY(Function.Param(1))</param>
-                                    <param id="2" name="Tile">Chosen_Floor_Tile</param>
-                                    <param id="3" name="State">0</param>
-                                </action>
-                            </actions>
-                        </event-block>
-                    </sub-events>
+                    <actions>
+                        <action id="1" name="Set tile" sid="919102276003985" type="Room_Floor">
+                            <param id="0" name="Tile X">Room_Floor.PositionToTileX(Function.Param(0))</param>
+                            <param id="1" name="Tile Y">Room_Floor.PositionToTileY(Function.Param(1))</param>
+                            <param id="2" name="Tile">Chosen_Floor_Tile</param>
+                            <param id="3" name="State">0</param>
+                        </action>
+                    </actions>
                 </event-block>
             </sub-events>
+        </event-block>
+        <event-block sid="311245073830231">
+            <conditions>
+                <condition id="0" name="On function" sid="485376913887933" type="Function">
+                    <param id="0" name="Name">&quot;SpawnMerchant&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-3" name="Create object" sid="641213153946877" type="System">
+                    <param id="0" name="Object to create">Merchant</param>
+                    <param id="1" name="Layer">&quot;Enemy&quot;</param>
+                    <param id="2" name="X">Function.Param(0)</param>
+                    <param id="3" name="Y">Function.Param(1)</param>
+                </action>
+                <action id="-3" name="Create object" sid="472751789345934" type="System">
+                    <param id="0" name="Object to create">Torch</param>
+                    <param id="1" name="Layer">&quot;Room_Walls&quot;</param>
+                    <param id="2" name="X">Function.Param(0)</param>
+                    <param id="3" name="Y">Function.Param(1) +32 </param>
+                </action>
+            </actions>
         </event-block>
         <event-block sid="205037437548639">
             <conditions>
@@ -1374,6 +1405,7 @@
                 <action id="-9" name="Destroy" sid="838294193087170" type="Room_Floor" />
                 <action id="-9" name="Destroy" sid="345080367858384" type="32xSolid" />
                 <action id="-9" name="Destroy" sid="216717092108248" type="Enemy" />
+                <action id="-9" name="Destroy" sid="237076409317835" type="Pickups" />
                 <action id="-9" name="Destroy" sid="334631295577022" type="Player" />
                 <action id="-9" name="Destroy" sid="957662538194474" type="Level_End" />
                 <action id="1" name="Set size" sid="500961540060572" type="PossibleStartPositions">
@@ -1391,6 +1423,10 @@
                     <param id="1" name="Height">1</param>
                     <param id="2" name="Depth">1</param>
                 </action>
+                <action id="-9" name="Destroy" sid="815797238532330" type="Merchant" />
+                <action id="-9" name="Destroy" sid="627450338627795" type="PointLight" />
+                <action id="-9" name="Destroy" sid="358611549694344" type="Torch" />
+                <action id="-9" name="Destroy" sid="922860268360050" type="TorchLight" />
             </actions>
         </event-block>
         <event-block sid="911234511280446">
@@ -1401,89 +1437,174 @@
             </conditions>
             <actions />
             <sub-events>
+                <variable constant="0" name="Chosen_Position" sid="832390436706298" static="0" type="number">0</variable>
                 <event-block sid="750016171483511">
                     <conditions>
                         <condition id="-12" name="Repeat" sid="978883967466887" type="System">
-                            <param id="0" name="Count">Current_Floor </param>
+                            <param id="0" name="Count">Current_Floor  * 4</param>
                         </condition>
                     </conditions>
                     <actions />
                     <sub-events>
-                        <event-block sid="729655038256197">
+                        <event-block sid="832427545002180">
                             <conditions>
-                                <condition id="-14" name="Compare variable" sid="972819507509583" type="System">
-                                    <param id="0" name="Variable">Current_Floor</param>
-                                    <param id="1" name="Comparison">4</param>
-                                    <param id="2" name="Value">6</param>
+                                <condition id="7" name="Compare size" sid="619792271947484" type="PossibleEnemyPositions">
+                                    <param id="0" name="Axis">0</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-24" name="Stop loop" sid="236294386248821" type="System" />
+                            </actions>
+                        </event-block>
+                        <event-block sid="666615197469365">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="899430902985606" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="607998110869503" type="System">
+                                    <param id="0" name="Variable">Chosen_Position</param>
+                                    <param id="1" name="Value">random(0, PossibleEnemyPositions.Width)</param>
+                                </action>
+                                <action id="0" name="Call function" sid="121102267529911" type="Function">
+                                    <param id="0" name="Name">&quot;SpawnEnemy&quot;</param>
+                                    <param id="1" name="Parameter {n}">PossibleEnemyPositions.At(Chosen_Position)</param>
+                                </action>
+                                <action id="9" name="Delete" sid="798726480517971" type="PossibleEnemyPositions">
+                                    <param id="0" name="Index">Chosen_Position</param>
+                                    <param id="1" name="Axis">0</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="886236943854969">
+            <conditions>
+                <condition id="0" name="On function" sid="589086362270400" type="Function">
+                    <param id="0" name="Name">&quot;SpawnEnemy&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <variable constant="0" name="Current_Health_Display_UID" sid="729266571703460" static="0" type="number">0</variable>
+                <variable constant="0" name="Current_Enemy_UID" sid="269649465333850" static="0" type="number">0</variable>
+                <variable constant="0" name="Current_Enemy_Min_Floor" sid="922212760978602" static="0" type="number">0</variable>
+                <event-block sid="575858872067892">
+                    <conditions />
+                    <actions>
+                        <action id="-9" name="Set value" sid="132287559051505" type="System">
+                            <param id="0" name="Variable">Current_Enemy_Min_Floor</param>
+                            <param id="1" name="Value">Infinity</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="960680780870716" type="System">
+                            <param id="0" name="Variable">Current_Enemy_UID</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="838304570679834">
+                    <conditions>
+                        <condition id="-23" name="While" sid="584649541527263" type="System" />
+                        <condition id="-14" name="Compare variable" sid="322752214796734" type="System">
+                            <param id="0" name="Variable">Current_Enemy_Min_Floor</param>
+                            <param id="1" name="Comparison">4</param>
+                            <param id="2" name="Value">Current_Floor</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="822784136802572">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="558058032922384" type="System">
+                                    <param id="0" name="Variable">Current_Enemy_UID</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Value">0</param>
                                 </condition>
                             </conditions>
                             <actions />
                             <sub-events>
-                                <event-block sid="978318023179453">
+                                <event-block sid="506454231674505">
                                     <conditions>
-                                        <condition id="-8" name="Compare two values" sid="907097101423096" type="System">
-                                            <param id="0" name="First value">random(1)</param>
-                                            <param id="1" name="Comparison">5</param>
-                                            <param id="2" name="Second value">0.5</param>
+                                        <condition id="-14" name="Pick by unique ID" sid="718809574730180" type="Health_Display">
+                                            <param id="0" name="Unique ID">Current_Health_Display_UID</param>
                                         </condition>
                                     </conditions>
                                     <actions>
-                                        <action id="-3" name="Create object" sid="257990589951300" type="System">
-                                            <param id="0" name="Object to create">Up_Down_Enemy</param>
-                                            <param id="1" name="Layer">&quot;Enemy&quot;</param>
-                                            <param id="2" name="X">0</param>
-                                            <param id="3" name="Y">0</param>
-                                        </action>
+                                        <action id="-9" name="Destroy" sid="361622451003648" type="Health_Display" />
                                     </actions>
                                 </event-block>
-                                <event-block sid="336945240030088">
+                                <event-block sid="491519899173110">
                                     <conditions>
-                                        <condition id="-22" name="Else" sid="830887982164058" type="System" />
+                                        <condition id="-14" name="Pick by unique ID" sid="906827328162677" type="Enemy">
+                                            <param id="0" name="Unique ID">Current_Enemy_UID</param>
+                                        </condition>
                                     </conditions>
                                     <actions>
-                                        <action id="-3" name="Create object" sid="466520394572616" type="System">
-                                            <param id="0" name="Object to create">Left_Right_Enemy</param>
-                                            <param id="1" name="Layer">&quot;Enemy&quot;</param>
-                                            <param id="2" name="X">0</param>
-                                            <param id="3" name="Y">0</param>
-                                        </action>
+                                        <action id="-9" name="Destroy" sid="669020781400595" type="Enemy" />
                                     </actions>
                                 </event-block>
                             </sub-events>
                         </event-block>
-                        <event-block sid="550629820502439">
-                            <conditions>
-                                <condition id="-22" name="Else" sid="555874853566878" type="System" />
-                            </conditions>
-                            <actions />
+                        <event-block sid="562874892524489">
+                            <conditions />
+                            <actions>
+                                <action id="-3" name="Create object" sid="937043373762089" type="System">
+                                    <param id="0" name="Object to create">Enemy</param>
+                                    <param id="1" name="Layer">&quot;Enemy&quot;</param>
+                                    <param id="2" name="X">Function.Call(&quot;GetVectorX&quot;, Function.Param(0))</param>
+                                    <param id="3" name="Y">Function.Call(&quot;GetVectorY&quot;, Function.Param(0))</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="198989786104390" type="System">
+                                    <param id="0" name="Variable">Current_Enemy_Min_Floor</param>
+                                    <param id="1" name="Value">Enemy.Min_Floor</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="190795558893321" type="System">
+                                    <param id="0" name="Variable">Current_Enemy_UID</param>
+                                    <param id="1" name="Value">Enemy.UID</param>
+                                </action>
+                                <action id="-3" name="Create object" sid="372706964353970" type="System">
+                                    <param id="0" name="Object to create">Health_Display</param>
+                                    <param id="1" name="Layer">&quot;UI_Dynamic&quot;</param>
+                                    <param id="2" name="X">Enemy.X - (16 * Enemy.Health) / 2 </param>
+                                    <param id="3" name="Y">Enemy.Y  - Enemy.Height</param>
+                                </action>
+                                <action id="-7" name="Set size" sid="207515021493578" type="Health_Display">
+                                    <param id="0" name="Width">16 * Enemy.Health</param>
+                                    <param id="1" name="Height">16</param>
+                                </action>
+                                <action id="-10" name="Set value" sid="102021529400002" type="Health_Display">
+                                    <param id="0" name="Instance variable">ParentEnemyUID</param>
+                                    <param id="1" name="Value">Enemy.UID</param>
+                                </action>
+                                <action behavior="Pin" id="0" name="Pin to object" sid="974521342544614" type="Health_Display">
+                                    <param id="0" name="Pin to">Enemy</param>
+                                    <param id="1" name="Mode">1</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="578845501711391" type="System">
+                                    <param id="0" name="Variable">Current_Health_Display_UID</param>
+                                    <param id="1" name="Value">Health_Display.UID</param>
+                                </action>
+                            </actions>
                             <sub-events>
-                                <event-block sid="432224289858113">
+                                <event-block sid="907570401330214">
                                     <conditions>
-                                        <condition id="-8" name="Compare two values" sid="641029056934570" type="System">
-                                            <param id="0" name="First value">random(1)</param>
+                                        <condition id="-14" name="Compare variable" sid="304233282334118" type="System">
+                                            <param id="0" name="Variable">Current_Floor</param>
                                             <param id="1" name="Comparison">5</param>
-                                            <param id="2" name="Second value">0.5</param>
+                                            <param id="2" name="Value">THIRD_ZONE_FLOOR_THRESHOLD</param>
                                         </condition>
                                     </conditions>
                                     <actions>
-                                        <action id="-3" name="Create object" sid="703164496917748" type="System">
-                                            <param id="0" name="Object to create">Pursuer_Enemy</param>
-                                            <param id="1" name="Layer">&quot;Enemy&quot;</param>
-                                            <param id="2" name="X">0</param>
-                                            <param id="3" name="Y">0</param>
+                                        <action id="-11" name="Add to" sid="325958655864357" type="Enemy">
+                                            <param id="0" name="Instance variable">Health</param>
+                                            <param id="1" name="Value">1</param>
                                         </action>
-                                    </actions>
-                                </event-block>
-                                <event-block sid="496803570298237">
-                                    <conditions>
-                                        <condition id="-22" name="Else" sid="853700281167776" type="System" />
-                                    </conditions>
-                                    <actions>
-                                        <action id="-3" name="Create object" sid="478642251300772" type="System">
-                                            <param id="0" name="Object to create">Archer_Enemy</param>
-                                            <param id="1" name="Layer">&quot;Enemy&quot;</param>
-                                            <param id="2" name="X">0</param>
-                                            <param id="3" name="Y">0</param>
+                                        <action id="-11" name="Add to" sid="270642440443975" type="Enemy">
+                                            <param id="0" name="Instance variable">Damage</param>
+                                            <param id="1" name="Value">1</param>
                                         </action>
                                     </actions>
                                 </event-block>
@@ -1492,6 +1613,25 @@
                     </sub-events>
                 </event-block>
             </sub-events>
+        </event-block>
+        <event-block sid="666123769785502">
+            <conditions>
+                <condition id="-18" name="On created" sid="947611274135277" type="Torch" />
+            </conditions>
+            <actions>
+                <action id="-3" name="Create object" sid="915680649431092" type="System">
+                    <param id="0" name="Object to create">TorchLight</param>
+                    <param id="1" name="Layer">Torch.LayerName</param>
+                    <param id="2" name="X">Torch.ImagePointX(&quot;Light&quot;)</param>
+                    <param id="3" name="Y">Torch.ImagePointY(&quot;Light&quot;)</param>
+                </action>
+                <action id="-3" name="Create object" sid="449762555609094" type="System">
+                    <param id="0" name="Object to create">PointLight</param>
+                    <param id="1" name="Layer">&quot;Lights&quot;</param>
+                    <param id="2" name="X">Torch.X</param>
+                    <param id="3" name="Y">Torch.Y</param>
+                </action>
+            </actions>
         </event-block>
     </events>
 </c2eventsheet>

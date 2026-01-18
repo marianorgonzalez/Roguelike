@@ -197,21 +197,6 @@
                 <object-type global="1" name="Room_Directions" sid="504447027112377">
                     <plugin id="Arr" />
                 </object-type>
-                <object-type name="Room_Data" sid="913391151329008">
-                    <plugin id="Tilemap" />
-                    <instance-variables>
-                        <instance-variable name="Left_Open" sid="386085073324130" type="boolean" />
-                        <instance-variable name="Right_Open" sid="800811626849496" type="boolean" />
-                        <instance-variable name="Top_Open" sid="621990239664946" type="boolean" />
-                        <instance-variable name="Bottom_Open" sid="325082838121341" type="boolean" />
-                        <instance-variable name="Row" sid="523992987623577" type="number" />
-                        <instance-variable name="Column" sid="448412568499107" type="number" />
-                        <instance-variable name="Start_Room" sid="947462320310793" type="boolean" />
-                        <instance-variable name="End_Room" sid="201360410888887" type="boolean" />
-                    </instance-variables>
-                    <texture original-source="C:\Users\Alumno\Downloads\RogueLike\RogueLike\Game\Textures\Room_Data.png" />
-                    <tiles />
-                </object-type>
                 <object-type name="Room_Floor" sid="854226183562351">
                     <plugin id="Tilemap" />
                     <texture original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\tiles.png" />
@@ -226,26 +211,6 @@
                     <plugin id="Arr" />
                 </object-type>
             </object-folder>
-            <object-type name="32xSolid" sid="297248500298988">
-                <plugin id="Sprite" />
-                <behaviors>
-                    <behavior-type name="Solid" sid="527875433133604">
-                        <behavior id="solid" />
-                    </behavior-type>
-                </behaviors>
-                <animation-folder>
-                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="902692371090746" speed="5">
-                        <frame duration="1" hotspotX="0.5" hotspotY="0.5">
-                            <collision-poly>
-                                <point x="0.03125" y="0.03125" />
-                                <point x="0.96875" y="0.03125" />
-                                <point x="0.96875" y="0.96875" />
-                                <point x="0.03125" y="0.96875" />
-                            </collision-poly>
-                        </frame>
-                    </animation>
-                </animation-folder>
-            </object-type>
             <object-type name="SpikeTrap" sid="148654394006255">
                 <plugin id="Sprite" />
                 <animation-folder>
@@ -679,6 +644,247 @@
                 </animation-folder>
             </object-type>
         </object-folder>
+        <object-folder name="Invisible_Gameplay_Objects">
+            <object-type name="Victory_Trigger" sid="886923802356409">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="130316326528098" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Turn" sid="524095070099768">
+                <plugin id="Sprite" />
+                <behaviors>
+                    <behavior-type name="Fade" sid="790322500212649">
+                        <behavior id="Fade" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="922792092382885" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="32xSolid" sid="297248500298988">
+                <plugin id="Sprite" />
+                <behaviors>
+                    <behavior-type name="Solid" sid="527875433133604">
+                        <behavior id="solid" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="902692371090746" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                            <collision-poly>
+                                <point x="0.03125" y="0.03125" />
+                                <point x="0.96875" y="0.03125" />
+                                <point x="0.96875" y="0.96875" />
+                                <point x="0.03125" y="0.96875" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Room_Data" sid="913391151329008">
+                <plugin id="Tilemap" />
+                <instance-variables>
+                    <instance-variable name="Left_Open" sid="386085073324130" type="boolean" />
+                    <instance-variable name="Right_Open" sid="800811626849496" type="boolean" />
+                    <instance-variable name="Top_Open" sid="621990239664946" type="boolean" />
+                    <instance-variable name="Bottom_Open" sid="325082838121341" type="boolean" />
+                    <instance-variable name="Row" sid="523992987623577" type="number" />
+                    <instance-variable name="Column" sid="448412568499107" type="number" />
+                    <instance-variable name="Start_Room" sid="947462320310793" type="boolean" />
+                    <instance-variable name="End_Room" sid="201360410888887" type="boolean" />
+                </instance-variables>
+                <texture original-source="C:\Users\Alumno\Downloads\RogueLike\RogueLike\Game\Textures\Room_Data.png" />
+                <tiles />
+            </object-type>
+        </object-folder>
+        <object-folder name="Pickups">
+            <object-type name="Coin_Pickup" sid="993049961939484">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="Amount" sid="210855611382707" type="number" />
+                </instance-variables>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Small" pingpong="0" repeatcount="1" repeatto="0" sid="720902430715296" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.571429" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\Coins3\Default\000.png" />
+                    </animation>
+                    <animation framecount="1" loop="0" name="Medium" pingpong="0" repeatcount="1" repeatto="0" sid="701323319574680" speed="5">
+                        <frame duration="1" hotspotX="0.538462" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\Coins2\Default\000.png" />
+                    </animation>
+                    <animation framecount="1" loop="0" name="Large" pingpong="0" repeatcount="1" repeatto="0" sid="926876868665630" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\Coins1\Default\000.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Gauntlets" sid="327611401625746">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="658961709744663" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.47619" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="1" />
+                                <point x="1" y="1" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Greaves" sid="429823338743581">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="715729130993300" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Helmet" sid="933808392192754">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="116184353066467" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.526316" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="StrongShield" sid="889761501446449">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="834645593312203" speed="5">
+                        <frame duration="1" hotspotX="0.526316" hotspotY="0.516129" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Plate_Armor" sid="715185785701650">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="605480641587125" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.52" original-source="C:\Users\Maria\Downloads\32rogues\items.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="HealthPotion" sid="837769901155033">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="544381919699562" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.526316" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="HealthPendant" sid="897112086335845">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="765107773848338" speed="5">
+                        <frame duration="1" hotspotX="0.484848" hotspotY="0.518519" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="0.969697" y="0" />
+                                <point x="0.969697" y="1" />
+                                <point x="0.969697" y="1" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="LifeRing" sid="108529266460632">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="853436866971467" speed="5">
+                        <frame duration="1" hotspotX="0.529412" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="1" />
+                                <point x="0.529412" y="1" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="DamageRing" sid="274363250361636">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="339742235941748" speed="5">
+                        <frame duration="1" hotspotX="0.470588" hotspotY="0.526316" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0.294118" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="0.947368" />
+                                <point x="1" y="0.947368" />
+                                <point x="0.176471" y="0.947368" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="BlockPendant" sid="651460395443411">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="483164808999209" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="1" />
+                                <point x="1" y="1" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="BigDamageAmulet" sid="672484903101812">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="403318687060875" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0.321429" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="1" />
+                                <point x="1" y="1" />
+                                <point x="0.25" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="1UpAnkh" sid="974573506275206">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="607032077587895" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.52" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="1" />
+                                <point x="0" y="1" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Item_Text" sid="528804554054976">
+                <plugin id="Text" />
+                <instance-variables>
+                    <instance-variable name="Parent_Item_UID" sid="136862598771020" type="number" />
+                </instance-variables>
+            </object-type>
+            <object-type name="Item_Price" sid="185647672437344">
+                <plugin id="Text" />
+                <instance-variables>
+                    <instance-variable name="Parent_Item_UID" sid="691746023970444" type="number" />
+                </instance-variables>
+            </object-type>
+        </object-folder>
         <object-type name="Moneda" sid="685354592575505">
             <plugin id="Sprite" />
             <animation-folder>
@@ -698,40 +904,11 @@
                 </animation>
             </animation-folder>
         </object-type>
-        <object-type name="Turn" sid="524095070099768">
-            <plugin id="Sprite" />
-            <behaviors>
-                <behavior-type name="Fade" sid="790322500212649">
-                    <behavior id="Fade" />
-                </behavior-type>
-            </behaviors>
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="922792092382885" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                </animation>
-            </animation-folder>
-        </object-type>
         <object-type name="Sprite2" sid="817496924500069">
             <plugin id="Sprite" />
             <animation-folder>
                 <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="364407576252726" speed="5">
                     <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Coins1" sid="691588686067149">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="665884117006675" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\32rogues\items.png">
-                        <collision-poly>
-                            <point x="0" y="0" />
-                            <point x="1" y="0" />
-                            <point x="1" y="0" />
-                            <point x="1" y="0" />
-                            <point x="0" y="1" />
-                        </collision-poly>
-                    </frame>
                 </animation>
             </animation-folder>
         </object-type>
@@ -764,14 +941,6 @@
                             <point x="0" y="1" />
                         </collision-poly>
                     </frame>
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Victory_Trigger" sid="886923802356409">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="130316326528098" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
                 </animation>
             </animation-folder>
         </object-type>
@@ -1071,22 +1240,6 @@
                 </animation>
             </animation-folder>
         </object-type>
-        <object-type name="Sprite3" sid="680766264539957">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="854593796136148" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Sprite4" sid="160956123024071">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="882531069429501" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                </animation>
-            </animation-folder>
-        </object-type>
         <object-type name="Sprite6" sid="935372731117304">
             <plugin id="Sprite" />
             <animation-folder>
@@ -1103,52 +1256,81 @@
                 </animation>
             </animation-folder>
         </object-type>
-        <object-type name="Coin_Pickup" sid="993049961939484">
-            <plugin id="Sprite" />
-            <instance-variables>
-                <instance-variable name="Amount" sid="210855611382707" type="number" />
-            </instance-variables>
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Small" pingpong="0" repeatcount="1" repeatto="0" sid="720902430715296" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.571429" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\Coins3\Default\000.png" />
-                </animation>
-                <animation framecount="1" loop="0" name="Medium" pingpong="0" repeatcount="1" repeatto="0" sid="701323319574680" speed="5">
-                    <frame duration="1" hotspotX="0.538462" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\Coins2\Default\000.png" />
-                </animation>
-                <animation framecount="1" loop="0" name="Large" pingpong="0" repeatcount="1" repeatto="0" sid="926876868665630" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\Coins1\Default\000.png" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Plate_Armor" sid="715185785701650">
+        <object-type name="Coins1" sid="691588686067149">
             <plugin id="Sprite" />
             <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="605480641587125" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.52" original-source="C:\Users\Maria\Downloads\32rogues\items.png" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="BlackPendant" sid="651460395443411">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="483164808999209" speed="5">
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="665884117006675" speed="5">
                     <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\32rogues\items.png">
                         <collision-poly>
                             <point x="0" y="0" />
                             <point x="1" y="0" />
-                            <point x="1" y="1" />
-                            <point x="1" y="1" />
+                            <point x="1" y="0" />
+                            <point x="1" y="0" />
                             <point x="0" y="1" />
                         </collision-poly>
                     </frame>
                 </animation>
             </animation-folder>
         </object-type>
-        <object-type name="Item_Text" sid="528804554054976">
-            <plugin id="Text" />
+        <object-type global="1" name="PickedupItems" sid="952993771324474">
+            <plugin id="Dictionary" />
+        </object-type>
+        <object-type name="Merchant" sid="711003663871522">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="Solid" sid="836981125168925">
+                    <behavior id="solid" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="722693652093496" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\rogues.png" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="TorchLight" sid="516126217582820">
+            <plugin id="Sprite" />
+            <behaviors>
+                <behavior-type name="Sine" sid="836127144276091">
+                    <behavior id="Sin" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="571281620645170" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="PointLight" sid="472386339316364">
+            <plugin id="Sprite" />
             <instance-variables>
-                <instance-variable name="Parent_Item_UID" sid="136862598771020" type="number" />
+                <instance-variable name="Persist" sid="829252009959327" type="boolean" />
             </instance-variables>
+            <behaviors>
+                <behavior-type name="Pin" sid="608404976149184">
+                    <behavior id="Pin" />
+                </behavior-type>
+            </behaviors>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="787265097973805" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Torch" sid="914879896495297">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="6" loop="1" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="486792064057618" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\animated-tiles.png">
+                        <image-point name="Light" x="0.5" y="0.3" />
+                    </frame>
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="1" />
+                </animation>
+            </animation-folder>
         </object-type>
     </object-folder>
     <families>
@@ -1195,6 +1377,7 @@
                 <instance-variable name="Health" sid="697622690820504" type="number" />
                 <instance-variable name="Damage" sid="204689706705652" type="number" />
                 <instance-variable name="Damages_On_Contact" sid="639255534386549" type="boolean" />
+                <instance-variable name="Min_Floor" sid="699303161096510" type="number" />
             </instance-variables>
             <behaviors>
                 <behavior-type name="Solid" sid="824018969671197">
@@ -1248,13 +1431,31 @@
         </family>
         <family name="Pickups" plugin-id="Sprite" sid="582502028224094">
             <members>
+                <member>1UpAnkh</member>
+                <member>BigDamageAmulet</member>
+                <member>BlockPendant</member>
                 <member>Coin_Pickup</member>
+                <member>DamageRing</member>
+                <member>Gauntlets</member>
+                <member>Greaves</member>
+                <member>HealthPendant</member>
+                <member>HealthPotion</member>
+                <member>Helmet</member>
+                <member>LifeRing</member>
                 <member>Plate_Armor</member>
+                <member>StrongShield</member>
             </members>
             <instance-variables>
                 <instance-variable name="Pickup_Name" sid="361567038057231" type="string" />
                 <instance-variable name="Pickup_Text" sid="788423869605593" type="string" />
+                <instance-variable name="Price" sid="457592749870194" type="number" />
+                <instance-variable name="Must_Be_Bought" sid="640072935986910" type="boolean" />
             </instance-variables>
+            <behaviors>
+                <behavior-type name="Solid" sid="926497839308637">
+                    <behavior id="solid" />
+                </behavior-type>
+            </behaviors>
         </family>
     </families>
     <layout-folder>
@@ -1287,7 +1488,7 @@
         <event-sheet>Player.xml</event-sheet>
         <event-sheet>MainLevel.xml</event-sheet>
         <event-sheet>TileMovement.xml</event-sheet>
-        <event-sheet>Enemy.xml</event-sheet>
+        <event-sheet>Enemies.xml</event-sheet>
         <event-sheet>LevelTransitions.xml</event-sheet>
         <event-sheet>MainMenu.xml</event-sheet>
         <event-sheet>GlobalBehaviours.xml</event-sheet>
@@ -1295,7 +1496,6 @@
         <event-sheet>UI.xml</event-sheet>
         <event-sheet>Traps.xml</event-sheet>
         <event-sheet>Pickups.xml</event-sheet>
-        <event-sheet>Items.xml</event-sheet>
     </event-folder>
     <global-instances>
         <global-instance type="AJAX" uid="1" />

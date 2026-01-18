@@ -6,7 +6,7 @@
         <include>UI</include>
         <include>GlobalBehaviours</include>
         <include>LevelTransitions</include>
-        <include>Enemy</include>
+        <include>Enemies</include>
         <include>Player</include>
         <include>LevelGeneration</include>
         <event-block sid="917697306825067">
