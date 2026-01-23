@@ -440,6 +440,9 @@
                         <condition id="0" name="On function" sid="505796153640286" type="Function">
                             <param id="0" name="Name">&quot;PickupHealthPendant&quot;</param>
                         </condition>
+                        <condition id="0" name="On function" sid="544955408492856" type="Function">
+                            <param id="0" name="Name">&quot;PickupHelmet&quot;</param>
+                        </condition>
                     </conditions>
                     <actions>
                         <action id="-11" name="Add to" sid="946825524877749" type="Player">

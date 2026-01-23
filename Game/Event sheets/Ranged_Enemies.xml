@@ -61,11 +61,12 @@
                                     <param id="0" name="Instance variable">Turn_Timer</param>
                                     <param id="1" name="Value">RangedEnemy.Attack_CoolDown_Turns</param>
                                 </action>
-                                <action id="0" name="Play" sid="308853422400901" type="Audio">
-                                    <param id="0" name="Audio file">arrow</param>
-                                    <param id="2" name="Loop">0</param>
-                                    <param id="3" name="Volume">0</param>
-                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                <action id="0" name="Call function" sid="702890737881023" type="Function">
+                                    <param id="0" name="Name">RangedEnemy.Enemy_Name &amp; &quot;AttackEffect&quot;</param>
+                                    <param id="1" name="Parameter {n}">RangedEnemy.UID</param>
+                                </action>
+                                <action id="-16" name="Wait" sid="612207170341286" type="System">
+                                    <param id="0" name="Seconds">0</param>
                                 </action>
                             </actions>
                             <sub-events>

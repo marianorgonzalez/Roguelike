@@ -187,6 +187,9 @@
                             <param id="0" name="Name">&quot;DrawFullUI&quot;</param>
                             <param id="1" name="Parameter {n}"></param>
                         </action>
+                        <action id="-16" name="Set opacity" sid="178972912779512" type="Player_Visuals">
+                            <param id="0" name="Opacity">100</param>
+                        </action>
                         <action id="0" name="Call function" sid="846164409518066" type="Function">
                             <param id="0" name="Name">&quot;BlackScreenDetransition&quot;</param>
                             <param id="1" name="Parameter {n}"></param>

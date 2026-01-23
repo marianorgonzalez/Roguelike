@@ -111,14 +111,14 @@
                 </behaviors>
                 <animation-folder>
                     <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="956364217452889" speed="5">
-                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Alumno\Downloads\32rogues\monsters.png">
+                        <frame duration="1" hotspotX="0.52381" hotspotY="0.545455" original-source="C:\Users\Maria\Downloads\32rogues\monsters.png">
                             <collision-poly>
-                                <point x="0.03125" y="0" />
+                                <point x="0" y="0" />
                                 <point x="1" y="1" />
                                 <point x="1" y="1" />
                                 <point x="1" y="1" />
-                                <point x="0.03125" y="1" />
-                                <point x="0.03125" y="1" />
+                                <point x="0" y="1" />
+                                <point x="0" y="1" />
                             </collision-poly>
                         </frame>
                     </animation>
@@ -144,6 +144,26 @@
                                 <point x="0.03125" y="0.96875" />
                             </collision-poly>
                         </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Dragon" sid="620101601962182">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="Should_Attack" sid="527918491312789" type="boolean" />
+                    <instance-variable name="Wait_Timer" sid="913706614785722" type="number" />
+                    <instance-variable name="Fire_Breath_Range" sid="275465261740594" type="number" />
+                    <instance-variable name="Angle_Of_Dragon_To_Player" sid="325763555172778" type="number" />
+                    <instance-variable name="Attack_Range" sid="700123393030891" type="number" />
+                </instance-variables>
+                <behaviors>
+                    <behavior-type name="Vision" sid="710104826286025">
+                        <behavior id="LOS" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="507987734609423" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\32rogues\monsters.png" />
                     </animation>
                 </animation-folder>
             </object-type>
@@ -1321,14 +1341,92 @@
             <plugin id="Sprite" />
             <animation-folder>
                 <animation framecount="6" loop="1" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="486792064057618" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="1" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\animated-tiles.png">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.6" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\animated-tiles.png">
                         <image-point name="Light" x="0.5" y="0.3" />
                     </frame>
-                    <frame duration="1" hotspotX="0.5" hotspotY="1" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="1" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="1" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="1" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="1" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.636364" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.666667" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.652174" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.578947" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.555556" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="VFX_Arrow" sid="257130411620674">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="5" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="341842372549218" speed="30">
+                    <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\SP400_nyknck\SP402_nyknck\SP402_01.png">
+                        <collision-poly>
+                            <point x="0.671875" y="1" />
+                            <point x="0.328125" y="1" />
+                            <point x="0.328125" y="0" />
+                            <point x="0.671875" y="0" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\SP400_nyknck\SP402_nyknck\SP402_02.png">
+                        <collision-poly>
+                            <point x="0.671875" y="1" />
+                            <point x="0.328125" y="1" />
+                            <point x="0.328125" y="0" />
+                            <point x="0.671875" y="0" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\SP400_nyknck\SP402_nyknck\SP402_03.png">
+                        <collision-poly>
+                            <point x="0.671875" y="1" />
+                            <point x="0.328125" y="1" />
+                            <point x="0.328125" y="0" />
+                            <point x="0.671875" y="0" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\SP400_nyknck\SP402_nyknck\SP402_04.png">
+                        <collision-poly>
+                            <point x="0.671875" y="1" />
+                            <point x="0.328125" y="1" />
+                            <point x="0.328125" y="0" />
+                            <point x="0.671875" y="0" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\SP400_nyknck\SP402_nyknck\SP402_05.png">
+                        <collision-poly>
+                            <point x="0.5375" y="1" />
+                            <point x="0.2625" y="1" />
+                            <point x="0.2625" y="0" />
+                            <point x="0.5375" y="0" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="VFX_Fireball" sid="876254697636473">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="5" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="247790201147187" speed="30">
+                    <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\VFX_Fireball\Default\000.png" />
+                    <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\VFX_Fireball\Default\001.png" />
+                    <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\VFX_Fireball\Default\002.png" />
+                    <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\VFX_Fireball\Default\003.png" />
+                    <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\VFX_Fireball\Default\004.png" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Sprite3" sid="957218249991092">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="933777391927449" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="VFX_Explosion" sid="527300538410097">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="4" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="149677892211884" speed="30">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\FE1001\FE1001_01.png" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\FE1001\FE1001_02.png" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\FE1001\FE1001_03.png" />
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\FE1001\FE1001_04.png" />
                 </animation>
             </animation-folder>
         </object-type>
@@ -1338,6 +1436,7 @@
             <members>
                 <member>Archer_Enemy</member>
                 <member>Cultist_Enemy</member>
+                <member>Dragon</member>
                 <member>Left_Right_Enemy</member>
                 <member>Mage_Enemy</member>
                 <member>Player</member>
@@ -1368,6 +1467,7 @@
             <members>
                 <member>Archer_Enemy</member>
                 <member>Cultist_Enemy</member>
+                <member>Dragon</member>
                 <member>Left_Right_Enemy</member>
                 <member>Mage_Enemy</member>
                 <member>Pursuer_Enemy</member>
@@ -1389,6 +1489,7 @@
             <members>
                 <member>Archer_Enemy</member>
                 <member>Cultist_Enemy</member>
+                <member>Dragon</member>
                 <member>Left_Right_Enemy</member>
                 <member>Mage_Enemy</member>
                 <member>Player_Visuals</member>
@@ -1468,6 +1569,7 @@
         <layout>End Level.xml</layout>
         <layout>Layout 1.xml</layout>
         <layout>Tutorial.xml</layout>
+        <layout>FinalBoss.xml</layout>
     </layout-folder>
     <event-folder>
         <event-folder name="Enemies">
@@ -1478,6 +1580,7 @@
             <event-sheet>Mage_Enemy.xml</event-sheet>
             <event-sheet>Ranged_Enemies.xml</event-sheet>
             <event-sheet>Cultist_Enemy.xml</event-sheet>
+            <event-sheet>Dragon.xml</event-sheet>
         </event-folder>
         <event-folder name="Tests">
             <event-sheet>LevelGenerationTests.xml</event-sheet>

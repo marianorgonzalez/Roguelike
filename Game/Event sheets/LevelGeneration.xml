@@ -134,13 +134,7 @@
                                     <param id="0" name="Variable">Chosen_End_Position</param>
                                     <param id="1" name="Value">PossibleEndPositions.At(random(0, PossibleEndPositions.Width))</param>
                                 </action>
-                                <action id="-3" name="Create object" sid="887727401073418" type="System">
-                                    <param id="0" name="Object to create">Player</param>
-                                    <param id="1" name="Layer">&quot;Player&quot;</param>
-                                    <param id="2" name="X">Function.Call(&quot;GetVectorX&quot;, Chosen_Start_Position)</param>
-                                    <param id="3" name="Y">Function.Call(&quot;GetVectorY&quot;, Chosen_Start_Position)</param>
-                                </action>
-                                <action id="-3" name="Create object" sid="631528736009528" type="System">
+                                <action id="-3" name="Create object" sid="749482934399458" type="System">
                                     <param id="0" name="Object to create">Level_End</param>
                                     <param id="1" name="Layer">&quot;Player&quot;</param>
                                     <param id="2" name="X">Function.Call(&quot;GetVectorX&quot;, Chosen_End_Position)</param>
@@ -150,10 +144,48 @@
                                 <action id="-16" name="Wait" sid="915753604959736" type="System">
                                     <param id="0" name="Seconds">0</param>
                                 </action>
-                                <action id="-42" name="Signal" sid="117517827493039" type="System">
-                                    <param id="0" name="Tag">&quot;LevelFinishedGenerating&quot;</param>
-                                </action>
                             </actions>
+                            <sub-events>
+                                <event-block sid="967006521702541">
+                                    <conditions>
+                                        <condition id="-8" name="Compare two values" sid="708024363087722" type="System">
+                                            <param id="0" name="First value">Player.Count</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Second value">0</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-3" name="Create object" sid="512243655884999" type="System">
+                                            <param id="0" name="Object to create">Player</param>
+                                            <param id="1" name="Layer">&quot;Player&quot;</param>
+                                            <param id="2" name="X">Function.Call(&quot;GetVectorX&quot;, Chosen_Start_Position)</param>
+                                            <param id="3" name="Y">Function.Call(&quot;GetVectorY&quot;, Chosen_Start_Position)</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="565139243268385">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="521914368454836" type="System" />
+                                    </conditions>
+                                    <actions>
+                                        <action id="-3" name="Set position" sid="520020058540992" type="Player">
+                                            <param id="0" name="X">Function.Call(&quot;GetVectorX&quot;, Chosen_Start_Position)</param>
+                                            <param id="1" name="Y">Function.Call(&quot;GetVectorY&quot;, Chosen_Start_Position)</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="693758718642437">
+                                    <conditions />
+                                    <actions>
+                                        <action id="-16" name="Wait" sid="488027050425005" type="System">
+                                            <param id="0" name="Seconds">0</param>
+                                        </action>
+                                        <action id="-42" name="Signal" sid="390032300766859" type="System">
+                                            <param id="0" name="Tag">&quot;LevelFinishedGenerating&quot;</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
                         </event-block>
                     </sub-events>
                 </event-block>
@@ -420,13 +452,19 @@
             </conditions>
             <actions />
             <sub-events>
+                <variable constant="0" name="Generated_Torches_In_Room" sid="695587185081098" static="1" type="number">0</variable>
                 <event-block sid="960285827663496">
                     <conditions>
                         <condition id="-14" name="Pick by unique ID" sid="706978925216345" type="Room_Data">
                             <param id="0" name="Unique ID">Function.Param(0)</param>
                         </condition>
                     </conditions>
-                    <actions />
+                    <actions>
+                        <action id="-9" name="Set value" sid="870196634502954" type="System">
+                            <param id="0" name="Variable">Generated_Torches_In_Room</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                    </actions>
                     <sub-events>
                         <event-block sid="114745161328001">
                             <conditions>
@@ -459,28 +497,67 @@
                                                 <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="751410924592379" type="Room_Data">
                                                     <param id="0" name="Instance variable">End_Room</param>
                                                 </condition>
-                                                <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="124334131510274" type="Room_Data">
-                                                    <param id="0" name="Instance variable">Start_Room</param>
-                                                </condition>
-                                                <condition id="-8" name="Compare two values" sid="157212752657867" type="System">
-                                                    <param id="0" name="First value">random(0, 1)</param>
-                                                    <param id="1" name="Comparison">2</param>
-                                                    <param id="2" name="Second value">0.05</param>
-                                                </condition>
-                                                <condition id="-14" name="Compare variable" sid="171501151058953" type="System">
-                                                    <param id="0" name="Variable">Current_Floor</param>
-                                                    <param id="1" name="Comparison">5</param>
-                                                    <param id="2" name="Value">SECOND_ZONE_FLOOR_THRESHOLD</param>
-                                                </condition>
                                             </conditions>
-                                            <actions>
-                                                <action id="-3" name="Create object" sid="917795001711315" type="System">
-                                                    <param id="0" name="Object to create">SpikeTrap</param>
-                                                    <param id="1" name="Layer">&quot;Room_Walls&quot;</param>
-                                                    <param id="2" name="X">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;))</param>
-                                                    <param id="3" name="Y">Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
-                                                </action>
-                                            </actions>
+                                            <actions />
+                                            <sub-events>
+                                                <event-block sid="936117461940396">
+                                                    <conditions>
+                                                        <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="899332251025093" type="Room_Data">
+                                                            <param id="0" name="Instance variable">Start_Room</param>
+                                                        </condition>
+                                                        <condition id="-8" name="Compare two values" sid="474601290532753" type="System">
+                                                            <param id="0" name="First value">random(0, 1)</param>
+                                                            <param id="1" name="Comparison">2</param>
+                                                            <param id="2" name="Second value">0.05</param>
+                                                        </condition>
+                                                        <condition id="-14" name="Compare variable" sid="724587176267260" type="System">
+                                                            <param id="0" name="Variable">Current_Floor</param>
+                                                            <param id="1" name="Comparison">5</param>
+                                                            <param id="2" name="Value">SECOND_ZONE_FLOOR_THRESHOLD</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-3" name="Create object" sid="660136751930993" type="System">
+                                                            <param id="0" name="Object to create">SpikeTrap</param>
+                                                            <param id="1" name="Layer">&quot;Room_Walls&quot;</param>
+                                                            <param id="2" name="X">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;))</param>
+                                                            <param id="3" name="Y">Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="978289962957635">
+                                                    <conditions>
+                                                        <condition id="-22" name="Else" sid="504217100037248" type="System" />
+                                                        <condition id="-8" name="Compare two values" sid="882249936150870" type="System">
+                                                            <param id="0" name="First value">random(0, 1)</param>
+                                                            <param id="1" name="Comparison">2</param>
+                                                            <param id="2" name="Second value">0.1</param>
+                                                        </condition>
+                                                        <condition id="-14" name="Compare variable" sid="513065375571223" type="System">
+                                                            <param id="0" name="Variable">Current_Floor</param>
+                                                            <param id="1" name="Comparison">2</param>
+                                                            <param id="2" name="Value">SECOND_ZONE_FLOOR_THRESHOLD</param>
+                                                        </condition>
+                                                        <condition id="-14" name="Compare variable" sid="202805498742380" type="System">
+                                                            <param id="0" name="Variable">Generated_Torches_In_Room</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">0</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-3" name="Create object" sid="832101857980448" type="System">
+                                                            <param id="0" name="Object to create">Torch</param>
+                                                            <param id="1" name="Layer">&quot;Room_Walls&quot;</param>
+                                                            <param id="2" name="X">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;))</param>
+                                                            <param id="3" name="Y">Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
+                                                        </action>
+                                                        <action id="-10" name="Add to" sid="861440757214201" type="System">
+                                                            <param id="0" name="Variable">Generated_Torches_In_Room</param>
+                                                            <param id="1" name="Value">1</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                            </sub-events>
                                         </event-block>
                                         <event-block sid="860947687405242">
                                             <conditions>
@@ -855,6 +932,7 @@
             </conditions>
             <actions />
             <sub-events>
+                <variable constant="0" name="PickupName" sid="684274695689328" static="0" type="text"></variable>
                 <event-block sid="879606813305874">
                     <conditions>
                         <condition id="-23" name="While" sid="856886713278173" type="System" />
@@ -870,12 +948,16 @@
                             <param id="0" name="Instance variable">Must_Be_Bought</param>
                             <param id="1" name="Value">1</param>
                         </action>
+                        <action id="-9" name="Set value" sid="475891387568308" type="System">
+                            <param id="0" name="Variable">PickupName</param>
+                            <param id="1" name="Value">Pickups.Pickup_Name</param>
+                        </action>
                     </actions>
                     <sub-events>
                         <event-block any="1" sid="682582633743018">
                             <conditions>
                                 <condition id="3" name="Has key" sid="291845775079277" type="PickedupItems">
-                                    <param id="0" name="Key">Pickups.Pickup_Name</param>
+                                    <param id="0" name="Key">PickupName</param>
                                 </condition>
                                 <condition id="-7" name="Compare instance variable" sid="609721039194613" type="Pickups">
                                     <param id="0" name="Instance variable">Pickup_Name</param>
@@ -885,6 +967,27 @@
                             </conditions>
                             <actions>
                                 <action id="-9" name="Destroy" sid="563666702213370" type="Pickups" />
+                            </actions>
+                        </event-block>
+                        <event-block sid="318615237857158">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="807488641495889" type="System" />
+                                <condition id="-19" name="Pick all" sid="653026526264471" type="System">
+                                    <param id="0" name="Object">Pickups</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="967769269597557" type="Pickups">
+                                    <param id="0" name="Instance variable">Pickup_Name</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">Pickups.Pickup_Name</param>
+                                </condition>
+                                <condition id="-8" name="Compare two values" sid="137889950299989" type="System">
+                                    <param id="0" name="First value">Pickups.PickedCount</param>
+                                    <param id="1" name="Comparison">4</param>
+                                    <param id="2" name="Second value">1</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Destroy" sid="252859379717481" type="Pickups" />
                             </actions>
                         </event-block>
                         <event-block sid="750615995710728">
@@ -1406,7 +1509,6 @@
                 <action id="-9" name="Destroy" sid="345080367858384" type="32xSolid" />
                 <action id="-9" name="Destroy" sid="216717092108248" type="Enemy" />
                 <action id="-9" name="Destroy" sid="237076409317835" type="Pickups" />
-                <action id="-9" name="Destroy" sid="334631295577022" type="Player" />
                 <action id="-9" name="Destroy" sid="957662538194474" type="Level_End" />
                 <action id="1" name="Set size" sid="500961540060572" type="PossibleStartPositions">
                     <param id="0" name="Width">0</param>
@@ -1424,10 +1526,21 @@
                     <param id="2" name="Depth">1</param>
                 </action>
                 <action id="-9" name="Destroy" sid="815797238532330" type="Merchant" />
-                <action id="-9" name="Destroy" sid="627450338627795" type="PointLight" />
                 <action id="-9" name="Destroy" sid="358611549694344" type="Torch" />
                 <action id="-9" name="Destroy" sid="922860268360050" type="TorchLight" />
             </actions>
+            <sub-events>
+                <event-block sid="235182492663773">
+                    <conditions>
+                        <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="111577394201735" type="PointLight">
+                            <param id="0" name="Instance variable">Persist</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Destroy" sid="858077047368891" type="PointLight" />
+                    </actions>
+                </event-block>
+            </sub-events>
         </event-block>
         <event-block sid="911234511280446">
             <conditions>

@@ -111,5 +111,60 @@
                 </event-block>
             </sub-events>
         </event-block>
+        <event-block sid="985586883975665">
+            <conditions>
+                <condition id="0" name="On function" sid="330828724882046" type="Function">
+                    <param id="0" name="Name">&quot;CultistAttackEffect&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="295990570440353">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="783999465445764" type="Cultist_Enemy">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="653542198954496" type="Audio">
+                            <param id="0" name="Audio file">arrow</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="466356184346936">
+                            <conditions>
+                                <condition id="-11" name="For Each" sid="555136720518875" type="System">
+                                    <param id="0" name="Object">Warning</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="750404777461488" type="Warning">
+                                    <param id="0" name="Instance variable">Enemy_Parent</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">Function.Param(0)</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-3" name="Create object" sid="601885832477503" type="System">
+                                    <param id="0" name="Object to create">VFX_Explosion</param>
+                                    <param id="1" name="Layer">Cultist_Enemy.LayerName</param>
+                                    <param id="2" name="X">Warning.X</param>
+                                    <param id="3" name="Y">Warning.Y</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="777223884282177">
+            <conditions>
+                <condition id="5" name="On any finished" sid="792687784699042" type="VFX_Explosion" />
+            </conditions>
+            <actions>
+                <action id="-9" name="Destroy" sid="604537366591606" type="VFX_Explosion" />
+            </actions>
+        </event-block>
     </events>
 </c2eventsheet>

@@ -685,7 +685,7 @@
                     <actions>
                         <action id="-10" name="Set value" sid="785019543511082" type="ShieldIcon">
                             <param id="0" name="Instance variable">CooldownTimer</param>
-                            <param id="1" name="Value">ShieldIcon.ShieldCooldown</param>
+                            <param id="1" name="Value">Player.Player_Shield_Cooldown</param>
                         </action>
                         <action id="4" name="Set animation" sid="581450792487524" type="ShieldIcon">
                             <param id="0" name="Animation">&quot;OnCooldown&quot;</param>

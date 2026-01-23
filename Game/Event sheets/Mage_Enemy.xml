@@ -298,5 +298,47 @@
                 </event-block>
             </sub-events>
         </event-block>
+        <event-block sid="583813155835145">
+            <conditions>
+                <condition id="0" name="On function" sid="405842235585487" type="Function">
+                    <param id="0" name="Name">&quot;MageAttackEffect&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="972986196186454">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="970280070844465" type="Mage_Enemy">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="121632788722587" type="Audio">
+                            <param id="0" name="Audio file">arrow</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                        <action id="-3" name="Create object" sid="733493372827069" type="System">
+                            <param id="0" name="Object to create">VFX_Fireball</param>
+                            <param id="1" name="Layer">Mage_Enemy.LayerName</param>
+                            <param id="2" name="X">Mage_Enemy.X</param>
+                            <param id="3" name="Y">Mage_Enemy.Y</param>
+                        </action>
+                        <action id="-8" name="Set angle" sid="960510385531090" type="VFX_Fireball">
+                            <param id="0" name="Angle">Mage_Enemy.Angle_Of_Enemy_To_Player</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="316543378981606">
+            <conditions>
+                <condition id="5" name="On any finished" sid="168886753048180" type="VFX_Fireball" />
+            </conditions>
+            <actions>
+                <action id="-9" name="Destroy" sid="270584658365817" type="VFX_Fireball" />
+            </actions>
+        </event-block>
     </events>
 </c2eventsheet>
