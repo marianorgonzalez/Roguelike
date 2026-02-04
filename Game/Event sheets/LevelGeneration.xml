@@ -494,7 +494,7 @@
                                                     <param id="2" name="Comparison">0</param>
                                                     <param id="3" name="Tile">-1</param>
                                                 </condition>
-                                                <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="751410924592379" type="Room_Data">
+                                                <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="920188953554568" type="Room_Data">
                                                     <param id="0" name="Instance variable">End_Room</param>
                                                 </condition>
                                             </conditions>
@@ -525,38 +525,6 @@
                                                         </action>
                                                     </actions>
                                                 </event-block>
-                                                <event-block sid="978289962957635">
-                                                    <conditions>
-                                                        <condition id="-22" name="Else" sid="504217100037248" type="System" />
-                                                        <condition id="-8" name="Compare two values" sid="882249936150870" type="System">
-                                                            <param id="0" name="First value">random(0, 1)</param>
-                                                            <param id="1" name="Comparison">2</param>
-                                                            <param id="2" name="Second value">0.1</param>
-                                                        </condition>
-                                                        <condition id="-14" name="Compare variable" sid="513065375571223" type="System">
-                                                            <param id="0" name="Variable">Current_Floor</param>
-                                                            <param id="1" name="Comparison">2</param>
-                                                            <param id="2" name="Value">SECOND_ZONE_FLOOR_THRESHOLD</param>
-                                                        </condition>
-                                                        <condition id="-14" name="Compare variable" sid="202805498742380" type="System">
-                                                            <param id="0" name="Variable">Generated_Torches_In_Room</param>
-                                                            <param id="1" name="Comparison">0</param>
-                                                            <param id="2" name="Value">0</param>
-                                                        </condition>
-                                                    </conditions>
-                                                    <actions>
-                                                        <action id="-3" name="Create object" sid="832101857980448" type="System">
-                                                            <param id="0" name="Object to create">Torch</param>
-                                                            <param id="1" name="Layer">&quot;Room_Walls&quot;</param>
-                                                            <param id="2" name="X">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;))</param>
-                                                            <param id="3" name="Y">Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;))</param>
-                                                        </action>
-                                                        <action id="-10" name="Add to" sid="861440757214201" type="System">
-                                                            <param id="0" name="Variable">Generated_Torches_In_Room</param>
-                                                            <param id="1" name="Value">1</param>
-                                                        </action>
-                                                    </actions>
-                                                </event-block>
                                             </sub-events>
                                         </event-block>
                                         <event-block sid="860947687405242">
@@ -574,6 +542,59 @@
                                                     <param id="1" name="Parameter {n}">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;)){###}Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;)){###}Room_Data.UID</param>
                                                 </action>
                                             </actions>
+                                            <sub-events>
+                                                <event-block sid="984735600577760">
+                                                    <conditions>
+                                                        <condition id="-8" name="Compare two values" sid="787161972636276" type="System">
+                                                            <param id="0" name="First value">random(0, 1)</param>
+                                                            <param id="1" name="Comparison">2</param>
+                                                            <param id="2" name="Second value">0.2</param>
+                                                        </condition>
+                                                        <condition id="-14" name="Compare variable" sid="516315708425118" type="System">
+                                                            <param id="0" name="Variable">Current_Floor</param>
+                                                            <param id="1" name="Comparison">2</param>
+                                                            <param id="2" name="Value">SECOND_ZONE_FLOOR_THRESHOLD</param>
+                                                        </condition>
+                                                        <condition id="-14" name="Compare variable" sid="612005138483042" type="System">
+                                                            <param id="0" name="Variable">Generated_Torches_In_Room</param>
+                                                            <param id="1" name="Comparison">0</param>
+                                                            <param id="2" name="Value">0</param>
+                                                        </condition>
+                                                        <condition id="-8" name="Compare two values" sid="265595973101218" type="System">
+                                                            <param id="0" name="First value">loopindex(&quot;tile_y&quot;) + 1</param>
+                                                            <param id="1" name="Comparison">1</param>
+                                                            <param id="2" name="Second value">round(Room_Data.Height / 32)</param>
+                                                        </condition>
+                                                        <condition id="0" name="Compare tile at" sid="926222337639427" type="Room_Data">
+                                                            <param id="0" name="Tile X">loopindex(&quot;tile_x&quot;)</param>
+                                                            <param id="1" name="Tile Y">loopindex(&quot;tile_y&quot;) + 1</param>
+                                                            <param id="2" name="Comparison">1</param>
+                                                            <param id="3" name="Tile">0</param>
+                                                        </condition>
+                                                        <condition id="0" name="Compare tile at" sid="110725735473261" type="Room_Data">
+                                                            <param id="0" name="Tile X">loopindex(&quot;tile_x&quot;)</param>
+                                                            <param id="1" name="Tile Y">loopindex(&quot;tile_y&quot;) + 1</param>
+                                                            <param id="2" name="Comparison">1</param>
+                                                            <param id="3" name="Tile">24</param>
+                                                        </condition>
+                                                        <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="779010823936674" type="Room_Data">
+                                                            <param id="0" name="Instance variable">End_Room</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-3" name="Create object" sid="300179229516120" type="System">
+                                                            <param id="0" name="Object to create">Torch</param>
+                                                            <param id="1" name="Layer">&quot;Room_Walls&quot;</param>
+                                                            <param id="2" name="X">Room_Data.TileToPositionX(loopindex(&quot;tile_x&quot;))</param>
+                                                            <param id="3" name="Y">Room_Data.TileToPositionY(loopindex(&quot;tile_y&quot;)) + 4</param>
+                                                        </action>
+                                                        <action id="-10" name="Add to" sid="289469332476894" type="System">
+                                                            <param id="0" name="Variable">Generated_Torches_In_Room</param>
+                                                            <param id="1" name="Value">1</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                            </sub-events>
                                         </event-block>
                                         <event-block sid="932751096472854">
                                             <conditions>

@@ -37,6 +37,7 @@
     </used-behaviors>
     <used-effects>
         <effect author="Anata" id="crt shader">CRT shader</effect>
+        <effect author="R0J0hound" id="outline">Outline</effect>
     </used-effects>
     <configurations>
         <configuration exporter-descname="HTML5" exporter-id="html5" name="HTML5" />
@@ -224,13 +225,13 @@
                     <texture original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\tiles.png" />
                     <tiles />
                 </object-type>
+                <object-type global="1" name="PossibleEnemyPositions" sid="941593740087715">
+                    <plugin id="Arr" />
+                </object-type>
                 <object-type name="Room_Walls" sid="629166048057174">
                     <plugin id="Tilemap" />
                     <texture original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\tiles.png" />
                     <tiles />
-                </object-type>
-                <object-type global="1" name="PossibleEnemyPositions" sid="941593740087715">
-                    <plugin id="Arr" />
                 </object-type>
             </object-folder>
             <object-type name="SpikeTrap" sid="148654394006255">
@@ -905,6 +906,11 @@
                 <instance-variables>
                     <instance-variable name="Parent_Item_UID" sid="691746023970444" type="number" />
                 </instance-variables>
+                <effects>
+                    <effect-type name="Outline">
+                        <effect id="outline" />
+                    </effect-type>
+                </effects>
             </object-type>
         </object-folder>
         <object-type name="Moneda" sid="685354592575505">
