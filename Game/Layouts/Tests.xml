@@ -254,7 +254,7 @@
                         <Tiles_Per_Move>1</Tiles_Per_Move>
                         <Horizontal_Direction>0</Horizontal_Direction>
                         <Vertical_Direction>0</Vertical_Direction>
-                        <Health>1</Health>
+                        <Health>10</Health>
                         <Damage>1</Damage>
                         <Damages_On_Contact>false</Damages_On_Contact>
                         <Min_Floor>100</Min_Floor>
@@ -320,8 +320,8 @@
                         <x>320</x>
                         <y>224</y>
                         <z>0</z>
-                        <width>96</width>
-                        <height>96</height>
+                        <width>64</width>
+                        <height>64</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
                         <hotspotY>0.5</hotspotY>

@@ -92,6 +92,12 @@
                                         <event-block sid="143452961615803">
                                             <conditions />
                                             <actions>
+                                                <action id="-3" name="Create object" sid="768532160154831" type="System">
+                                                    <param id="0" name="Object to create">DragonFire</param>
+                                                    <param id="1" name="Layer">Dragon.LayerName</param>
+                                                    <param id="2" name="X">Warning.X</param>
+                                                    <param id="3" name="Y">Warning.Y</param>
+                                                </action>
                                                 <action id="-9" name="Destroy" sid="505904921672068" type="Warning" />
                                             </actions>
                                         </event-block>
@@ -419,6 +425,16 @@
                     </sub-events>
                 </event-block>
             </sub-events>
+        </event-block>
+        <event-block sid="389684052540382">
+            <conditions>
+                <condition id="4" name="On finished" sid="592446537068752" type="DragonFire">
+                    <param id="0" name="Animation">&quot;Default&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-9" name="Destroy" sid="706630128962882" type="DragonFire" />
+            </actions>
         </event-block>
     </events>
 </c2eventsheet>
