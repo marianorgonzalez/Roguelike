@@ -665,6 +665,7 @@
                         <Damage>1</Damage>
                         <Damages_On_Contact>true</Damages_On_Contact>
                         <Min_Floor>1</Min_Floor>
+                        <Is_Dying>false</Is_Dying>
                         <Magnitude>2</Magnitude>
                         <Moving_Right>false</Moving_Right>
                     </instance-variables>
@@ -680,6 +681,15 @@
                         <behavior-instance type="Solid">
                             <properties>
                                 <initial-state>Enabled</initial-state>
+                            </properties>
+                        </behavior-instance>
+                        <behavior-instance type="Fade">
+                            <properties>
+                                <active-at-start>No</active-at-start>
+                                <fade-in-time>0</fade-in-time>
+                                <wait-time>0</wait-time>
+                                <fade-out-time>0.3</fade-out-time>
+                                <destroy>After fade out</destroy>
                             </properties>
                         </behavior-instance>
                         <behavior-instance type="Squash">
@@ -709,6 +719,15 @@
                             </properties>
                         </behavior-instance>
                     </behavior-instances>
+                    <effect-instances>
+                        <effect-instance type="Tint2">
+                            <parameters>
+                                <blue>1</blue>
+                                <green>1</green>
+                                <red>1</red>
+                            </parameters>
+                        </effect-instance>
+                    </effect-instances>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
@@ -748,6 +767,7 @@
                         <Damage>1</Damage>
                         <Damages_On_Contact>true</Damages_On_Contact>
                         <Min_Floor>1</Min_Floor>
+                        <Is_Dying>false</Is_Dying>
                         <Magnitude>2</Magnitude>
                         <Moving_Up>true</Moving_Up>
                     </instance-variables>
@@ -763,6 +783,15 @@
                         <behavior-instance type="Solid">
                             <properties>
                                 <initial-state>Enabled</initial-state>
+                            </properties>
+                        </behavior-instance>
+                        <behavior-instance type="Fade">
+                            <properties>
+                                <active-at-start>No</active-at-start>
+                                <fade-in-time>0</fade-in-time>
+                                <wait-time>0</wait-time>
+                                <fade-out-time>0.3</fade-out-time>
+                                <destroy>After fade out</destroy>
                             </properties>
                         </behavior-instance>
                         <behavior-instance type="Squash">
@@ -792,6 +821,15 @@
                             </properties>
                         </behavior-instance>
                     </behavior-instances>
+                    <effect-instances>
+                        <effect-instance type="Tint2">
+                            <parameters>
+                                <blue>1</blue>
+                                <green>1</green>
+                                <red>1</red>
+                            </parameters>
+                        </effect-instance>
+                    </effect-instances>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
@@ -831,6 +869,7 @@
                         <Damage>1</Damage>
                         <Damages_On_Contact>false</Damages_On_Contact>
                         <Min_Floor>2</Min_Floor>
+                        <Is_Dying>false</Is_Dying>
                         <Magnitude>2</Magnitude>
                         <Turn_Timer>0</Turn_Timer>
                         <Is_Aiming>false</Is_Aiming>
@@ -853,6 +892,15 @@
                         <behavior-instance type="Solid">
                             <properties>
                                 <initial-state>Enabled</initial-state>
+                            </properties>
+                        </behavior-instance>
+                        <behavior-instance type="Fade">
+                            <properties>
+                                <active-at-start>No</active-at-start>
+                                <fade-in-time>0</fade-in-time>
+                                <wait-time>0</wait-time>
+                                <fade-out-time>0.3</fade-out-time>
+                                <destroy>After fade out</destroy>
                             </properties>
                         </behavior-instance>
                         <behavior-instance type="Squash">
@@ -890,6 +938,15 @@
                             </properties>
                         </behavior-instance>
                     </behavior-instances>
+                    <effect-instances>
+                        <effect-instance type="Tint2">
+                            <parameters>
+                                <blue>1</blue>
+                                <green>1</green>
+                                <red>1</red>
+                            </parameters>
+                        </effect-instance>
+                    </effect-instances>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
@@ -929,6 +986,7 @@
                         <Damage>1</Damage>
                         <Damages_On_Contact>true</Damages_On_Contact>
                         <Min_Floor>1</Min_Floor>
+                        <Is_Dying>false</Is_Dying>
                         <Magnitude>2</Magnitude>
                         <Is_Aiming>false</Is_Aiming>
                         <CoolDown_Turns>0</CoolDown_Turns>
@@ -949,6 +1007,15 @@
                         <behavior-instance type="Solid">
                             <properties>
                                 <initial-state>Enabled</initial-state>
+                            </properties>
+                        </behavior-instance>
+                        <behavior-instance type="Fade">
+                            <properties>
+                                <active-at-start>No</active-at-start>
+                                <fade-in-time>0</fade-in-time>
+                                <wait-time>0</wait-time>
+                                <fade-out-time>0.3</fade-out-time>
+                                <destroy>After fade out</destroy>
                             </properties>
                         </behavior-instance>
                         <behavior-instance type="Squash">
@@ -986,6 +1053,15 @@
                             </properties>
                         </behavior-instance>
                     </behavior-instances>
+                    <effect-instances>
+                        <effect-instance type="Tint2">
+                            <parameters>
+                                <blue>1</blue>
+                                <green>1</green>
+                                <red>1</red>
+                            </parameters>
+                        </effect-instance>
+                    </effect-instances>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
@@ -1078,6 +1154,7 @@
                         <Damage>1</Damage>
                         <Damages_On_Contact>false</Damages_On_Contact>
                         <Min_Floor>3</Min_Floor>
+                        <Is_Dying>false</Is_Dying>
                         <Magnitude>2</Magnitude>
                         <Turn_Timer>0</Turn_Timer>
                         <Is_Aiming>false</Is_Aiming>
@@ -1100,6 +1177,15 @@
                         <behavior-instance type="Solid">
                             <properties>
                                 <initial-state>Enabled</initial-state>
+                            </properties>
+                        </behavior-instance>
+                        <behavior-instance type="Fade">
+                            <properties>
+                                <active-at-start>No</active-at-start>
+                                <fade-in-time>0</fade-in-time>
+                                <wait-time>0</wait-time>
+                                <fade-out-time>0.3</fade-out-time>
+                                <destroy>After fade out</destroy>
                             </properties>
                         </behavior-instance>
                         <behavior-instance type="Squash">
@@ -1137,6 +1223,15 @@
                             </properties>
                         </behavior-instance>
                     </behavior-instances>
+                    <effect-instances>
+                        <effect-instance type="Tint2">
+                            <parameters>
+                                <blue>1</blue>
+                                <green>1</green>
+                                <red>1</red>
+                            </parameters>
+                        </effect-instance>
+                    </effect-instances>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
@@ -1176,6 +1271,7 @@
                         <Damage>1</Damage>
                         <Damages_On_Contact>false</Damages_On_Contact>
                         <Min_Floor>4</Min_Floor>
+                        <Is_Dying>false</Is_Dying>
                         <Magnitude>2</Magnitude>
                         <Turn_Timer>0</Turn_Timer>
                         <Is_Aiming>false</Is_Aiming>
@@ -1198,6 +1294,15 @@
                         <behavior-instance type="Solid">
                             <properties>
                                 <initial-state>Enabled</initial-state>
+                            </properties>
+                        </behavior-instance>
+                        <behavior-instance type="Fade">
+                            <properties>
+                                <active-at-start>No</active-at-start>
+                                <fade-in-time>0</fade-in-time>
+                                <wait-time>0</wait-time>
+                                <fade-out-time>0.3</fade-out-time>
+                                <destroy>After fade out</destroy>
                             </properties>
                         </behavior-instance>
                         <behavior-instance type="Squash">
@@ -1235,6 +1340,15 @@
                             </properties>
                         </behavior-instance>
                     </behavior-instances>
+                    <effect-instances>
+                        <effect-instance type="Tint2">
+                            <parameters>
+                                <blue>1</blue>
+                                <green>1</green>
+                                <red>1</red>
+                            </parameters>
+                        </effect-instance>
+                    </effect-instances>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
@@ -2041,6 +2155,185 @@
                         <height>34</height>
                         <depth>0</depth>
                         <hotspotX>0.521739125</hotspotX>
+                        <hotspotY>0.5</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="Sprite8" uid="85">
+                    <properties>
+                        <initial-visibility>Visible</initial-visibility>
+                        <initial-animation>Default</initial-animation>
+                        <initial-frame>0</initial-frame>
+                        <collisions>Enabled</collisions>
+                    </properties>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>646</x>
+                        <y>198</y>
+                        <z>0</z>
+                        <width>32</width>
+                        <height>32</height>
+                        <depth>0</depth>
+                        <hotspotX>8.5</hotspotX>
+                        <hotspotY>9</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="Dragon" uid="81">
+                    <properties>
+                        <initial-visibility>Visible</initial-visibility>
+                        <initial-animation>Default</initial-animation>
+                        <initial-frame>0</initial-frame>
+                        <collisions>Enabled</collisions>
+                    </properties>
+                    <instance-variables>
+                        <New_X>0</New_X>
+                        <New_Y>0</New_Y>
+                        <Collided_This_Tick>false</Collided_This_Tick>
+                        <Moved_This_Tick>false</Moved_This_Tick>
+                        <Last_Collision_X>0</Last_Collision_X>
+                        <Last_Collision_Y>0</Last_Collision_Y>
+                        <Last_Movement_Angle>0</Last_Movement_Angle>
+                        <Is_Mirrored>false</Is_Mirrored>
+                        <Squash_And_Stretch_Magnitude>2</Squash_And_Stretch_Magnitude>
+                        <Tiles_Per_Move>1</Tiles_Per_Move>
+                        <Horizontal_Direction>0</Horizontal_Direction>
+                        <Vertical_Direction>0</Vertical_Direction>
+                        <Health>10</Health>
+                        <Damage>1</Damage>
+                        <Damages_On_Contact>false</Damages_On_Contact>
+                        <Min_Floor>100</Min_Floor>
+                        <Is_Dying>false</Is_Dying>
+                        <Magnitude>2</Magnitude>
+                        <Should_Attack>false</Should_Attack>
+                        <Wait_Timer>0</Wait_Timer>
+                        <Fire_Breath_Range>5</Fire_Breath_Range>
+                        <Angle_Of_Dragon_To_Player>0</Angle_Of_Dragon_To_Player>
+                        <Attack_Range>64</Attack_Range>
+                    </instance-variables>
+                    <behavior-instances>
+                        <behavior-instance type="CollisionRaycast">
+                            <properties>
+                                <obstacles>Solids</obstacles>
+                                <range>10000</range>
+                                <cone-of-view>360</cone-of-view>
+                                <use-collision-cells>Yes</use-collision-cells>
+                            </properties>
+                        </behavior-instance>
+                        <behavior-instance type="Solid">
+                            <properties>
+                                <initial-state>Enabled</initial-state>
+                            </properties>
+                        </behavior-instance>
+                        <behavior-instance type="Fade">
+                            <properties>
+                                <active-at-start>No</active-at-start>
+                                <fade-in-time>0</fade-in-time>
+                                <wait-time>0</wait-time>
+                                <fade-out-time>0.3</fade-out-time>
+                                <destroy>After fade out</destroy>
+                            </properties>
+                        </behavior-instance>
+                        <behavior-instance type="Squash">
+                            <properties>
+                                <active-on-start>No</active-on-start>
+                                <movement>Width</movement>
+                                <wave>Sine</wave>
+                                <period>0.6</period>
+                                <period-random>0</period-random>
+                                <period-offset>0</period-offset>
+                                <period-offset-random>0</period-offset-random>
+                                <magnitude>50</magnitude>
+                                <magnitude-random>0</magnitude-random>
+                            </properties>
+                        </behavior-instance>
+                        <behavior-instance type="Stretch">
+                            <properties>
+                                <active-on-start>No</active-on-start>
+                                <movement>Height</movement>
+                                <wave>Sine</wave>
+                                <period>0.6</period>
+                                <period-random>0</period-random>
+                                <period-offset>0</period-offset>
+                                <period-offset-random>0</period-offset-random>
+                                <magnitude>50</magnitude>
+                                <magnitude-random>0</magnitude-random>
+                            </properties>
+                        </behavior-instance>
+                        <behavior-instance type="Vision">
+                            <properties>
+                                <obstacles>Custom</obstacles>
+                                <range>10000</range>
+                                <cone-of-view>360</cone-of-view>
+                                <use-collision-cells>Yes</use-collision-cells>
+                            </properties>
+                        </behavior-instance>
+                    </behavior-instances>
+                    <effect-instances>
+                        <effect-instance type="Tint2">
+                            <parameters>
+                                <blue>1</blue>
+                                <green>1</green>
+                                <red>1</red>
+                            </parameters>
+                        </effect-instance>
+                    </effect-instances>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>975</x>
+                        <y>303</y>
+                        <z>0</z>
+                        <width>64</width>
+                        <height>64</height>
+                        <depth>0</depth>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="Blood_Particle" uid="118">
+                    <properties>
+                        <initial-visibility>Visible</initial-visibility>
+                        <initial-animation>Default</initial-animation>
+                        <initial-frame>0</initial-frame>
+                        <collisions>Enabled</collisions>
+                    </properties>
+                    <behavior-instances>
+                        <behavior-instance type="Bullet">
+                            <properties>
+                                <speed>60</speed>
+                                <acceleration>0</acceleration>
+                                <gravity>0</gravity>
+                                <bounce-off-solids>No</bounce-off-solids>
+                                <set-angle>Yes</set-angle>
+                                <initial-state>Enabled</initial-state>
+                            </properties>
+                        </behavior-instance>
+                        <behavior-instance type="Fade">
+                            <properties>
+                                <active-at-start>Yes</active-at-start>
+                                <fade-in-time>0</fade-in-time>
+                                <wait-time>0</wait-time>
+                                <fade-out-time>1</fade-out-time>
+                                <destroy>After fade out</destroy>
+                            </properties>
+                        </behavior-instance>
+                    </behavior-instances>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>908</x>
+                        <y>101</y>
+                        <z>0</z>
+                        <width>2</width>
+                        <height>2</height>
+                        <depth>0</depth>
+                        <hotspotX>0.5</hotspotX>
                         <hotspotY>0.5</hotspotY>
                         <angle>0</angle>
                         <opacity>1</opacity>

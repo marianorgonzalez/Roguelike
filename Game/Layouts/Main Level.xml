@@ -269,10 +269,19 @@
                     <border-enable>1</border-enable>
                     <corner-size>10</corner-size>
                     <corner-smooth>15</corner-smooth>
-                    <distortion-amount>1</distortion-amount>
+                    <distortion-amount>2</distortion-amount>
                     <distortion-enable>1</distortion-enable>
                     <height>480</height>
                     <width>854</width>
+                </parameters>
+            </effect-instance>
+        </effect-type>
+        <effect-type name="Noise">
+            <effect id="noise" />
+            <effect-instance type="Noise">
+                <parameters>
+                    <color>1</color>
+                    <intensity>0.2</intensity>
                 </parameters>
             </effect-instance>
         </effect-type>

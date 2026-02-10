@@ -37,7 +37,9 @@
     </used-behaviors>
     <used-effects>
         <effect author="Anata" id="crt shader">CRT shader</effect>
+        <effect author="Scirra" id="noise">Noise</effect>
         <effect author="R0J0hound" id="outline">Outline</effect>
+        <effect author="Scirra" id="tint">Tint</effect>
     </used-effects>
     <configurations>
         <configuration exporter-descname="HTML5" exporter-id="html5" name="HTML5" />
@@ -663,6 +665,33 @@
                 <animation-folder>
                     <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="662092876881461" speed="5">
                         <frame duration="1" hotspotX="-0" hotspotY="-0" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Blood_Particle" sid="288000526199963">
+                <plugin id="Sprite" />
+                <behaviors>
+                    <behavior-type name="Bullet" sid="516683162331305">
+                        <behavior id="Bullet" />
+                    </behavior-type>
+                    <behavior-type name="Fade" sid="349487545305081">
+                        <behavior id="Fade" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="354508435012661" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\Descargas Viejas\Proyecto Final\Animations\Polvo\Default\000.png">
+                            <collision-poly>
+                                <point x="0.125" y="0.125" />
+                                <point x="0.5" y="0" />
+                                <point x="0.875" y="0.125" />
+                                <point x="1" y="0.5" />
+                                <point x="0.875" y="0.875" />
+                                <point x="0.5" y="1" />
+                                <point x="0.125" y="0.875" />
+                                <point x="0" y="0.5" />
+                            </collision-poly>
+                        </frame>
                     </animation>
                 </animation-folder>
             </object-type>
@@ -1458,6 +1487,32 @@
                 </animation>
             </animation-folder>
         </object-type>
+        <object-type name="Sprite4" sid="352680131713760">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="774049986824004" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Sprite8" sid="944696929492074">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="649408409819566" speed="5">
+                    <frame duration="1" hotspotX="8.5" hotspotY="9" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\tiles.png">
+                        <collision-poly>
+                            <point x="0" y="0" />
+                            <point x="1" y="1" />
+                            <point x="1" y="1" />
+                            <point x="1" y="1" />
+                            <point x="1" y="1" />
+                            <point x="1" y="1" />
+                            <point x="0.34375" y="1" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
     </object-folder>
     <families>
         <family name="TileMovableSprites" plugin-id="Sprite" sid="507460995887860">
@@ -1506,12 +1561,21 @@
                 <instance-variable name="Damage" sid="204689706705652" type="number" />
                 <instance-variable name="Damages_On_Contact" sid="639255534386549" type="boolean" />
                 <instance-variable name="Min_Floor" sid="699303161096510" type="number" />
+                <instance-variable name="Is_Dying" sid="473919553613082" type="boolean" />
             </instance-variables>
             <behaviors>
                 <behavior-type name="Solid" sid="824018969671197">
                     <behavior id="solid" />
                 </behavior-type>
+                <behavior-type name="Fade" sid="357352690528802">
+                    <behavior id="Fade" />
+                </behavior-type>
             </behaviors>
+            <effects>
+                <effect-type name="Tint2">
+                    <effect id="tint" />
+                </effect-type>
+            </effects>
         </family>
         <family name="SquashAndStretch" plugin-id="Sprite" sid="719748927984616">
             <members>

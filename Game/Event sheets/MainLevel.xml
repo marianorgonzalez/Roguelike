@@ -216,9 +216,22 @@
                 </condition>
             </conditions>
             <actions>
-                <action id="-4" name="Set position to another object" sid="634957082500413" type="Player">
-                    <param id="0" name="Object">Level_End</param>
-                    <param id="1" name="Image point (optional)">0</param>
+                <action id="-3" name="Set position" sid="634957082500413" type="Player">
+                    <param id="0" name="X">Level_End.X</param>
+                    <param id="1" name="Y">Level_End.Y + 32</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="143715751930951">
+            <conditions>
+                <condition id="0" name="On key pressed" sid="275165757879769" type="Keyboard">
+                    <param id="0" name="Key">81</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-10" name="Add to" sid="798024107976924" type="System">
+                    <param id="0" name="Variable">Coin_Count</param>
+                    <param id="1" name="Value">50</param>
                 </action>
             </actions>
         </event-block>
