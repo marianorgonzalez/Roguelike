@@ -96,30 +96,6 @@
                 </event-block>
             </sub-events>
         </event-group>
-        <event-block sid="879487137915939">
-            <conditions>
-                <condition id="0" name="On function" sid="448598498308893" type="Function">
-                    <param id="0" name="Name">&quot;GetVectorX&quot;</param>
-                </condition>
-            </conditions>
-            <actions>
-                <action id="1" name="Set return value" sid="986628897039856" type="Function">
-                    <param id="0" name="Value">float(left(Function.Param(0), find(Function.Param(0), &quot;,&quot;)))</param>
-                </action>
-            </actions>
-        </event-block>
-        <event-block sid="308152301123067">
-            <conditions>
-                <condition id="0" name="On function" sid="398535510442398" type="Function">
-                    <param id="0" name="Name">&quot;GetVectorY&quot;</param>
-                </condition>
-            </conditions>
-            <actions>
-                <action id="1" name="Set return value" sid="744503801778886" type="Function">
-                    <param id="0" name="Value">float(right(Function.Param(0), len(Function.Param(0)) - find(Function.Param(0), &quot;,&quot;) - 1) )</param>
-                </action>
-            </actions>
-        </event-block>
         <event-block sid="182523160016269">
             <conditions>
                 <condition id="0" name="On collision with another object" sid="463032243782081" type="Player">

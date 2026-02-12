@@ -407,5 +407,29 @@
                 </event-block>
             </sub-events>
         </event-group>
+        <event-block sid="402214079993705">
+            <conditions>
+                <condition id="0" name="On function" sid="626917935256480" type="Function">
+                    <param id="0" name="Name">&quot;GetVectorX&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="1" name="Set return value" sid="338189885716456" type="Function">
+                    <param id="0" name="Value">float(left(Function.Param(0), find(Function.Param(0), &quot;,&quot;)))</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="966231225278173">
+            <conditions>
+                <condition id="0" name="On function" sid="610423435672163" type="Function">
+                    <param id="0" name="Name">&quot;GetVectorY&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="1" name="Set return value" sid="536304259418146" type="Function">
+                    <param id="0" name="Value">float(right(Function.Param(0), len(Function.Param(0)) - find(Function.Param(0), &quot;,&quot;) - 1) )</param>
+                </action>
+            </actions>
+        </event-block>
     </events>
 </c2eventsheet>

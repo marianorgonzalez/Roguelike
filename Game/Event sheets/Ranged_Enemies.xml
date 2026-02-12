@@ -28,6 +28,9 @@
                         <condition id="-14" name="Pick by unique ID" sid="746772626272227" type="Enemy">
                             <param id="0" name="Unique ID">RangedEnemy.UID</param>
                         </condition>
+                        <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="478168669163415" type="Enemy">
+                            <param id="0" name="Instance variable">Is_Dying</param>
+                        </condition>
                     </conditions>
                     <actions />
                     <sub-events>

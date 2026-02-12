@@ -36,9 +36,12 @@
         <behavior author="Scirra" id="solid" version="1">Solid</behavior>
     </used-behaviors>
     <used-effects>
+        <effect author="Scirra" id="blurhorizontal">Blur Horizontal</effect>
         <effect author="Anata" id="crt shader">CRT shader</effect>
+        <effect author="Scirra" id="glowhorizontal">Glow Horizontal</effect>
         <effect author="Scirra" id="noise">Noise</effect>
         <effect author="R0J0hound" id="outline">Outline</effect>
+        <effect author="Scirra" id="pixellate">Pixellate</effect>
         <effect author="Scirra" id="tint">Tint</effect>
     </used-effects>
     <configurations>
@@ -347,7 +350,7 @@
                     </animation>
                 </animation-folder>
             </object-type>
-            <object-type name="Player" sid="750286798593202">
+            <object-type global="1" name="Player" sid="750286798593202">
                 <plugin id="Sprite" />
                 <instance-variables>
                     <instance-variable name="Damage" sid="925784416216013" type="number" />
@@ -441,11 +444,19 @@
             </object-type>
             <object-type name="Pixel_Font_Text" sid="300275139577594">
                 <plugin id="Text" />
+                <instance-variables>
+                    <instance-variable name="Glow_On_Hover" sid="447868404461794" type="boolean" />
+                </instance-variables>
                 <behaviors>
                     <behavior-type name="Fade" sid="465620574613924">
                         <behavior id="Fade" />
                     </behavior-type>
                 </behaviors>
+                <effects>
+                    <effect-type name="GlowHorizontal">
+                        <effect id="glowhorizontal" />
+                    </effect-type>
+                </effects>
             </object-type>
             <object-type name="UI_Heart_Container" sid="869860871963520">
                 <plugin id="Sprite" />
@@ -749,6 +760,21 @@
                     <instance-variable name="Column" sid="448412568499107" type="number" />
                     <instance-variable name="Start_Room" sid="947462320310793" type="boolean" />
                     <instance-variable name="End_Room" sid="201360410888887" type="boolean" />
+                </instance-variables>
+                <texture original-source="C:\Users\Alumno\Downloads\RogueLike\RogueLike\Game\Textures\Room_Data.png" />
+                <tiles />
+            </object-type>
+            <object-type name="Tutorial_Room_Data" sid="699802452995643">
+                <plugin id="Tilemap" />
+                <instance-variables>
+                    <instance-variable name="Left_Open" sid="268118614305330" type="boolean" />
+                    <instance-variable name="Right_Open" sid="661557212162160" type="boolean" />
+                    <instance-variable name="Top_Open" sid="732432404115177" type="boolean" />
+                    <instance-variable name="Bottom_Open" sid="955415467494359" type="boolean" />
+                    <instance-variable name="Row" sid="862726508547720" type="number" />
+                    <instance-variable name="Column" sid="530318943392187" type="number" />
+                    <instance-variable name="Start_Room" sid="937572050368363" type="boolean" />
+                    <instance-variable name="End_Room" sid="684037568570083" type="boolean" />
                 </instance-variables>
                 <texture original-source="C:\Users\Alumno\Downloads\RogueLike\RogueLike\Game\Textures\Room_Data.png" />
                 <tiles />
@@ -1513,6 +1539,60 @@
                 </animation>
             </animation-folder>
         </object-type>
+        <object-type name="Sprite9" sid="716087619472987">
+            <plugin id="Sprite" />
+            <effects>
+                <effect-type name="BlurHorizontal">
+                    <effect id="blurhorizontal" />
+                </effect-type>
+                <effect-type name="Pixellate">
+                    <effect id="pixellate" />
+                </effect-type>
+            </effects>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="483486413513100" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Sprite10" sid="475606574624347">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="322299508872083" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Tutorial_Message" sid="933284363925347">
+            <plugin id="Text" />
+        </object-type>
+        <object-type name="TriggerTextoTutorial" sid="774812826347712">
+            <plugin id="Sprite" />
+            <instance-variables>
+                <instance-variable name="Texto_A_Habilitar" sid="676364653099177" type="number" />
+            </instance-variables>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="937660534238053" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Cursor_Default" sid="984682634167559">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="918078782711662" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\cursor_idle.png" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Cursor_Select" sid="311110703452645">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="789695704409751" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\cursor_select.png" />
+                </animation>
+            </animation-folder>
+        </object-type>
     </object-folder>
     <families>
         <family name="TileMovableSprites" plugin-id="Sprite" sid="507460995887860">
@@ -1691,6 +1771,7 @@
         <event-sheet>UI.xml</event-sheet>
         <event-sheet>Traps.xml</event-sheet>
         <event-sheet>Pickups.xml</event-sheet>
+        <event-sheet>Tutorial.xml</event-sheet>
     </event-folder>
     <global-instances>
         <global-instance type="AJAX" uid="1" />
@@ -1716,7 +1797,6 @@
     <sounds-folder>
         <file name="Slash_2.ogg" />
         <file name="Enemy_Killed.ogg" />
-        <file name="Player_Hurt.ogg" />
         <file name="Wall_Hit.ogg" />
         <file name="Step-01.ogg" />
         <file name="Step-02.ogg" />
@@ -1727,6 +1807,51 @@
         <file name="shiel.m4a" />
         <file name="shiel.ogg" />
         <file name="arrow.ogg" />
+        <file name="dragon_attack_fire.ogg" />
+        <file name="dragon_attack_melee.ogg" />
+        <file name="dragon_attack_prefire.ogg" />
+        <file name="dragon_cry.ogg" />
+        <file name="dragon_death.ogg" />
+        <file name="dragon_hit_01.ogg" />
+        <file name="dragon_hit_02.ogg" />
+        <file name="dragon_hit_03.ogg" />
+        <file name="dragon_walk_01.ogg" />
+        <file name="dragon_walk_02.ogg" />
+        <file name="dragon_walk_03.ogg" />
+        <file name="enemy_death.ogg" />
+        <file name="enemy_hit.ogg" />
+        <file name="floor_end.ogg" />
+        <file name="item_general.ogg" />
+        <file name="item_gold.ogg" />
+        <file name="item_potion.ogg" />
+        <file name="orc_attack.ogg" />
+        <file name="orc_chase_1.ogg" />
+        <file name="orc_chase_2.ogg" />
+        <file name="orc_chase_3.ogg" />
+        <file name="orc_chase_4.ogg" />
+        <file name="orc_chase_5.ogg" />
+        <file name="orc_chase_6.ogg" />
+        <file name="orc_chase_7.ogg" />
+        <file name="orc_death.ogg" />
+        <file name="orc_hurt.ogg" />
+        <file name="player_attack.ogg" />
+        <file name="player_death.ogg" />
+        <file name="player_shield.ogg" />
+        <file name="player_walk_1.ogg" />
+        <file name="player_walk_2.ogg" />
+        <file name="skeleton_death.ogg" />
+        <file name="skeleton_hurt.ogg" />
+        <file name="skeleton_melee_attack.ogg" />
+        <file name="skeleton_shoot.ogg" />
+        <file name="warlock_attack.ogg" />
+        <file name="warlock_death.ogg" />
+        <file name="warlock_hit.ogg" />
+        <file name="zombie_attack.ogg" />
+        <file name="zombie_death.ogg" />
+        <file name="player_hurt.ogg" />
+        <file name="fire.ogg" />
+        <file name="game_start.m4a" />
+        <file name="game_start.ogg" />
     </sounds-folder>
     <music-folder>
         <file name="musiquita-bailando.ogg" />

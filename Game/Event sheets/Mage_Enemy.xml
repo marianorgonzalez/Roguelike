@@ -313,8 +313,14 @@
                         </condition>
                     </conditions>
                     <actions>
-                        <action id="0" name="Play" sid="121632788722587" type="Audio">
-                            <param id="0" name="Audio file">arrow</param>
+                        <action id="0" name="Play" sid="683521187901738" type="Audio">
+                            <param id="0" name="Audio file">warlock_attack</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                        <action id="0" name="Play" sid="499208127016032" type="Audio">
+                            <param id="0" name="Audio file">fire</param>
                             <param id="2" name="Loop">0</param>
                             <param id="3" name="Volume">0</param>
                             <param id="1" name="Tag (optional)">&quot;&quot;</param>

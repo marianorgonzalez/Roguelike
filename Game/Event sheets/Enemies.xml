@@ -97,23 +97,6 @@
             </conditions>
             <actions />
             <sub-events>
-                <event-block sid="428198005144197">
-                    <conditions>
-                        <condition id="-14" name="Compare variable" sid="331775249118358" type="System">
-                            <param id="0" name="Variable">Play_Enemy_Death_Sound</param>
-                            <param id="1" name="Comparison">0</param>
-                            <param id="2" name="Value">1</param>
-                        </condition>
-                    </conditions>
-                    <actions>
-                        <action id="0" name="Play" sid="775176200269504" type="Audio">
-                            <param id="0" name="Audio file">Enemy_Killed</param>
-                            <param id="2" name="Loop">0</param>
-                            <param id="3" name="Volume">0</param>
-                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
-                        </action>
-                    </actions>
-                </event-block>
                 <event-block sid="704454288595290">
                     <conditions>
                         <condition id="-7" name="Compare instance variable" sid="733033289260294" type="Warning">
@@ -128,33 +111,151 @@
                 </event-block>
             </sub-events>
         </event-block>
-        <event-block sid="159971413452130">
+        <event-block sid="290428750704176">
             <conditions>
-                <condition id="-7" name="Compare instance variable" sid="629393049787298" type="Enemy">
-                    <param id="0" name="Instance variable">Health</param>
-                    <param id="1" name="Comparison">3</param>
-                    <param id="2" name="Value">0</param>
+                <condition id="-11" name="For Each" sid="254627286055959" type="System">
+                    <param id="0" name="Object">Enemy</param>
                 </condition>
             </conditions>
-            <actions>
-                <action behavior="Fade" id="1" name="Start fade" sid="110555524271769" type="Enemy" />
-                <action id="-13" name="Set boolean" sid="791253647900687" type="Enemy">
-                    <param id="0" name="Instance variable">Is_Dying</param>
-                    <param id="1" name="Value">1</param>
-                </action>
-            </actions>
+            <actions />
             <sub-events>
-                <event-block sid="449406053217764">
+                <event-block sid="159971413452130">
                     <conditions>
-                        <condition id="-7" name="Compare instance variable" sid="126931189916234" type="Warning">
-                            <param id="0" name="Instance variable">Enemy_Parent</param>
-                            <param id="1" name="Comparison">0</param>
-                            <param id="2" name="Value">Enemy.UID</param>
+                        <condition id="-7" name="Compare instance variable" sid="629393049787298" type="Enemy">
+                            <param id="0" name="Instance variable">Health</param>
+                            <param id="1" name="Comparison">3</param>
+                            <param id="2" name="Value">0</param>
                         </condition>
+                        <condition id="-4" name="Trigger once while true" sid="720850934640746" type="System" />
                     </conditions>
                     <actions>
-                        <action id="-9" name="Destroy" sid="882285585007233" type="Warning" />
+                        <action behavior="Fade" id="1" name="Start fade" sid="110555524271769" type="Enemy" />
+                        <action id="-13" name="Set boolean" sid="791253647900687" type="Enemy">
+                            <param id="0" name="Instance variable">Is_Dying</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
                     </actions>
+                    <sub-events>
+                        <event-block sid="431884538816010">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="635706308144619" type="System">
+                                    <param id="0" name="Variable">Play_Enemy_Death_Sound</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">1</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Play" sid="326496969072997" type="Audio">
+                                    <param id="0" name="Audio file">enemy_death</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">0</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="449406053217764">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="126931189916234" type="Warning">
+                                    <param id="0" name="Instance variable">Enemy_Parent</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">Enemy.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Destroy" sid="882285585007233" type="Warning" />
+                            </actions>
+                        </event-block>
+                        <event-block sid="574861841028900">
+                            <conditions>
+                                <condition id="-14" name="Pick by unique ID" sid="891493961547416" type="Archer_Enemy">
+                                    <param id="0" name="Unique ID">Enemy.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Play" sid="169752146022547" type="Audio">
+                                    <param id="0" name="Audio file">skeleton_death</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">0</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="616112648249209">
+                            <conditions>
+                                <condition id="-14" name="Pick by unique ID" sid="186903120816852" type="Left_Right_Enemy">
+                                    <param id="0" name="Unique ID">Enemy.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Play" sid="281471102529889" type="Audio">
+                                    <param id="0" name="Audio file">skeleton_death</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">0</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="629002589278128">
+                            <conditions>
+                                <condition id="-14" name="Pick by unique ID" sid="460926536404842" type="Pursuer_Enemy">
+                                    <param id="0" name="Unique ID">Enemy.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Play" sid="895115326523619" type="Audio">
+                                    <param id="0" name="Audio file">orc_death</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">0</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="823591765750861">
+                            <conditions>
+                                <condition id="-14" name="Pick by unique ID" sid="916156841534871" type="Mage_Enemy">
+                                    <param id="0" name="Unique ID">Enemy.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Play" sid="631758352303708" type="Audio">
+                                    <param id="0" name="Audio file">warlock_death</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">0</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="591995881941751">
+                            <conditions>
+                                <condition id="-14" name="Pick by unique ID" sid="311428329367672" type="Cultist_Enemy">
+                                    <param id="0" name="Unique ID">Enemy.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Play" sid="532085710499282" type="Audio">
+                                    <param id="0" name="Audio file">warlock_death</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">0</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="163709174071072">
+                            <conditions>
+                                <condition id="-14" name="Pick by unique ID" sid="135903806819333" type="Dragon">
+                                    <param id="0" name="Unique ID">Enemy.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Play" sid="447637231849023" type="Audio">
+                                    <param id="0" name="Audio file">dragon_death</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">0</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
                 </event-block>
             </sub-events>
         </event-block>
@@ -493,12 +594,7 @@
                             <param id="0" name="Unique ID">Function.Param(0)</param>
                         </condition>
                     </conditions>
-                    <actions>
-                        <action id="14" name="Log" sid="825054739472723" type="Browser">
-                            <param id="0" name="Type">0</param>
-                            <param id="1" name="Message">angle(Player.X, Player.Y, Enemy.X, Enemy.Y)</param>
-                        </action>
-                    </actions>
+                    <actions />
                     <sub-events>
                         <event-block sid="102761421446953">
                             <conditions>
@@ -549,6 +645,111 @@
                             </actions>
                         </event-block>
                     </sub-events>
+                </event-block>
+                <event-block sid="849709694276244">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="813617761108740" type="Archer_Enemy">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="600031146752191" type="Audio">
+                            <param id="0" name="Audio file">skeleton_hurt</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="606776548886191">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="540572162017823" type="Left_Right_Enemy">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="175168367203976" type="Audio">
+                            <param id="0" name="Audio file">skeleton_hurt</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="446790010286921">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="762403576891325" type="Up_Down_Enemy">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="387867037505191" type="Audio">
+                            <param id="0" name="Audio file">zombie_death</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="474564690818041">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="805686202435051" type="Pursuer_Enemy">
+                            <param id="0" name="Unique ID">Enemy.UID</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="181263637279518" type="Audio">
+                            <param id="0" name="Audio file">orc_hurt</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="540887622197719">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="682647286105759" type="Mage_Enemy">
+                            <param id="0" name="Unique ID">Enemy.UID</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="987443160986189" type="Audio">
+                            <param id="0" name="Audio file">warlock_hit</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="520050294467160">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="535831418621854" type="Cultist_Enemy">
+                            <param id="0" name="Unique ID">Enemy.UID</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="771841233353042" type="Audio">
+                            <param id="0" name="Audio file">warlock_hit</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="200998139822911">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="927811614682108" type="Dragon">
+                            <param id="0" name="Unique ID">Enemy.UID</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="234453858357469" type="Audio">
+                            <param id="0" name="Audio file">dragon_hit_01</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
                 </event-block>
             </sub-events>
         </event-block>

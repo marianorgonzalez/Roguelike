@@ -86,30 +86,6 @@
                 </event-block>
             </sub-events>
         </event-block>
-        <event-block sid="295039224528813">
-            <conditions>
-                <condition id="0" name="On function" sid="380200281607624" type="Function">
-                    <param id="0" name="Name">&quot;GetVectorX&quot;</param>
-                </condition>
-            </conditions>
-            <actions>
-                <action id="1" name="Set return value" sid="935474554625102" type="Function">
-                    <param id="0" name="Value">float(left(Function.Param(0), find(Function.Param(0), &quot;,&quot;)))</param>
-                </action>
-            </actions>
-        </event-block>
-        <event-block sid="370355557041717">
-            <conditions>
-                <condition id="0" name="On function" sid="887166727291384" type="Function">
-                    <param id="0" name="Name">&quot;GetVectorY&quot;</param>
-                </condition>
-            </conditions>
-            <actions>
-                <action id="1" name="Set return value" sid="102312159842349" type="Function">
-                    <param id="0" name="Value">float(right(Function.Param(0), len(Function.Param(0)) - find(Function.Param(0), &quot;,&quot;) - 1) )</param>
-                </action>
-            </actions>
-        </event-block>
         <event-block sid="342018745846967">
             <conditions>
                 <condition id="1" name="Is overlapping another object" sid="795403925923484" type="Player">

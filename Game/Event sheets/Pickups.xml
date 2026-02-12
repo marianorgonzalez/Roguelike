@@ -61,6 +61,23 @@
                         <action id="-9" name="Destroy" sid="794561328190030" type="Pickups" />
                     </actions>
                 </event-block>
+                <event-block sid="237068688376237">
+                    <conditions>
+                        <condition id="-7" name="Compare instance variable" sid="836251484438296" type="Pickups">
+                            <param id="0" name="Instance variable">Pickup_Name</param>
+                            <param id="1" name="Comparison">1</param>
+                            <param id="2" name="Value">&quot;Coins&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="659903386341940" type="Audio">
+                            <param id="0" name="Audio file">item_general</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
             </sub-events>
         </event-block>
         <event-block sid="742061801208470">
@@ -346,6 +363,12 @@
                         </action>
                         <action id="0" name="Set text" sid="882560142949320" type="Coin_Counter">
                             <param id="0" name="Text">Coin_Count</param>
+                        </action>
+                        <action id="0" name="Play" sid="566386616110676" type="Audio">
+                            <param id="0" name="Audio file">item_gold</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
                         </action>
                     </actions>
                 </event-block>

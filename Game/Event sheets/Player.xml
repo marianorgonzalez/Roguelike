@@ -207,6 +207,9 @@
                                     <param id="0" name="Instance variable">Current_Health</param>
                                     <param id="1" name="Value">Player.Max_Health</param>
                                 </action>
+                                <action id="2" name="Delete key" sid="226944026224386" type="PickedupItems">
+                                    <param id="0" name="Key">&quot;1UpAnkh&quot;</param>
+                                </action>
                             </actions>
                         </event-block>
                         <event-block sid="718880287601460">
@@ -221,6 +224,12 @@
                                 <action id="0" name="Call function" sid="686681536878330" type="Function">
                                     <param id="0" name="Name">&quot;OnPlayerDeath&quot;</param>
                                     <param id="1" name="Parameter {n}"></param>
+                                </action>
+                                <action id="0" name="Play" sid="338345268850636" type="Audio">
+                                    <param id="0" name="Audio file">player_death</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">0</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
                                 </action>
                             </actions>
                         </event-block>
@@ -239,6 +248,12 @@
                         <action behavior="Pin" id="0" name="Pin to object" sid="832938328067512" type="Player_Visuals">
                             <param id="0" name="Pin to">Player</param>
                             <param id="1" name="Mode">0</param>
+                        </action>
+                        <action id="13" name="Add delay effect" sid="450097896869406" type="Audio">
+                            <param id="0" name="Tag">&quot;PlayerStep&quot;</param>
+                            <param id="1" name="Delay">0.1</param>
+                            <param id="2" name="Gain">-5</param>
+                            <param id="3" name="Mix">50</param>
                         </action>
                     </actions>
                 </event-block>
@@ -272,8 +287,8 @@
                             <param id="1" name="&apos;Off&apos; time">0.1</param>
                             <param id="2" name="Duration">9999999</param>
                         </action>
-                        <action id="0" name="Play" sid="107206895079729" type="Audio">
-                            <param id="0" name="Audio file">Player_Hurt</param>
+                        <action id="0" name="Play" sid="515515133448232" type="Audio">
+                            <param id="0" name="Audio file">player_hurt</param>
                             <param id="2" name="Loop">0</param>
                             <param id="3" name="Volume">0</param>
                             <param id="1" name="Tag (optional)">&quot;&quot;</param>
@@ -288,7 +303,7 @@
                     </conditions>
                     <actions>
                         <action id="0" name="Play" sid="198233146698023" type="Audio">
-                            <param id="0" name="Audio file">Slash_2</param>
+                            <param id="0" name="Audio file">enemy_hit</param>
                             <param id="2" name="Loop">0</param>
                             <param id="3" name="Volume">0</param>
                             <param id="1" name="Tag (optional)">&quot;&quot;</param>
@@ -324,9 +339,9 @@
                             <actions>
                                 <action id="7" name="Play (by name)" sid="635575271803883" type="Audio">
                                     <param id="0" name="Folder">0</param>
-                                    <param id="1" name="Audio file name">&quot;Step-0&quot;  &amp; choose(&quot;1&quot;, &quot;2&quot;)</param>
+                                    <param id="1" name="Audio file name">&quot;player_walk_&quot; &amp; choose(&quot;1&quot;, &quot;2&quot;)</param>
                                     <param id="3" name="Loop">0</param>
-                                    <param id="4" name="Volume">-5</param>
+                                    <param id="4" name="Volume">0</param>
                                     <param id="2" name="Tag (optional)">&quot;PlayerStep&quot;</param>
                                 </action>
                                 <action id="5" name="Set playback rate" sid="126935803490634" type="Audio">
@@ -461,9 +476,9 @@
                             <param id="1" name="Value">Player.Player_Shield_Cooldown</param>
                         </action>
                         <action id="0" name="Play" sid="367151706932218" type="Audio">
-                            <param id="0" name="Audio file">shiel</param>
+                            <param id="0" name="Audio file">player_shield</param>
                             <param id="2" name="Loop">0</param>
-                            <param id="3" name="Volume">-5</param>
+                            <param id="3" name="Volume">-10</param>
                             <param id="1" name="Tag (optional)">&quot;&quot;</param>
                         </action>
                         <action id="-13" name="Set boolean" sid="471692413260361" type="Player">
@@ -506,11 +521,6 @@
                         </condition>
                     </conditions>
                     <actions>
-                        <action behavior="Flash" id="0" name="Flash" sid="777189591075745" type="Player_Visuals">
-                            <param id="0" name="&apos;On&apos; time">0.1</param>
-                            <param id="1" name="&apos;Off&apos; time">0.1</param>
-                            <param id="2" name="Duration">9999999</param>
-                        </action>
                         <action id="-9" name="Set value" sid="251677872076248" type="System">
                             <param id="0" name="Variable">Invincibility_Turn_Counter</param>
                             <param id="1" name="Value">Player.Invincibility_Turns</param>

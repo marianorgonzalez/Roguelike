@@ -15,6 +15,9 @@
                         <condition id="-11" name="For Each" sid="316778343460731" type="System">
                             <param id="0" name="Object">Up_Down_Enemy</param>
                         </condition>
+                        <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="718955367124658" type="Enemy">
+                            <param id="0" name="Instance variable">Is_Dying</param>
+                        </condition>
                     </conditions>
                     <actions />
                     <sub-events>

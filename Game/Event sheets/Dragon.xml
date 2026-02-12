@@ -54,6 +54,12 @@
                                     <param id="0" name="Instance variable">Should_Attack</param>
                                     <param id="1" name="Value">0</param>
                                 </action>
+                                <action id="0" name="Play" sid="557291796308573" type="Audio">
+                                    <param id="0" name="Audio file">dragon_attack_fire</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">0</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
                             </actions>
                             <sub-events>
                                 <event-block sid="323461446567294">
@@ -118,6 +124,12 @@
                                     <param id="0" name="Instance variable">Angle_Of_Dragon_To_Player</param>
                                     <param id="1" name="Value">angle(Dragon.X, Dragon.Y, Player.X, Player.Y)</param>
                                 </action>
+                                <action id="0" name="Play" sid="369853486543529" type="Audio">
+                                    <param id="0" name="Audio file">dragon_walk_01</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">0</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
                             </actions>
                             <sub-events>
                                 <event-block sid="701709829504813">
@@ -132,6 +144,12 @@
                                         <action id="-13" name="Set boolean" sid="998906878244869" type="Dragon">
                                             <param id="0" name="Instance variable">Should_Attack</param>
                                             <param id="1" name="Value">1</param>
+                                        </action>
+                                        <action id="0" name="Play" sid="259156463438202" type="Audio">
+                                            <param id="0" name="Audio file">dragon_attack_prefire</param>
+                                            <param id="2" name="Loop">0</param>
+                                            <param id="3" name="Volume">0</param>
+                                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
                                         </action>
                                     </actions>
                                     <sub-events>
