@@ -45,6 +45,20 @@
                                     <param id="1" name="Value">1</param>
                                 </action>
                             </actions>
+                            <sub-events>
+                                <event-block sid="188115419556970">
+                                    <conditions>
+                                        <condition id="-7" name="Compare instance variable" sid="358515857453315" type="Warning">
+                                            <param id="0" name="Instance variable">Enemy_Parent</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">Pursuer_Enemy.UID</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-9" name="Destroy" sid="975816510546733" type="Warning" />
+                                    </actions>
+                                </event-block>
+                            </sub-events>
                         </event-block>
                         <event-block sid="456206350824633">
                             <conditions>
@@ -164,6 +178,32 @@
                                             <actions>
                                                 <action id="-9" name="Destroy" sid="268438772153615" type="Warning" />
                                             </actions>
+                                        </event-block>
+                                        <event-block sid="536136860086437">
+                                            <conditions />
+                                            <actions>
+                                                <action id="-41" name="Wait for signal" sid="616823176723134" type="System">
+                                                    <param id="0" name="Tag">&quot;MovementTickFinished&quot; &amp; Pursuer_Enemy.UID</param>
+                                                </action>
+                                            </actions>
+                                            <sub-events>
+                                                <event-block sid="717218658992615">
+                                                    <conditions>
+                                                        <condition id="-14" name="Pick by unique ID" sid="450112921848019" type="TileMovableSprites">
+                                                            <param id="0" name="Unique ID">Pursuer_Enemy.UID</param>
+                                                        </condition>
+                                                        <condition id="-8" name="Is boolean instance variable set" sid="357927907085750" type="TileMovableSprites">
+                                                            <param id="0" name="Instance variable">Collided_This_Tick</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="-10" name="Set value" sid="919985420477912" type="Pursuer_Enemy">
+                                                            <param id="0" name="Instance variable">Turn_Timer</param>
+                                                            <param id="1" name="Value">2</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                            </sub-events>
                                         </event-block>
                                         <event-block sid="998201300786032">
                                             <conditions />

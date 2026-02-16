@@ -261,7 +261,7 @@
         </event-block>
         <event-group description="" sid="464799933323179" title="Enemy_Health_UI">
             <sub-events>
-                <variable constant="1" name="HEALTH_DISPLAY_VISIBILITY_DISTANCE" sid="240864534306039" static="0" type="number">32</variable>
+                <variable constant="1" name="HEALTH_DISPLAY_VISIBILITY_DISTANCE" sid="240864534306039" static="0" type="number">64</variable>
                 <event-block any="1" sid="526138449247089">
                     <conditions>
                         <condition id="-18" name="On created" sid="186535679269444" type="Turn" />

@@ -249,12 +249,6 @@
                             <param id="0" name="Pin to">Player</param>
                             <param id="1" name="Mode">0</param>
                         </action>
-                        <action id="13" name="Add delay effect" sid="450097896869406" type="Audio">
-                            <param id="0" name="Tag">&quot;PlayerStep&quot;</param>
-                            <param id="1" name="Delay">0.1</param>
-                            <param id="2" name="Gain">-5</param>
-                            <param id="3" name="Mix">50</param>
-                        </action>
                     </actions>
                 </event-block>
                 <event-block sid="922906395216876">
@@ -430,6 +424,28 @@
                             </sub-events>
                         </event-block>
                     </sub-events>
+                </event-block>
+                <variable constant="0" name="Added_Echo_Effect" sid="624646952867995" static="1" type="number">0</variable>
+                <event-block sid="537382669661555">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="582089982804745" type="System">
+                            <param id="0" name="Variable">Added_Echo_Effect</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">0</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="13" name="Add delay effect" sid="656024076333200" type="Audio">
+                            <param id="0" name="Tag">&quot;PlayerStep&quot;</param>
+                            <param id="1" name="Delay">0.1</param>
+                            <param id="2" name="Gain">-5</param>
+                            <param id="3" name="Mix">50</param>
+                        </action>
+                        <action id="-9" name="Set value" sid="773064357754498" type="System">
+                            <param id="0" name="Variable">Added_Echo_Effect</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                    </actions>
                 </event-block>
             </sub-events>
         </event-group>

@@ -9,6 +9,8 @@
         <include>Enemies</include>
         <include>Player</include>
         <include>LevelGeneration</include>
+        <include>Traps</include>
+        <include>Pickups</include>
         <event-block sid="748117500929456">
             <conditions>
                 <condition id="0" name="On collision with another object" sid="575414414190202" type="TriggerTextoTutorial">
@@ -68,10 +70,6 @@
                 <condition id="-2" name="On start of layout" sid="823738782375238" type="System" />
             </conditions>
             <actions>
-                <action id="14" name="Log" sid="466193224538347" type="Browser">
-                    <param id="0" name="Type">0</param>
-                    <param id="1" name="Message">&quot;Test&quot;</param>
-                </action>
                 <action id="0" name="Call function" sid="190495363938926" type="Function">
                     <param id="0" name="Name">&quot;FadeOutAudio&quot;</param>
                     <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}1</param>
@@ -109,11 +107,9 @@
                         <action id="-41" name="Wait for signal" sid="432664111617968" type="System">
                             <param id="0" name="Tag">&quot;RoomFinishedBaking&quot; &amp; Tutorial_Room_Data.UID</param>
                         </action>
-                        <action id="-3" name="Create object" sid="228962301919262" type="System">
-                            <param id="0" name="Object to create">Player</param>
-                            <param id="1" name="Layer">&quot;Player&quot;</param>
-                            <param id="2" name="X">Function.Call(&quot;GetVectorX&quot;, PossibleStartPositions.At(0))</param>
-                            <param id="3" name="Y">Function.Call(&quot;GetVectorY&quot;, PossibleStartPositions.At(0))</param>
+                        <action id="0" name="Call function" sid="214624679976329" type="Function">
+                            <param id="0" name="Name">&quot;DrawFullUI&quot;</param>
+                            <param id="1" name="Parameter {n}"></param>
                         </action>
                         <action id="-16" name="Wait" sid="653809612096363" type="System">
                             <param id="0" name="Seconds">1</param>
@@ -140,12 +136,145 @@
                             <param id="2" name="Depth">1</param>
                         </action>
                         <action id="0" name="Call function" sid="320862795593662" type="Function">
-                            <param id="0" name="Name">&quot;BakeRoomTileMap&quot;</param>
+                            <param id="0" name="Name">&quot;BakeTutorialRoom&quot;</param>
                             <param id="1" name="Parameter {n}">Tutorial_Room_Data.UID</param>
                         </action>
                     </actions>
                 </event-block>
             </sub-events>
+        </event-block>
+        <event-block sid="344710133256001">
+            <conditions>
+                <condition id="-19" name="On destroyed" sid="725120145633499" type="Enemy" />
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="854954403753311">
+                    <conditions>
+                        <condition id="-7" name="Compare instance variable" sid="561207012774245" type="Fake_Door">
+                            <param id="0" name="Instance variable">Associated_Enemy</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">Enemy.UID</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Destroy" sid="578318353936702" type="Fake_Door" />
+                    </actions>
+                </event-block>
+                <event-block sid="856020847661942">
+                    <conditions>
+                        <condition id="-7" name="Compare instance variable" sid="467888067388798" type="Tutorial_Message">
+                            <param id="0" name="Instance variable">Associated_Enemy</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">Enemy.UID</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-15" name="Set visible" sid="452709152490446" type="Tutorial_Message">
+                            <param id="0" name="Visibility">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block any="1" sid="161746137675357">
+            <conditions>
+                <condition id="-8" name="Is boolean instance variable set" sid="383629795133544" type="Player">
+                    <param id="0" name="Instance variable">Collided_This_Tick</param>
+                </condition>
+                <condition id="-8" name="Is boolean instance variable set" sid="188595441977268" type="Player">
+                    <param id="0" name="Instance variable">Moved_This_Tick</param>
+                </condition>
+                <condition id="-8" name="Is boolean instance variable set" sid="393239754995369" type="Player">
+                    <param id="0" name="Instance variable">Shielded_This_Tick</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-3" name="Create object" sid="105247585692730" type="System">
+                    <param id="0" name="Object to create">Turn</param>
+                    <param id="1" name="Layer">0</param>
+                    <param id="2" name="X">0</param>
+                    <param id="3" name="Y">0</param>
+                </action>
+                <action id="-16" name="Wait" sid="348878409304424" type="System">
+                    <param id="0" name="Seconds">0</param>
+                </action>
+                <action id="-9" name="Destroy" sid="900826195402696" type="Turn" />
+            </actions>
+        </event-block>
+        <event-block sid="431726003592686">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="470999311927834" type="System" />
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="805297003240465">
+                    <conditions>
+                        <condition id="-11" name="For Each" sid="227506694889991" type="System">
+                            <param id="0" name="Object">Enemy</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-3" name="Create object" sid="693629510391827" type="System">
+                            <param id="0" name="Object to create">Health_Display</param>
+                            <param id="1" name="Layer">&quot;UI_Dynamic&quot;</param>
+                            <param id="2" name="X">Enemy.X - (16 * Enemy.Health) / 2 </param>
+                            <param id="3" name="Y">Enemy.Y  - Enemy.Height</param>
+                        </action>
+                        <action id="-7" name="Set size" sid="258591136727959" type="Health_Display">
+                            <param id="0" name="Width">16 * Enemy.Health</param>
+                            <param id="1" name="Height">16</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="420440400761047" type="Health_Display">
+                            <param id="0" name="Instance variable">ParentEnemyUID</param>
+                            <param id="1" name="Value">Enemy.UID</param>
+                        </action>
+                        <action behavior="Pin" id="0" name="Pin to object" sid="807988194894479" type="Health_Display">
+                            <param id="0" name="Pin to">Enemy</param>
+                            <param id="1" name="Mode">1</param>
+                        </action>
+                        <action id="-15" name="Set visible" sid="662600917669436" type="Health_Display">
+                            <param id="0" name="Visibility">0</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="734672961660789">
+            <conditions>
+                <condition id="0" name="On collision with another object" sid="816085269265209" type="Player">
+                    <param id="0" name="Object">Level_End</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-16" name="Set opacity" sid="620051758736775" type="Player_Visuals">
+                    <param id="0" name="Opacity">0</param>
+                </action>
+                <action id="-9" name="Set value" sid="483419691077759" type="System">
+                    <param id="0" name="Variable">Play_Enemy_Death_Sound</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="0" name="Play" sid="706389064658484" type="Audio">
+                    <param id="0" name="Audio file">going-down-stair</param>
+                    <param id="2" name="Loop">0</param>
+                    <param id="3" name="Volume">-5</param>
+                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                </action>
+                <action id="0" name="Call function" sid="487689886236576" type="Function">
+                    <param id="0" name="Name">&quot;BlackScreenTransition&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+                <action id="-12" name="Set group active" sid="939704575678941" type="System">
+                    <param id="0" name="Group name">&quot;Player_Movement&quot;</param>
+                    <param id="1" name="State">0</param>
+                </action>
+                <action id="-41" name="Wait for signal" sid="296392246941048" type="System">
+                    <param id="0" name="Tag">&quot;TransitionFinished&quot;</param>
+                </action>
+                <action id="-2" name="Go to layout" sid="553413896828323" type="System">
+                    <param id="0" name="Layout">Main Level</param>
+                </action>
+            </actions>
         </event-block>
     </events>
 </c2eventsheet>

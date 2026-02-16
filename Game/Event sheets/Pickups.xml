@@ -146,21 +146,34 @@
         <event-block sid="725445240246156">
             <conditions>
                 <condition id="-19" name="On destroyed" sid="594979635379397" type="Pickups" />
-                <condition id="-7" name="Compare instance variable" sid="916697188532262" type="Item_Text">
-                    <param id="0" name="Instance variable">Parent_Item_UID</param>
-                    <param id="1" name="Comparison">0</param>
-                    <param id="2" name="Value">Pickups.UID</param>
-                </condition>
-                <condition id="-7" name="Compare instance variable" sid="537568474666566" type="Item_Price">
-                    <param id="0" name="Instance variable">Parent_Item_UID</param>
-                    <param id="1" name="Comparison">0</param>
-                    <param id="2" name="Value">Pickups.UID</param>
-                </condition>
             </conditions>
-            <actions>
-                <action id="-9" name="Destroy" sid="803067899929794" type="Item_Text" />
-                <action id="-9" name="Destroy" sid="760350810171044" type="Item_Price" />
-            </actions>
+            <actions />
+            <sub-events>
+                <event-block sid="318301098955027">
+                    <conditions>
+                        <condition id="-7" name="Compare instance variable" sid="208151080728156" type="Item_Text">
+                            <param id="0" name="Instance variable">Parent_Item_UID</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">Pickups.UID</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Destroy" sid="523663102416319" type="Item_Text" />
+                    </actions>
+                </event-block>
+                <event-block sid="472194231185898">
+                    <conditions>
+                        <condition id="-7" name="Compare instance variable" sid="398525769493096" type="Item_Price">
+                            <param id="0" name="Instance variable">Parent_Item_UID</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">Pickups.UID</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Destroy" sid="996950068244650" type="Item_Price" />
+                    </actions>
+                </event-block>
+            </sub-events>
         </event-block>
         <event-block sid="277137459578484">
             <conditions>

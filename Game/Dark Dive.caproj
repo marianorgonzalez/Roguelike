@@ -350,7 +350,7 @@
                     </animation>
                 </animation-folder>
             </object-type>
-            <object-type global="1" name="Player" sid="750286798593202">
+            <object-type name="Player" sid="750286798593202">
                 <plugin id="Sprite" />
                 <instance-variables>
                     <instance-variable name="Damage" sid="925784416216013" type="number" />
@@ -1565,6 +1565,14 @@
         </object-type>
         <object-type name="Tutorial_Message" sid="933284363925347">
             <plugin id="Text" />
+            <instance-variables>
+                <instance-variable name="Associated_Enemy" sid="255361622049910" type="number" />
+            </instance-variables>
+            <effects>
+                <effect-type name="Outline">
+                    <effect id="outline" />
+                </effect-type>
+            </effects>
         </object-type>
         <object-type name="TriggerTextoTutorial" sid="774812826347712">
             <plugin id="Sprite" />
@@ -1592,6 +1600,21 @@
                     <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\cursor_select.png" />
                 </animation>
             </animation-folder>
+        </object-type>
+        <object-type name="Sprite11" sid="844732936371675">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="457954837599736" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Fake_Door" sid="249787263217221">
+            <plugin id="TiledBg" />
+            <instance-variables>
+                <instance-variable name="Associated_Enemy" sid="160546266719461" type="number" />
+            </instance-variables>
+            <texture original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\tiles.png" />
         </object-type>
     </object-folder>
     <families>
@@ -1796,7 +1819,6 @@
     </global-instances>
     <sounds-folder>
         <file name="Slash_2.ogg" />
-        <file name="Enemy_Killed.ogg" />
         <file name="Wall_Hit.ogg" />
         <file name="Step-01.ogg" />
         <file name="Step-02.ogg" />

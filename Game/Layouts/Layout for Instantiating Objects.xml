@@ -1047,7 +1047,7 @@
                         <behavior-instance type="Vision">
                             <properties>
                                 <obstacles>Custom</obstacles>
-                                <range>10000</range>
+                                <range>500</range>
                                 <cone-of-view>360</cone-of-view>
                                 <use-collision-cells>Yes</use-collision-cells>
                             </properties>
