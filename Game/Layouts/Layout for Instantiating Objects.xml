@@ -1929,7 +1929,7 @@
                         <collisions>Enabled</collisions>
                     </properties>
                     <instance-variables>
-                        <Pickup_Name>DamageRing</Pickup_Name>
+                        <Pickup_Name>DamageAmulet</Pickup_Name>
                         <Pickup_Text>+1 Daño</Pickup_Text>
                         <Price>12</Price>
                         <Must_Be_Bought>false</Must_Be_Bought>

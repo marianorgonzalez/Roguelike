@@ -88,7 +88,7 @@
                                                 </condition>
                                             </conditions>
                                             <actions>
-                                                <action id="7" name="Play (by name)" sid="964477585910873" type="Audio">
+                                                <action disabled="1" id="7" name="Play (by name)" sid="964477585910873" type="Audio">
                                                     <param id="0" name="Folder">0</param>
                                                     <param id="1" name="Audio file name">&quot;orc_chase_&quot; &amp; round(random(1, 7))</param>
                                                     <param id="3" name="Loop">0</param>

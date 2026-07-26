@@ -57,7 +57,7 @@
                                 <action id="0" name="Play" sid="557291796308573" type="Audio">
                                     <param id="0" name="Audio file">dragon_attack_fire</param>
                                     <param id="2" name="Loop">0</param>
-                                    <param id="3" name="Volume">0</param>
+                                    <param id="3" name="Volume">-10</param>
                                     <param id="1" name="Tag (optional)">&quot;&quot;</param>
                                 </action>
                             </actions>
@@ -127,7 +127,7 @@
                                 <action id="0" name="Play" sid="369853486543529" type="Audio">
                                     <param id="0" name="Audio file">dragon_walk_01</param>
                                     <param id="2" name="Loop">0</param>
-                                    <param id="3" name="Volume">0</param>
+                                    <param id="3" name="Volume">-10</param>
                                     <param id="1" name="Tag (optional)">&quot;&quot;</param>
                                 </action>
                             </actions>

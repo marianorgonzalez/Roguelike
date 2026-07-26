@@ -129,13 +129,13 @@
                         <action id="0" name="Play" sid="653542198954496" type="Audio">
                             <param id="0" name="Audio file">warlock_attack</param>
                             <param id="2" name="Loop">0</param>
-                            <param id="3" name="Volume">0</param>
+                            <param id="3" name="Volume">-10</param>
                             <param id="1" name="Tag (optional)">&quot;&quot;</param>
                         </action>
                         <action id="0" name="Play" sid="659547093512271" type="Audio">
                             <param id="0" name="Audio file">fire</param>
                             <param id="2" name="Loop">0</param>
-                            <param id="3" name="Volume">0</param>
+                            <param id="3" name="Volume">-10</param>
                             <param id="1" name="Tag (optional)">&quot;&quot;</param>
                         </action>
                     </actions>

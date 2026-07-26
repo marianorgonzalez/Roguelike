@@ -82,7 +82,7 @@
                         <opacity>1</opacity>
                     </world>
                     <tilemap-data>
-                        <width>53</width>
+                        <width>40</width>
                         <height>40</height>
                         <max-width>53</max-width>
                         <max-height>40</max-height>
@@ -148,6 +148,13 @@
                     <instance-variables>
                         <Associated_Enemy>135</Associated_Enemy>
                     </instance-variables>
+                    <behavior-instances>
+                        <behavior-instance type="Solid">
+                            <properties>
+                                <initial-state>Enabled</initial-state>
+                            </properties>
+                        </behavior-instance>
+                    </behavior-instances>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
@@ -171,6 +178,13 @@
                     <instance-variables>
                         <Associated_Enemy>136</Associated_Enemy>
                     </instance-variables>
+                    <behavior-instances>
+                        <behavior-instance type="Solid">
+                            <properties>
+                                <initial-state>Enabled</initial-state>
+                            </properties>
+                        </behavior-instance>
+                    </behavior-instances>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
@@ -211,7 +225,7 @@
                         <opacity>1</opacity>
                     </world>
                     <tilemap-data>
-                        <width>53</width>
+                        <width>40</width>
                         <height>40</height>
                         <max-width>53</max-width>
                         <max-height>40</max-height>
@@ -300,10 +314,10 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>786.758544922</x>
+                        <x>786.432373047</x>
                         <y>91.5</y>
                         <z>0</z>
-                        <width>20.517089844</width>
+                        <width>57.74407959</width>
                         <height>94</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
@@ -350,10 +364,10 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>530.063720703</x>
+                        <x>521.967041016</x>
                         <y>479.201965332</y>
                         <z>0</z>
-                        <width>17.150939941</width>
+                        <width>57.879394531</width>
                         <height>82.772369385</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
@@ -756,7 +770,229 @@
             <instances />
             <effects />
         </layer>
-        <layer name="Layer 1" sid="630938608798426">
+        <layer name="Text_Background" sid="353152012605604">
+            <initially-visible>1</initially-visible>
+            <background-color>255,255,255</background-color>
+            <transparent>1</transparent>
+            <parallax>
+                <x>1</x>
+                <y>1</y>
+            </parallax>
+            <zoom-rate>1</zoom-rate>
+            <opacity>1</opacity>
+            <force-own-texture>0</force-own-texture>
+            <global>0</global>
+            <use-render-cells>0</use-render-cells>
+            <blend-mode>0</blend-mode>
+            <effect-fallback>0</effect-fallback>
+            <instances>
+                <instance type="PanelTextoTutorial" uid="137">
+                    <properties>
+                        <left-margin>16</left-margin>
+                        <right-margin>16</right-margin>
+                        <top-margin>16</top-margin>
+                        <bottom-margin>16</bottom-margin>
+                        <edges>Stretch</edges>
+                        <fill>Stretch</fill>
+                        <initial-visibility>Invisible</initial-visibility>
+                        <hotspot>Top-left</hotspot>
+                        <seams>Overlap</seams>
+                    </properties>
+                    <instance-variables>
+                        <Assigned_Text>119</Assigned_Text>
+                    </instance-variables>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>14.486175537</x>
+                        <y>194.980804443</y>
+                        <z>0</z>
+                        <width>214.768692017</width>
+                        <height>44.977127075</height>
+                        <depth>0</depth>
+                        <hotspotX>0</hotspotX>
+                        <hotspotY>0</hotspotY>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="PanelTextoTutorial" uid="140">
+                    <properties>
+                        <left-margin>16</left-margin>
+                        <right-margin>16</right-margin>
+                        <top-margin>16</top-margin>
+                        <bottom-margin>16</bottom-margin>
+                        <edges>Stretch</edges>
+                        <fill>Stretch</fill>
+                        <initial-visibility>Invisible</initial-visibility>
+                        <hotspot>Top-left</hotspot>
+                        <seams>Overlap</seams>
+                    </properties>
+                    <instance-variables>
+                        <Assigned_Text>120</Assigned_Text>
+                    </instance-variables>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>396.13470459</x>
+                        <y>193.64012146</y>
+                        <z>0</z>
+                        <width>306.639465332</width>
+                        <height>44.977493286</height>
+                        <depth>0</depth>
+                        <hotspotX>0</hotspotX>
+                        <hotspotY>0</hotspotY>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="PanelTextoTutorial" uid="141">
+                    <properties>
+                        <left-margin>16</left-margin>
+                        <right-margin>16</right-margin>
+                        <top-margin>16</top-margin>
+                        <bottom-margin>16</bottom-margin>
+                        <edges>Stretch</edges>
+                        <fill>Stretch</fill>
+                        <initial-visibility>Invisible</initial-visibility>
+                        <hotspot>Top-left</hotspot>
+                        <seams>Overlap</seams>
+                    </properties>
+                    <instance-variables>
+                        <Assigned_Text>125</Assigned_Text>
+                    </instance-variables>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>997.403320313</x>
+                        <y>44.808586121</y>
+                        <z>0</z>
+                        <width>200.91027832</width>
+                        <height>55.406944275</height>
+                        <depth>0</depth>
+                        <hotspotX>0</hotspotX>
+                        <hotspotY>0</hotspotY>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="PanelTextoTutorial" uid="142">
+                    <properties>
+                        <left-margin>16</left-margin>
+                        <right-margin>16</right-margin>
+                        <top-margin>16</top-margin>
+                        <bottom-margin>16</bottom-margin>
+                        <edges>Stretch</edges>
+                        <fill>Stretch</fill>
+                        <initial-visibility>Invisible</initial-visibility>
+                        <hotspot>Top-left</hotspot>
+                        <seams>Overlap</seams>
+                    </properties>
+                    <instance-variables>
+                        <Assigned_Text>121</Assigned_Text>
+                    </instance-variables>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>997.034667969</x>
+                        <y>256.078521729</y>
+                        <z>0</z>
+                        <width>198.950195313</width>
+                        <height>41.210525513</height>
+                        <depth>0</depth>
+                        <hotspotX>0</hotspotX>
+                        <hotspotY>0</hotspotY>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="PanelTextoTutorial" uid="143">
+                    <properties>
+                        <left-margin>16</left-margin>
+                        <right-margin>16</right-margin>
+                        <top-margin>16</top-margin>
+                        <bottom-margin>16</bottom-margin>
+                        <edges>Stretch</edges>
+                        <fill>Stretch</fill>
+                        <initial-visibility>Invisible</initial-visibility>
+                        <hotspot>Top-left</hotspot>
+                        <seams>Overlap</seams>
+                    </properties>
+                    <instance-variables>
+                        <Assigned_Text>122</Assigned_Text>
+                    </instance-variables>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>577.296875</x>
+                        <y>352.588867188</y>
+                        <z>0</z>
+                        <width>264.975891113</width>
+                        <height>80.25604248</height>
+                        <depth>0</depth>
+                        <hotspotX>0</hotspotX>
+                        <hotspotY>0</hotspotY>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="PanelTextoTutorial" uid="144">
+                    <properties>
+                        <left-margin>16</left-margin>
+                        <right-margin>16</right-margin>
+                        <top-margin>16</top-margin>
+                        <bottom-margin>16</bottom-margin>
+                        <edges>Stretch</edges>
+                        <fill>Stretch</fill>
+                        <initial-visibility>Invisible</initial-visibility>
+                        <hotspot>Top-left</hotspot>
+                        <seams>Overlap</seams>
+                    </properties>
+                    <instance-variables>
+                        <Assigned_Text>123</Assigned_Text>
+                    </instance-variables>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>330.927185059</x>
+                        <y>531.868896484</y>
+                        <z>0</z>
+                        <width>348.056427002</width>
+                        <height>54.439666748</height>
+                        <depth>0</depth>
+                        <hotspotX>0</hotspotX>
+                        <hotspotY>0</hotspotY>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="PanelTextoTutorial" uid="145">
+                    <properties>
+                        <left-margin>16</left-margin>
+                        <right-margin>16</right-margin>
+                        <top-margin>16</top-margin>
+                        <bottom-margin>16</bottom-margin>
+                        <edges>Stretch</edges>
+                        <fill>Stretch</fill>
+                        <initial-visibility>Invisible</initial-visibility>
+                        <hotspot>Top-left</hotspot>
+                        <seams>Overlap</seams>
+                    </properties>
+                    <instance-variables>
+                        <Assigned_Text>124</Assigned_Text>
+                    </instance-variables>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>29.569580078</x>
+                        <y>773.518615723</y>
+                        <z>0</z>
+                        <width>223.104034424</width>
+                        <height>38.595184326</height>
+                        <depth>0</depth>
+                        <hotspotX>0</hotspotX>
+                        <hotspotY>0</hotspotY>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+            </instances>
+            <effects />
+        </layer>
+        <layer name="Text" sid="630938608798426">
             <initially-visible>1</initially-visible>
             <background-color>255,255,255</background-color>
             <transparent>1</transparent>
@@ -774,10 +1010,10 @@
             <instances>
                 <instance type="Tutorial_Message" uid="119">
                     <properties>
-                        <text>Usa las flechas direccionales o las teclas W A S D para moverte</text>
+                        <text>Muevete con WASD o las flechas direccionales</text>
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Arial,-16</font>
-                        <color>0,0,0</color>
+                        <font>Arial,-9,400,0</font>
+                        <color>255,255,255</color>
                         <horizontal-alignment>Center</horizontal-alignment>
                         <vertical-alignment>Top</vertical-alignment>
                         <hotspot>Top-left</hotspot>
@@ -785,27 +1021,16 @@
                         <line-height>0</line-height>
                     </properties>
                     <instance-variables>
-                        <Associated_Enemy>0</Associated_Enemy>
+                        <Associated_Enemy>137</Associated_Enemy>
                     </instance-variables>
-                    <effect-instances>
-                        <effect-instance type="Outline">
-                            <parameters>
-                                <blue>255</blue>
-                                <green>255</green>
-                                <just-outline>0</just-outline>
-                                <red>255</red>
-                                <width>1</width>
-                            </parameters>
-                        </effect-instance>
-                    </effect-instances>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>6</x>
-                        <y>204</y>
+                        <x>17.089355469</x>
+                        <y>203.410980225</y>
                         <z>0</z>
-                        <width>297.566009521</width>
-                        <height>105.793060303</height>
+                        <width>208.456298828</width>
+                        <height>36.213394165</height>
                         <depth>0</depth>
                         <hotspotX>0</hotspotX>
                         <hotspotY>0</hotspotY>
@@ -817,8 +1042,8 @@
                     <properties>
                         <text>Los cuadrados rojos en el suelo indican donde atacara el enemigo</text>
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Arial,-16</font>
-                        <color>0,0,0</color>
+                        <font>Arial,-9,400,0</font>
+                        <color>255,255,255</color>
                         <horizontal-alignment>Center</horizontal-alignment>
                         <vertical-alignment>Top</vertical-alignment>
                         <hotspot>Top-left</hotspot>
@@ -828,25 +1053,14 @@
                     <instance-variables>
                         <Associated_Enemy>0</Associated_Enemy>
                     </instance-variables>
-                    <effect-instances>
-                        <effect-instance type="Outline">
-                            <parameters>
-                                <blue>255</blue>
-                                <green>255</green>
-                                <just-outline>0</just-outline>
-                                <red>255</red>
-                                <width>1</width>
-                            </parameters>
-                        </effect-instance>
-                    </effect-instances>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>354</x>
-                        <y>199</y>
+                        <x>407.97668457</x>
+                        <y>202.434524536</y>
                         <z>0</z>
-                        <width>374</width>
-                        <height>94</height>
+                        <width>284.203277588</width>
+                        <height>30.701202393</height>
                         <depth>0</depth>
                         <hotspotX>0</hotspotX>
                         <hotspotY>0</hotspotY>
@@ -858,8 +1072,8 @@
                     <properties>
                         <text>Choca contra el enemigo para dañarlo</text>
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Arial,-16</font>
-                        <color>0,0,0</color>
+                        <font>Arial,-9,400,0</font>
+                        <color>255,255,255</color>
                         <horizontal-alignment>Center</horizontal-alignment>
                         <vertical-alignment>Top</vertical-alignment>
                         <hotspot>Top-left</hotspot>
@@ -869,25 +1083,14 @@
                     <instance-variables>
                         <Associated_Enemy>0</Associated_Enemy>
                     </instance-variables>
-                    <effect-instances>
-                        <effect-instance type="Outline">
-                            <parameters>
-                                <blue>255</blue>
-                                <green>255</green>
-                                <just-outline>0</just-outline>
-                                <red>255</red>
-                                <width>1</width>
-                            </parameters>
-                        </effect-instance>
-                    </effect-instances>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>1004</x>
-                        <y>260</y>
+                        <x>1003.276000977</x>
+                        <y>262.83291626</y>
                         <z>0</z>
-                        <width>273</width>
-                        <height>118</height>
+                        <width>185.16796875</width>
+                        <height>29.964889526</height>
                         <depth>0</depth>
                         <hotspotX>0</hotspotX>
                         <hotspotY>0</hotspotY>
@@ -899,8 +1102,8 @@
                     <properties>
                         <text>Los enemigos derrotados dejan caer oro. Al final de cada piso, podras usar el oro obtenido para comprar objetos utiles</text>
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Arial,-16</font>
-                        <color>0,0,0</color>
+                        <font>Arial,-9,400,0</font>
+                        <color>255,255,255</color>
                         <horizontal-alignment>Center</horizontal-alignment>
                         <vertical-alignment>Bottom</vertical-alignment>
                         <hotspot>Bottom</hotspot>
@@ -910,25 +1113,14 @@
                     <instance-variables>
                         <Associated_Enemy>135</Associated_Enemy>
                     </instance-variables>
-                    <effect-instances>
-                        <effect-instance type="Outline">
-                            <parameters>
-                                <blue>255</blue>
-                                <green>255</green>
-                                <just-outline>0</just-outline>
-                                <red>255</red>
-                                <width>1</width>
-                            </parameters>
-                        </effect-instance>
-                    </effect-instances>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>655.810913086</x>
-                        <y>449.508789063</y>
+                        <x>707.937744141</x>
+                        <y>430.572387695</y>
                         <z>0</z>
-                        <width>290.23626709</width>
-                        <height>160.540405273</height>
+                        <width>247.546051025</width>
+                        <height>149.254684448</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
                         <hotspotY>1</hotspotY>
@@ -938,10 +1130,10 @@
                 </instance>
                 <instance type="Tutorial_Message" uid="123">
                     <properties>
-                        <text>Pulsa la barra espaciadora para activar tu escudo y volverte invulnerable por un corto tiempo. Luego de usarlo, tendras que esperar que tu escudo se recargue</text>
+                        <text>Pulsa la barra espaciadora para activar tu escudo y volverte invencible por un momento</text>
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Arial,-16</font>
-                        <color>0,0,0</color>
+                        <font>Arial,-9,400,0</font>
+                        <color>255,255,255</color>
                         <horizontal-alignment>Center</horizontal-alignment>
                         <vertical-alignment>Top</vertical-alignment>
                         <hotspot>Top-left</hotspot>
@@ -951,25 +1143,14 @@
                     <instance-variables>
                         <Associated_Enemy>0</Associated_Enemy>
                     </instance-variables>
-                    <effect-instances>
-                        <effect-instance type="Outline">
-                            <parameters>
-                                <blue>255</blue>
-                                <green>255</green>
-                                <just-outline>0</just-outline>
-                                <red>255</red>
-                                <width>1</width>
-                            </parameters>
-                        </effect-instance>
-                    </effect-instances>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>275</x>
-                        <y>538</y>
+                        <x>366.512756348</x>
+                        <y>539.423461914</y>
                         <z>0</z>
-                        <width>423</width>
-                        <height>155</height>
+                        <width>284.773071289</width>
+                        <height>52.936813354</height>
                         <depth>0</depth>
                         <hotspotX>0</hotspotX>
                         <hotspotY>0</hotspotY>
@@ -981,8 +1162,8 @@
                     <properties>
                         <text>El tesoro esta en el 7mo piso Buena suerte</text>
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Arial,-16</font>
-                        <color>0,0,0</color>
+                        <font>Arial,-9,400,0</font>
+                        <color>255,255,255</color>
                         <horizontal-alignment>Center</horizontal-alignment>
                         <vertical-alignment>Top</vertical-alignment>
                         <hotspot>Top-left</hotspot>
@@ -992,25 +1173,14 @@
                     <instance-variables>
                         <Associated_Enemy>136</Associated_Enemy>
                     </instance-variables>
-                    <effect-instances>
-                        <effect-instance type="Outline">
-                            <parameters>
-                                <blue>255</blue>
-                                <green>255</green>
-                                <just-outline>0</just-outline>
-                                <red>255</red>
-                                <width>1</width>
-                            </parameters>
-                        </effect-instance>
-                    </effect-instances>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>35</x>
-                        <y>590</y>
+                        <x>56.431228638</x>
+                        <y>780.057006836</y>
                         <z>0</z>
-                        <width>218</width>
-                        <height>140</height>
+                        <width>175.309753418</width>
+                        <height>128.714279175</height>
                         <depth>0</depth>
                         <hotspotX>0</hotspotX>
                         <hotspotY>0</hotspotY>
@@ -1022,8 +1192,8 @@
                     <properties>
                         <text>Manten pulsado Shift para moverte mas rapido</text>
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Arial,-16</font>
-                        <color>0,0,0</color>
+                        <font>Arial,-9,400,0</font>
+                        <color>255,255,255</color>
                         <horizontal-alignment>Center</horizontal-alignment>
                         <vertical-alignment>Top</vertical-alignment>
                         <hotspot>Top-left</hotspot>
@@ -1033,25 +1203,14 @@
                     <instance-variables>
                         <Associated_Enemy>0</Associated_Enemy>
                     </instance-variables>
-                    <effect-instances>
-                        <effect-instance type="Outline">
-                            <parameters>
-                                <blue>255</blue>
-                                <green>255</green>
-                                <just-outline>0</just-outline>
-                                <red>255</red>
-                                <width>1</width>
-                            </parameters>
-                        </effect-instance>
-                    </effect-instances>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>1005</x>
-                        <y>55</y>
+                        <x>1006.273925781</x>
+                        <y>52.992485046</y>
                         <z>0</z>
-                        <width>267</width>
-                        <height>177</height>
+                        <width>180.33013916</width>
+                        <height>42.294548035</height>
                         <depth>0</depth>
                         <hotspotX>0</hotspotX>
                         <hotspotY>0</hotspotY>

@@ -1568,11 +1568,6 @@
             <instance-variables>
                 <instance-variable name="Associated_Enemy" sid="255361622049910" type="number" />
             </instance-variables>
-            <effects>
-                <effect-type name="Outline">
-                    <effect id="outline" />
-                </effect-type>
-            </effects>
         </object-type>
         <object-type name="TriggerTextoTutorial" sid="774812826347712">
             <plugin id="Sprite" />
@@ -1614,7 +1609,19 @@
             <instance-variables>
                 <instance-variable name="Associated_Enemy" sid="160546266719461" type="number" />
             </instance-variables>
+            <behaviors>
+                <behavior-type name="Solid" sid="377030068187774">
+                    <behavior id="solid" />
+                </behavior-type>
+            </behaviors>
             <texture original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\tiles.png" />
+        </object-type>
+        <object-type name="PanelTextoTutorial" sid="438454512848433">
+            <plugin id="NinePatch" />
+            <instance-variables>
+                <instance-variable name="Assigned_Text" sid="945298802603141" type="number" />
+            </instance-variables>
+            <texture original-source="C:\Users\PC\Downloads\panel.png" />
         </object-type>
     </object-folder>
     <families>

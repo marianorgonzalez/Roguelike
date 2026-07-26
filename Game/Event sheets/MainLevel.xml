@@ -209,6 +209,10 @@
                     <param id="0" name="Variable">Coin_Count</param>
                     <param id="1" name="Value">50</param>
                 </action>
+                <action id="0" name="Call function" sid="844141480097409" type="Function">
+                    <param id="0" name="Name">&quot;DrawCoinsUI&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
             </actions>
         </event-block>
         <event-block sid="911961369972280">

@@ -148,7 +148,7 @@
                                 <action id="0" name="Play" sid="326496969072997" type="Audio">
                                     <param id="0" name="Audio file">enemy_death</param>
                                     <param id="2" name="Loop">0</param>
-                                    <param id="3" name="Volume">0</param>
+                                    <param id="3" name="Volume">-10</param>
                                     <param id="1" name="Tag (optional)">&quot;&quot;</param>
                                 </action>
                             </actions>
@@ -175,7 +175,7 @@
                                 <action id="0" name="Play" sid="169752146022547" type="Audio">
                                     <param id="0" name="Audio file">skeleton_death</param>
                                     <param id="2" name="Loop">0</param>
-                                    <param id="3" name="Volume">0</param>
+                                    <param id="3" name="Volume">-10</param>
                                     <param id="1" name="Tag (optional)">&quot;&quot;</param>
                                 </action>
                             </actions>
@@ -190,7 +190,7 @@
                                 <action id="0" name="Play" sid="281471102529889" type="Audio">
                                     <param id="0" name="Audio file">skeleton_death</param>
                                     <param id="2" name="Loop">0</param>
-                                    <param id="3" name="Volume">0</param>
+                                    <param id="3" name="Volume">-10</param>
                                     <param id="1" name="Tag (optional)">&quot;&quot;</param>
                                 </action>
                             </actions>
@@ -205,7 +205,7 @@
                                 <action id="0" name="Play" sid="895115326523619" type="Audio">
                                     <param id="0" name="Audio file">orc_death</param>
                                     <param id="2" name="Loop">0</param>
-                                    <param id="3" name="Volume">0</param>
+                                    <param id="3" name="Volume">-10</param>
                                     <param id="1" name="Tag (optional)">&quot;&quot;</param>
                                 </action>
                             </actions>
@@ -220,7 +220,7 @@
                                 <action id="0" name="Play" sid="631758352303708" type="Audio">
                                     <param id="0" name="Audio file">warlock_death</param>
                                     <param id="2" name="Loop">0</param>
-                                    <param id="3" name="Volume">0</param>
+                                    <param id="3" name="Volume">-10</param>
                                     <param id="1" name="Tag (optional)">&quot;&quot;</param>
                                 </action>
                             </actions>
@@ -235,7 +235,7 @@
                                 <action id="0" name="Play" sid="532085710499282" type="Audio">
                                     <param id="0" name="Audio file">warlock_death</param>
                                     <param id="2" name="Loop">0</param>
-                                    <param id="3" name="Volume">0</param>
+                                    <param id="3" name="Volume">-10</param>
                                     <param id="1" name="Tag (optional)">&quot;&quot;</param>
                                 </action>
                             </actions>
@@ -250,7 +250,7 @@
                                 <action id="0" name="Play" sid="447637231849023" type="Audio">
                                     <param id="0" name="Audio file">dragon_death</param>
                                     <param id="2" name="Loop">0</param>
-                                    <param id="3" name="Volume">0</param>
+                                    <param id="3" name="Volume">-10</param>
                                     <param id="1" name="Tag (optional)">&quot;&quot;</param>
                                 </action>
                             </actions>
@@ -656,7 +656,7 @@
                         <action id="0" name="Play" sid="600031146752191" type="Audio">
                             <param id="0" name="Audio file">skeleton_hurt</param>
                             <param id="2" name="Loop">0</param>
-                            <param id="3" name="Volume">0</param>
+                            <param id="3" name="Volume">-10</param>
                             <param id="1" name="Tag (optional)">&quot;&quot;</param>
                         </action>
                     </actions>
@@ -671,7 +671,7 @@
                         <action id="0" name="Play" sid="175168367203976" type="Audio">
                             <param id="0" name="Audio file">skeleton_hurt</param>
                             <param id="2" name="Loop">0</param>
-                            <param id="3" name="Volume">0</param>
+                            <param id="3" name="Volume">-10</param>
                             <param id="1" name="Tag (optional)">&quot;&quot;</param>
                         </action>
                     </actions>
@@ -686,7 +686,7 @@
                         <action id="0" name="Play" sid="387867037505191" type="Audio">
                             <param id="0" name="Audio file">zombie_death</param>
                             <param id="2" name="Loop">0</param>
-                            <param id="3" name="Volume">0</param>
+                            <param id="3" name="Volume">-10</param>
                             <param id="1" name="Tag (optional)">&quot;&quot;</param>
                         </action>
                     </actions>
@@ -701,7 +701,7 @@
                         <action id="0" name="Play" sid="181263637279518" type="Audio">
                             <param id="0" name="Audio file">orc_hurt</param>
                             <param id="2" name="Loop">0</param>
-                            <param id="3" name="Volume">0</param>
+                            <param id="3" name="Volume">-10</param>
                             <param id="1" name="Tag (optional)">&quot;&quot;</param>
                         </action>
                     </actions>
@@ -716,7 +716,7 @@
                         <action id="0" name="Play" sid="987443160986189" type="Audio">
                             <param id="0" name="Audio file">warlock_hit</param>
                             <param id="2" name="Loop">0</param>
-                            <param id="3" name="Volume">0</param>
+                            <param id="3" name="Volume">-10</param>
                             <param id="1" name="Tag (optional)">&quot;&quot;</param>
                         </action>
                     </actions>
@@ -731,7 +731,7 @@
                         <action id="0" name="Play" sid="771841233353042" type="Audio">
                             <param id="0" name="Audio file">warlock_hit</param>
                             <param id="2" name="Loop">0</param>
-                            <param id="3" name="Volume">0</param>
+                            <param id="3" name="Volume">-10</param>
                             <param id="1" name="Tag (optional)">&quot;&quot;</param>
                         </action>
                     </actions>
@@ -746,7 +746,7 @@
                         <action id="0" name="Play" sid="234453858357469" type="Audio">
                             <param id="0" name="Audio file">dragon_hit_01</param>
                             <param id="2" name="Loop">0</param>
-                            <param id="3" name="Volume">0</param>
+                            <param id="3" name="Volume">-10</param>
                             <param id="1" name="Tag (optional)">&quot;&quot;</param>
                         </action>
                     </actions>
