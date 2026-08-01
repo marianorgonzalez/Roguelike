@@ -57,8 +57,12 @@
                                 <action id="0" name="Play" sid="557291796308573" type="Audio">
                                     <param id="0" name="Audio file">dragon_attack_fire</param>
                                     <param id="2" name="Loop">0</param>
-                                    <param id="3" name="Volume">-10</param>
+                                    <param id="3" name="Volume">-15</param>
                                     <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
+                                <action id="-10" name="Set value" sid="724889588162215" type="Dragon">
+                                    <param id="0" name="Instance variable">Wait_Timer</param>
+                                    <param id="1" name="Value">3</param>
                                 </action>
                             </actions>
                             <sub-events>
@@ -127,7 +131,7 @@
                                 <action id="0" name="Play" sid="369853486543529" type="Audio">
                                     <param id="0" name="Audio file">dragon_walk_01</param>
                                     <param id="2" name="Loop">0</param>
-                                    <param id="3" name="Volume">-10</param>
+                                    <param id="3" name="Volume">-15</param>
                                     <param id="1" name="Tag (optional)">&quot;&quot;</param>
                                 </action>
                             </actions>
@@ -148,7 +152,7 @@
                                         <action id="0" name="Play" sid="259156463438202" type="Audio">
                                             <param id="0" name="Audio file">dragon_attack_prefire</param>
                                             <param id="2" name="Loop">0</param>
-                                            <param id="3" name="Volume">0</param>
+                                            <param id="3" name="Volume">-15</param>
                                             <param id="1" name="Tag (optional)">&quot;&quot;</param>
                                         </action>
                                     </actions>

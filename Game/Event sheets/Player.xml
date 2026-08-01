@@ -739,7 +739,7 @@
                         </condition>
                     </conditions>
                     <actions>
-                        <action id="-9" name="Destroy" sid="497397902778964" type="UI_Heart_Container" />
+                        <action id="-9" name="Destroy" sid="497397902778964" type="Player_Health_Container" />
                     </actions>
                     <sub-events>
                         <event-block sid="940600939099091">
@@ -750,15 +750,47 @@
                             </conditions>
                             <actions>
                                 <action id="-3" name="Create object" sid="125619114050830" type="System">
-                                    <param id="0" name="Object to create">UI_Heart_Container</param>
+                                    <param id="0" name="Object to create">Player_Health_Container</param>
                                     <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
                                     <param id="2" name="X">32 </param>
                                     <param id="3" name="Y">32</param>
                                 </action>
-                                <action id="-1" name="Set X" sid="878866456654462" type="UI_Heart_Container">
-                                    <param id="0" name="X">32 +UI_Heart_Container.Width * loopindex</param>
+                                <action id="-1" name="Set X" sid="878866456654462" type="Player_Health_Container">
+                                    <param id="0" name="X">32 +Player_Health_Container.Width * loopindex</param>
+                                </action>
+                                <action id="-10" name="Set value" sid="173569665056664" type="Player_Health_Container">
+                                    <param id="0" name="Instance variable">Health_ID</param>
+                                    <param id="1" name="Value">loopindex</param>
                                 </action>
                             </actions>
+                            <sub-events>
+                                <event-block sid="874143767013090">
+                                    <conditions>
+                                        <condition id="-8" name="Compare two values" sid="656712354841716" type="System">
+                                            <param id="0" name="First value">Player_Health_Container.Health_ID + 1</param>
+                                            <param id="1" name="Comparison">4</param>
+                                            <param id="2" name="Second value">Player.Current_Health</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="4" name="Set animation" sid="685820332330967" type="Player_Health_Container">
+                                            <param id="0" name="Animation">&quot;Empty&quot;</param>
+                                            <param id="1" name="From">1</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="811133690359985">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="356972450405538" type="System" />
+                                    </conditions>
+                                    <actions>
+                                        <action id="4" name="Set animation" sid="295774503048585" type="Player_Health_Container">
+                                            <param id="0" name="Animation">&quot;Full&quot;</param>
+                                            <param id="1" name="From">1</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
                         </event-block>
                     </sub-events>
                 </event-block>
@@ -773,14 +805,14 @@
                         <event-block sid="177402815531834">
                             <conditions>
                                 <condition id="-33" name="Pick by comparison" sid="694223417517933" type="System">
-                                    <param id="0" name="Object">UI_Heart_Container</param>
-                                    <param id="1" name="Expression">UI_Heart_Container.IID + 1</param>
+                                    <param id="0" name="Object">Player_Health_Container</param>
+                                    <param id="1" name="Expression">Player_Health_Container.Health_ID + 1</param>
                                     <param id="2" name="Comparison">4</param>
                                     <param id="3" name="Value">Player.Current_Health</param>
                                 </condition>
                             </conditions>
                             <actions>
-                                <action id="4" name="Set animation" sid="973829696419005" type="UI_Heart_Container">
+                                <action id="4" name="Set animation" sid="973829696419005" type="Player_Health_Container">
                                     <param id="0" name="Animation">&quot;Empty&quot;</param>
                                     <param id="1" name="From">1</param>
                                 </action>
@@ -789,14 +821,14 @@
                         <event-block sid="689518727560343">
                             <conditions>
                                 <condition id="-33" name="Pick by comparison" sid="584086534032555" type="System">
-                                    <param id="0" name="Object">UI_Heart_Container</param>
-                                    <param id="1" name="Expression">UI_Heart_Container.IID + 1</param>
+                                    <param id="0" name="Object">Player_Health_Container</param>
+                                    <param id="1" name="Expression">Player_Health_Container.Health_ID + 1</param>
                                     <param id="2" name="Comparison">2</param>
                                     <param id="3" name="Value">Player.Current_Health</param>
                                 </condition>
                             </conditions>
                             <actions>
-                                <action id="4" name="Set animation" sid="691363299350827" type="UI_Heart_Container">
+                                <action id="4" name="Set animation" sid="691363299350827" type="Player_Health_Container">
                                     <param id="0" name="Animation">&quot;Full&quot;</param>
                                     <param id="1" name="From">1</param>
                                 </action>

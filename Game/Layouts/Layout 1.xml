@@ -75,6 +75,8 @@
                     </properties>
                     <instance-variables>
                         <Glow_On_Hover>false</Glow_On_Hover>
+                        <Target_Layout></Target_Layout>
+                        <Use_Pixel_Font>true</Use_Pixel_Font>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="Fade">
@@ -91,6 +93,21 @@
                         <effect-instance type="GlowHorizontal">
                             <parameters>
                                 <intensity>1</intensity>
+                            </parameters>
+                        </effect-instance>
+                        <effect-instance type="Sharpen">
+                            <parameters>
+                                <intensity>1</intensity>
+                            </parameters>
+                        </effect-instance>
+                        <effect-instance type="Warp">
+                            <parameters>
+                                <x-amplitude>5</x-amplitude>
+                                <x-frequency>25</x-frequency>
+                                <x-speed>1</x-speed>
+                                <y-amplitude>5</y-amplitude>
+                                <y-frequency>25</y-frequency>
+                                <y-speed>1</y-speed>
                             </parameters>
                         </effect-instance>
                     </effect-instances>

@@ -545,7 +545,7 @@
                     <actions>
                         <action id="-10" name="Set value" sid="327818658166563" type="Player">
                             <param id="0" name="Instance variable">Current_Health</param>
-                            <param id="1" name="Value">min(Player.Max_Health, Player.Current_Health + 2)</param>
+                            <param id="1" name="Value">Player.Max_Health</param>
                         </action>
                         <action id="0" name="Call function" sid="794051198617928" type="Function">
                             <param id="0" name="Name">&quot;DrawPlayerHealthDisplay&quot;</param>

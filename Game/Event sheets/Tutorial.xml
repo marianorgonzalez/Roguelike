@@ -231,24 +231,24 @@
                     </conditions>
                     <actions>
                         <action id="-3" name="Create object" sid="693629510391827" type="System">
-                            <param id="0" name="Object to create">Health_Display</param>
+                            <param id="0" name="Object to create">Enemy_Health_Display</param>
                             <param id="1" name="Layer">&quot;UI_Dynamic&quot;</param>
                             <param id="2" name="X">Enemy.X - (16 * Enemy.Health) / 2 </param>
                             <param id="3" name="Y">Enemy.Y  - Enemy.Height</param>
                         </action>
-                        <action id="-7" name="Set size" sid="258591136727959" type="Health_Display">
+                        <action id="-7" name="Set size" sid="258591136727959" type="Enemy_Health_Display">
                             <param id="0" name="Width">16 * Enemy.Health</param>
                             <param id="1" name="Height">16</param>
                         </action>
-                        <action id="-10" name="Set value" sid="420440400761047" type="Health_Display">
+                        <action id="-10" name="Set value" sid="420440400761047" type="Enemy_Health_Display">
                             <param id="0" name="Instance variable">ParentEnemyUID</param>
                             <param id="1" name="Value">Enemy.UID</param>
                         </action>
-                        <action behavior="Pin" id="0" name="Pin to object" sid="807988194894479" type="Health_Display">
+                        <action behavior="Pin" id="0" name="Pin to object" sid="807988194894479" type="Enemy_Health_Display">
                             <param id="0" name="Pin to">Enemy</param>
                             <param id="1" name="Mode">1</param>
                         </action>
-                        <action id="-15" name="Set visible" sid="662600917669436" type="Health_Display">
+                        <action id="-15" name="Set visible" sid="662600917669436" type="Enemy_Health_Display">
                             <param id="0" name="Visibility">0</param>
                         </action>
                     </actions>

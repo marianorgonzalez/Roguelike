@@ -117,6 +117,129 @@
                         <opacity>1</opacity>
                     </world>
                 </instance>
+                <instance type="MainMenuBackground" uid="146">
+                    <properties>
+                        <initial-visibility>Visible</initial-visibility>
+                        <hotspot>Top-left</hotspot>
+                    </properties>
+                    <behavior-instances>
+                        <behavior-instance type="Bullet">
+                            <properties>
+                                <speed>20</speed>
+                                <acceleration>0</acceleration>
+                                <gravity>0</gravity>
+                                <bounce-off-solids>No</bounce-off-solids>
+                                <set-angle>No</set-angle>
+                                <initial-state>Enabled</initial-state>
+                            </properties>
+                        </behavior-instance>
+                    </behavior-instances>
+                    <effect-instances>
+                        <effect-instance type="Tint">
+                            <parameters>
+                                <blue>0</blue>
+                                <green>0.1</green>
+                                <red>0.6</red>
+                            </parameters>
+                        </effect-instance>
+                        <effect-instance type="Brightness">
+                            <parameters>
+                                <brightness>0.9</brightness>
+                            </parameters>
+                        </effect-instance>
+                        <effect-instance type="Vignette">
+                            <parameters>
+                                <end-radius>0.75</end-radius>
+                                <start-radius>0.1</start-radius>
+                            </parameters>
+                        </effect-instance>
+                        <effect-instance type="Bulge">
+                            <parameters>
+                                <radius>1</radius>
+                                <scale>0.25</scale>
+                            </parameters>
+                        </effect-instance>
+                    </effect-instances>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>-3</x>
+                        <y>0</y>
+                        <z>0</z>
+                        <width>860</width>
+                        <height>960</height>
+                        <depth>0</depth>
+                        <hotspotX>0</hotspotX>
+                        <hotspotY>0</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="Pixel_Font_Text" uid="147">
+                    <properties>
+                        <text>EMPEZAR SIN TUTORIAL</text>
+                        <initial-visibility>Visible</initial-visibility>
+                        <font>Arial,-16</font>
+                        <color>255,255,255</color>
+                        <horizontal-alignment>Center</horizontal-alignment>
+                        <vertical-alignment>Center</vertical-alignment>
+                        <hotspot>Center</hotspot>
+                        <wrapping>Word</wrapping>
+                        <line-height>0</line-height>
+                    </properties>
+                    <instance-variables>
+                        <Glow_On_Hover>true</Glow_On_Hover>
+                        <Target_Layout>Main Level</Target_Layout>
+                        <Use_Pixel_Font>true</Use_Pixel_Font>
+                    </instance-variables>
+                    <behavior-instances>
+                        <behavior-instance type="Fade">
+                            <properties>
+                                <active-at-start>No</active-at-start>
+                                <fade-in-time>0</fade-in-time>
+                                <wait-time>0</wait-time>
+                                <fade-out-time>1</fade-out-time>
+                                <destroy>After fade out</destroy>
+                            </properties>
+                        </behavior-instance>
+                    </behavior-instances>
+                    <effect-instances>
+                        <effect-instance type="GlowHorizontal">
+                            <parameters>
+                                <intensity>0</intensity>
+                            </parameters>
+                        </effect-instance>
+                        <effect-instance type="Sharpen">
+                            <parameters>
+                                <intensity>0</intensity>
+                            </parameters>
+                        </effect-instance>
+                        <effect-instance type="Warp">
+                            <parameters>
+                                <x-amplitude>0</x-amplitude>
+                                <x-frequency>0</x-frequency>
+                                <x-speed>0</x-speed>
+                                <y-amplitude>0</y-amplitude>
+                                <y-frequency>0</y-frequency>
+                                <y-speed>0</y-speed>
+                            </parameters>
+                        </effect-instance>
+                    </effect-instances>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>425</x>
+                        <y>233</y>
+                        <z>0</z>
+                        <width>350</width>
+                        <height>30</height>
+                        <depth>0</depth>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
             </instances>
             <effects />
         </layer>
@@ -174,9 +297,9 @@
             <instances>
                 <instance type="Pixel_Font_Text" uid="37">
                     <properties>
-                        <text>Dark Dive</text>
+                        <text>DARKNESS</text>
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Arial,-64,400,0</font>
+                        <font>Times New Roman,-64,400,0</font>
                         <color>255,255,255</color>
                         <horizontal-alignment>Center</horizontal-alignment>
                         <vertical-alignment>Center</vertical-alignment>
@@ -186,6 +309,8 @@
                     </properties>
                     <instance-variables>
                         <Glow_On_Hover>false</Glow_On_Hover>
+                        <Target_Layout></Target_Layout>
+                        <Use_Pixel_Font>false</Use_Pixel_Font>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="Fade">
@@ -204,12 +329,27 @@
                                 <intensity>0</intensity>
                             </parameters>
                         </effect-instance>
+                        <effect-instance type="Sharpen">
+                            <parameters>
+                                <intensity>1</intensity>
+                            </parameters>
+                        </effect-instance>
+                        <effect-instance type="Warp">
+                            <parameters>
+                                <x-amplitude>3</x-amplitude>
+                                <x-frequency>20</x-frequency>
+                                <x-speed>2</x-speed>
+                                <y-amplitude>0</y-amplitude>
+                                <y-frequency>20</y-frequency>
+                                <y-speed>0</y-speed>
+                            </parameters>
+                        </effect-instance>
                     </effect-instances>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>427.360961914</x>
-                        <y>57.181686401</y>
+                        <x>426</x>
+                        <y>101</y>
                         <z>0</z>
                         <width>850.907592773</width>
                         <height>89.999923706</height>
@@ -234,6 +374,8 @@
                     </properties>
                     <instance-variables>
                         <Glow_On_Hover>true</Glow_On_Hover>
+                        <Target_Layout>Tutorial</Target_Layout>
+                        <Use_Pixel_Font>true</Use_Pixel_Font>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="Fade">
@@ -252,11 +394,26 @@
                                 <intensity>0</intensity>
                             </parameters>
                         </effect-instance>
+                        <effect-instance type="Sharpen">
+                            <parameters>
+                                <intensity>0</intensity>
+                            </parameters>
+                        </effect-instance>
+                        <effect-instance type="Warp">
+                            <parameters>
+                                <x-amplitude>0</x-amplitude>
+                                <x-frequency>0</x-frequency>
+                                <x-speed>0</x-speed>
+                                <y-amplitude>0</y-amplitude>
+                                <y-frequency>0</y-frequency>
+                                <y-speed>0</y-speed>
+                            </parameters>
+                        </effect-instance>
                     </effect-instances>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>427.909881592</x>
+                        <x>425</x>
                         <y>192.363601685</y>
                         <z>0</z>
                         <width>128</width>
@@ -282,6 +439,8 @@
                     </properties>
                     <instance-variables>
                         <Glow_On_Hover>false</Glow_On_Hover>
+                        <Target_Layout></Target_Layout>
+                        <Use_Pixel_Font>true</Use_Pixel_Font>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="Fade">
@@ -298,6 +457,21 @@
                         <effect-instance type="GlowHorizontal">
                             <parameters>
                                 <intensity>0</intensity>
+                            </parameters>
+                        </effect-instance>
+                        <effect-instance type="Sharpen">
+                            <parameters>
+                                <intensity>0</intensity>
+                            </parameters>
+                        </effect-instance>
+                        <effect-instance type="Warp">
+                            <parameters>
+                                <x-amplitude>0</x-amplitude>
+                                <x-frequency>0</x-frequency>
+                                <x-speed>0</x-speed>
+                                <y-amplitude>0</y-amplitude>
+                                <y-frequency>0</y-frequency>
+                                <y-speed>0</y-speed>
                             </parameters>
                         </effect-instance>
                     </effect-instances>

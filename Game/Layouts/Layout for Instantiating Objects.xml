@@ -420,7 +420,7 @@
                         <opacity>1</opacity>
                     </world>
                 </instance>
-                <instance type="Health_Display" uid="31">
+                <instance type="Enemy_Health_Display" uid="31">
                     <properties>
                         <initial-visibility>Visible</initial-visibility>
                         <hotspot>Top-left</hotspot>
@@ -446,13 +446,16 @@
                         <opacity>1</opacity>
                     </world>
                 </instance>
-                <instance type="UI_Heart_Container" uid="32">
+                <instance type="Player_Health_Container" uid="32">
                     <properties>
                         <initial-visibility>Visible</initial-visibility>
                         <initial-animation>Default</initial-animation>
                         <initial-frame>0</initial-frame>
                         <collisions>Enabled</collisions>
                     </properties>
+                    <instance-variables>
+                        <Health_ID>0</Health_ID>
+                    </instance-variables>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
@@ -1790,8 +1793,8 @@
                     </properties>
                     <instance-variables>
                         <Pickup_Name>HealthPotion</Pickup_Name>
-                        <Pickup_Text>Restaura 2 de salud</Pickup_Text>
-                        <Price>5</Price>
+                        <Pickup_Text>Restaura toda tu salud</Pickup_Text>
+                        <Price>10</Price>
                         <Must_Be_Bought>false</Must_Be_Bought>
                     </instance-variables>
                     <behavior-instances>

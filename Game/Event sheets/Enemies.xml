@@ -274,7 +274,7 @@
                                 <condition id="-11" name="For Each" sid="126854518728888" type="System">
                                     <param id="0" name="Object">Enemy</param>
                                 </condition>
-                                <condition id="-7" name="Compare instance variable" sid="781568974950303" type="Health_Display">
+                                <condition id="-7" name="Compare instance variable" sid="781568974950303" type="Enemy_Health_Display">
                                     <param id="0" name="Instance variable">ParentEnemyUID</param>
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">Enemy.UID</param>
@@ -295,11 +295,11 @@
                                         </condition>
                                     </conditions>
                                     <actions>
-                                        <action id="-15" name="Set visible" sid="231703308716580" type="Health_Display">
+                                        <action id="-15" name="Set visible" sid="231703308716580" type="Enemy_Health_Display">
                                             <param id="0" name="Visibility">1</param>
                                         </action>
-                                        <action id="-5" name="Set width" sid="673699745300407" type="Health_Display">
-                                            <param id="0" name="Width">Enemy.Health * 16</param>
+                                        <action id="-5" name="Set width" sid="673699745300407" type="Enemy_Health_Display">
+                                            <param id="0" name="Width">max(Enemy.Health, 0) * 16</param>
                                         </action>
                                     </actions>
                                 </event-block>
@@ -308,7 +308,7 @@
                                         <condition id="-22" name="Else" sid="185405200937945" type="System" />
                                     </conditions>
                                     <actions>
-                                        <action id="-15" name="Set visible" sid="932931037320262" type="Health_Display">
+                                        <action id="-15" name="Set visible" sid="932931037320262" type="Enemy_Health_Display">
                                             <param id="0" name="Visibility">0</param>
                                         </action>
                                     </actions>
@@ -325,14 +325,14 @@
                     <sub-events>
                         <event-block sid="418480584132097">
                             <conditions>
-                                <condition id="-7" name="Compare instance variable" sid="500298608058779" type="Health_Display">
+                                <condition id="-7" name="Compare instance variable" sid="500298608058779" type="Enemy_Health_Display">
                                     <param id="0" name="Instance variable">ParentEnemyUID</param>
                                     <param id="1" name="Comparison">0</param>
                                     <param id="2" name="Value">Enemy.UID</param>
                                 </condition>
                             </conditions>
                             <actions>
-                                <action id="-9" name="Destroy" sid="291515779576382" type="Health_Display" />
+                                <action id="-9" name="Destroy" sid="291515779576382" type="Enemy_Health_Display" />
                             </actions>
                         </event-block>
                     </sub-events>

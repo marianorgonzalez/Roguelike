@@ -47,6 +47,9 @@
         <event-block sid="356870297467180">
             <conditions>
                 <condition id="-18" name="On created" sid="879067216720591" type="Pixel_Font_Text" />
+                <condition id="-8" name="Is boolean instance variable set" sid="352878748406977" type="Pixel_Font_Text">
+                    <param id="0" name="Instance variable">Use_Pixel_Font</param>
+                </condition>
             </conditions>
             <actions>
                 <action id="5" name="Set web font" sid="219471571815932" type="Pixel_Font_Text">

@@ -37,12 +37,17 @@
     </used-behaviors>
     <used-effects>
         <effect author="Scirra" id="blurhorizontal">Blur Horizontal</effect>
+        <effect author="Scirra" id="brightness">Brightness</effect>
+        <effect author="Brad Larson" id="bulge">Bulge</effect>
         <effect author="Anata" id="crt shader">CRT shader</effect>
         <effect author="Scirra" id="glowhorizontal">Glow Horizontal</effect>
         <effect author="Scirra" id="noise">Noise</effect>
         <effect author="R0J0hound" id="outline">Outline</effect>
         <effect author="Scirra" id="pixellate">Pixellate</effect>
+        <effect author="Brad Larson" id="sharpen">Sharpen</effect>
         <effect author="Scirra" id="tint">Tint</effect>
+        <effect author="Brad Larson" id="vignette">Vignette</effect>
+        <effect author="Scirra" id="warp">Warp</effect>
     </used-effects>
     <configurations>
         <configuration exporter-descname="HTML5" exporter-id="html5" name="HTML5" />
@@ -430,7 +435,7 @@
             </object-type>
         </object-folder>
         <object-folder name="UI">
-            <object-type name="Health_Display" sid="878617636630779">
+            <object-type name="Enemy_Health_Display" sid="878617636630779">
                 <plugin id="TiledBg" />
                 <instance-variables>
                     <instance-variable name="ParentEnemyUID" sid="494383148589871" type="number" />
@@ -446,6 +451,8 @@
                 <plugin id="Text" />
                 <instance-variables>
                     <instance-variable name="Glow_On_Hover" sid="447868404461794" type="boolean" />
+                    <instance-variable name="Target_Layout" sid="949910964913415" type="string" />
+                    <instance-variable name="Use_Pixel_Font" sid="803273081480399" type="boolean" />
                 </instance-variables>
                 <behaviors>
                     <behavior-type name="Fade" sid="465620574613924">
@@ -456,10 +463,19 @@
                     <effect-type name="GlowHorizontal">
                         <effect id="glowhorizontal" />
                     </effect-type>
+                    <effect-type name="Sharpen">
+                        <effect id="sharpen" />
+                    </effect-type>
+                    <effect-type name="Warp">
+                        <effect id="warp" />
+                    </effect-type>
                 </effects>
             </object-type>
-            <object-type name="UI_Heart_Container" sid="869860871963520">
+            <object-type name="Player_Health_Container" sid="869860871963520">
                 <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="Health_ID" sid="135848765956687" type="number" />
+                </instance-variables>
                 <animation-folder>
                     <animation framecount="1" loop="0" name="Full" pingpong="0" repeatcount="1" repeatto="0" sid="343526197462492" speed="5">
                         <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\RogueLike\Game\Textures\Health_Display.png">
@@ -967,6 +983,54 @@
                     </effect-type>
                 </effects>
             </object-type>
+            <object-type name="Coins1" sid="691588686067149">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="665884117006675" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="0" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Coins2" sid="679846060867462">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="541355121211493" speed="5">
+                        <frame duration="1" hotspotX="0.461538" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="0" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Coins3" sid="797459767683564">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="160113153683757" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.428571" original-source="C:\Users\Maria\Downloads\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="0" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
         </object-folder>
         <object-type name="Moneda" sid="685354592575505">
             <plugin id="Sprite" />
@@ -992,38 +1056,6 @@
             <animation-folder>
                 <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="364407576252726" speed="5">
                     <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Coins2" sid="679846060867462">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="541355121211493" speed="5">
-                    <frame duration="1" hotspotX="0.461538" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\32rogues\items.png">
-                        <collision-poly>
-                            <point x="0" y="0" />
-                            <point x="1" y="0" />
-                            <point x="1" y="0" />
-                            <point x="1" y="0" />
-                            <point x="0" y="1" />
-                        </collision-poly>
-                    </frame>
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Coins3" sid="797459767683564">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="160113153683757" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.428571" original-source="C:\Users\Maria\Downloads\32rogues\items.png">
-                        <collision-poly>
-                            <point x="0" y="0" />
-                            <point x="1" y="0" />
-                            <point x="1" y="0" />
-                            <point x="1" y="0" />
-                            <point x="0" y="1" />
-                        </collision-poly>
-                    </frame>
                 </animation>
             </animation-folder>
         </object-type>
@@ -1339,22 +1371,6 @@
                 </animation>
             </animation-folder>
         </object-type>
-        <object-type name="Coins1" sid="691588686067149">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="665884117006675" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\32rogues\items.png">
-                        <collision-poly>
-                            <point x="0" y="0" />
-                            <point x="1" y="0" />
-                            <point x="1" y="0" />
-                            <point x="1" y="0" />
-                            <point x="0" y="1" />
-                        </collision-poly>
-                    </frame>
-                </animation>
-            </animation-folder>
-        </object-type>
         <object-type global="1" name="PickedupItems" sid="952993771324474">
             <plugin id="Dictionary" />
         </object-type>
@@ -1622,6 +1638,29 @@
                 <instance-variable name="Assigned_Text" sid="945298802603141" type="number" />
             </instance-variables>
             <texture original-source="C:\Users\PC\Downloads\panel.png" />
+        </object-type>
+        <object-type name="MainMenuBackground" sid="910736063660841">
+            <plugin id="TiledBg" />
+            <behaviors>
+                <behavior-type name="Bullet" sid="739404373663846">
+                    <behavior id="Bullet" />
+                </behavior-type>
+            </behaviors>
+            <effects>
+                <effect-type name="Tint">
+                    <effect id="tint" />
+                </effect-type>
+                <effect-type name="Brightness">
+                    <effect id="brightness" />
+                </effect-type>
+                <effect-type name="Vignette">
+                    <effect id="vignette" />
+                </effect-type>
+                <effect-type name="Bulge">
+                    <effect id="bulge" />
+                </effect-type>
+            </effects>
+            <texture original-source="C:\Users\PC\Downloads\32rogues\tiles.png" />
         </object-type>
     </object-folder>
     <families>
