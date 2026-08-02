@@ -280,8 +280,8 @@
                         <action id="-3" name="Create object" sid="211546418247102" type="System">
                             <param id="0" name="Object to create">Enemy_Health_Display</param>
                             <param id="1" name="Layer">&quot;UI_Dynamic&quot;</param>
-                            <param id="2" name="X">Enemy.X - (16 * Enemy.Health) / 2 </param>
-                            <param id="3" name="Y">Enemy.Y  - Enemy.Height</param>
+                            <param id="2" name="X">Enemy.X</param>
+                            <param id="3" name="Y">Enemy.Y  - Enemy.Height / 4* 3</param>
                         </action>
                         <action id="-7" name="Set size" sid="770944869684695" type="Enemy_Health_Display">
                             <param id="0" name="Width">16 * Enemy.Health</param>

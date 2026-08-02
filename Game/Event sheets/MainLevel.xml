@@ -16,14 +16,14 @@
                 <action id="-21" name="Reset global variables" sid="651493812320325" type="System" />
                 <action id="3" name="Clear" sid="477905598826871" type="PickedupItems" />
                 <action id="0" name="Play" sid="710840301150826" type="Audio">
-                    <param id="0" name="Audio file">main_level</param>
+                    <param id="0" name="Audio file">first_zone</param>
                     <param id="2" name="Loop">1</param>
                     <param id="3" name="Volume">0</param>
                     <param id="1" name="Tag (optional)">&quot;BGM&quot;</param>
                 </action>
                 <action id="0" name="Call function" sid="420244230014079" type="Function">
                     <param id="0" name="Name">&quot;FadeInAudio&quot;</param>
-                    <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}5</param>
+                    <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}3</param>
                 </action>
                 <action id="-3" name="Create object" sid="674919429362384" type="System">
                     <param id="0" name="Object to create">Floor_Transition</param>
@@ -125,7 +125,7 @@
                 <action id="0" name="Play" sid="140557273153429" type="Audio">
                     <param id="0" name="Audio file">going-down-stair</param>
                     <param id="2" name="Loop">0</param>
-                    <param id="3" name="Volume">-5</param>
+                    <param id="3" name="Volume">-10</param>
                     <param id="1" name="Tag (optional)">&quot;&quot;</param>
                 </action>
                 <action id="0" name="Call function" sid="109508739559063" type="Function">
@@ -150,7 +150,7 @@
                         <condition id="-14" name="Compare variable" sid="167790642724613" type="System">
                             <param id="0" name="Variable">Current_Floor</param>
                             <param id="1" name="Comparison">5</param>
-                            <param id="2" name="Value">7</param>
+                            <param id="2" name="Value">FINAL_ZONE_THRESHOLD</param>
                         </condition>
                     </conditions>
                     <actions>
@@ -170,43 +170,106 @@
                     <conditions>
                         <condition id="-22" name="Else" sid="680442418601561" type="System" />
                     </conditions>
-                    <actions>
-                        <action id="0" name="Call function" sid="250799688563921" type="Function">
-                            <param id="0" name="Name">&quot;GenerateLevel&quot;</param>
-                            <param id="1" name="Parameter {n}"></param>
-                        </action>
-                        <action id="-41" name="Wait for signal" sid="994878002799135" type="System">
-                            <param id="0" name="Tag">&quot;LevelFinishedGenerating&quot;</param>
-                        </action>
-                        <action id="0" name="Call function" sid="918545567613076" type="Function">
-                            <param id="0" name="Name">&quot;DrawFullUI&quot;</param>
-                            <param id="1" name="Parameter {n}"></param>
-                        </action>
-                        <action id="-16" name="Set opacity" sid="178972912779512" type="Player_Visuals">
-                            <param id="0" name="Opacity">100</param>
-                        </action>
-                        <action id="11" name="Set collisions enabled" sid="692815787985432" type="Level_End">
-                            <param id="0" name="Collisions">1</param>
-                        </action>
-                        <action id="11" name="Set collisions enabled" sid="715236045270337" type="Player">
-                            <param id="0" name="Collisions">1</param>
-                        </action>
-                        <action id="0" name="Call function" sid="846164409518066" type="Function">
-                            <param id="0" name="Name">&quot;BlackScreenDetransition&quot;</param>
-                            <param id="1" name="Parameter {n}"></param>
-                        </action>
-                        <action id="-41" name="Wait for signal" sid="903360285402522" type="System">
-                            <param id="0" name="Tag">&quot;DetransitionFinished&quot;</param>
-                        </action>
-                        <action id="-12" name="Set group active" sid="134006556005275" type="System">
-                            <param id="0" name="Group name">&quot;Player_Movement&quot;</param>
-                            <param id="1" name="State">1</param>
-                        </action>
-                        <action id="-9" name="Set value" sid="296861835922616" type="System">
-                            <param id="0" name="Variable">Play_Enemy_Death_Sound</param>
-                            <param id="1" name="Value">1</param>
-                        </action>
-                    </actions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="472611375442683">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="616740757916067" type="System">
+                                    <param id="0" name="Variable">Current_Floor</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">THIRD_ZONE_FLOOR_THRESHOLD</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="156088894056726" type="Function">
+                                    <param id="0" name="Name">&quot;FadeOutAudio&quot;</param>
+                                    <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}1</param>
+                                </action>
+                                <action id="-16" name="Wait" sid="450759179849117" type="System">
+                                    <param id="0" name="Seconds">1.0</param>
+                                </action>
+                                <action id="0" name="Play" sid="125388060848559" type="Audio">
+                                    <param id="0" name="Audio file">third_zone</param>
+                                    <param id="2" name="Loop">1</param>
+                                    <param id="3" name="Volume">-15</param>
+                                    <param id="1" name="Tag (optional)">&quot;BGM&quot;</param>
+                                </action>
+                                <action id="0" name="Call function" sid="382675529250716" type="Function">
+                                    <param id="0" name="Name">&quot;FadeInAudio&quot;</param>
+                                    <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}3</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="857232095124767">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="622314873823489" type="System" />
+                                <condition id="-14" name="Compare variable" sid="875169882795156" type="System">
+                                    <param id="0" name="Variable">Current_Floor</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">SECOND_ZONE_FLOOR_THRESHOLD</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="468245673161010" type="Function">
+                                    <param id="0" name="Name">&quot;FadeOutAudio&quot;</param>
+                                    <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}1</param>
+                                </action>
+                                <action id="-16" name="Wait" sid="337759640206959" type="System">
+                                    <param id="0" name="Seconds">1.0</param>
+                                </action>
+                                <action id="0" name="Play" sid="664440264094373" type="Audio">
+                                    <param id="0" name="Audio file">second_zone</param>
+                                    <param id="2" name="Loop">1</param>
+                                    <param id="3" name="Volume">-15</param>
+                                    <param id="1" name="Tag (optional)">&quot;BGM&quot;</param>
+                                </action>
+                                <action id="0" name="Call function" sid="464952961079865" type="Function">
+                                    <param id="0" name="Name">&quot;FadeInAudio&quot;</param>
+                                    <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}3</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="668495930056219">
+                            <conditions />
+                            <actions>
+                                <action id="0" name="Call function" sid="240236930695966" type="Function">
+                                    <param id="0" name="Name">&quot;GenerateLevel&quot;</param>
+                                    <param id="1" name="Parameter {n}"></param>
+                                </action>
+                                <action id="-41" name="Wait for signal" sid="601574214459522" type="System">
+                                    <param id="0" name="Tag">&quot;LevelFinishedGenerating&quot;</param>
+                                </action>
+                                <action id="0" name="Call function" sid="662946216654914" type="Function">
+                                    <param id="0" name="Name">&quot;DrawFullUI&quot;</param>
+                                    <param id="1" name="Parameter {n}"></param>
+                                </action>
+                                <action id="-16" name="Set opacity" sid="882963536128717" type="Player_Visuals">
+                                    <param id="0" name="Opacity">100</param>
+                                </action>
+                                <action id="11" name="Set collisions enabled" sid="156284964468360" type="Level_End">
+                                    <param id="0" name="Collisions">1</param>
+                                </action>
+                                <action id="11" name="Set collisions enabled" sid="981413316580934" type="Player">
+                                    <param id="0" name="Collisions">1</param>
+                                </action>
+                                <action id="0" name="Call function" sid="622072278837432" type="Function">
+                                    <param id="0" name="Name">&quot;BlackScreenDetransition&quot;</param>
+                                    <param id="1" name="Parameter {n}"></param>
+                                </action>
+                                <action id="-41" name="Wait for signal" sid="607675867779972" type="System">
+                                    <param id="0" name="Tag">&quot;DetransitionFinished&quot;</param>
+                                </action>
+                                <action id="-12" name="Set group active" sid="696670071403652" type="System">
+                                    <param id="0" name="Group name">&quot;Player_Movement&quot;</param>
+                                    <param id="1" name="State">1</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="557419530006355" type="System">
+                                    <param id="0" name="Variable">Play_Enemy_Death_Sound</param>
+                                    <param id="1" name="Value">1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
                 </event-block>
             </sub-events>
         </event-block>
@@ -237,78 +300,6 @@
                 <action id="0" name="Call function" sid="844141480097409" type="Function">
                     <param id="0" name="Name">&quot;DrawCoinsUI&quot;</param>
                     <param id="1" name="Parameter {n}"></param>
-                </action>
-            </actions>
-        </event-block>
-        <event-block sid="911961369972280">
-            <conditions>
-                <condition id="0" name="On function" sid="724091533793955" type="Function">
-                    <param id="0" name="Name">&quot;OnPlayerDeath&quot;</param>
-                </condition>
-            </conditions>
-            <actions>
-                <action id="0" name="Call function" sid="721757478251333" type="Function">
-                    <param id="0" name="Name">&quot;FadeOutAudio&quot;</param>
-                    <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}1</param>
-                </action>
-                <action id="-16" name="Wait" sid="804262188487045" type="System">
-                    <param id="0" name="Seconds">1.0</param>
-                </action>
-                <action id="-3" name="Create object" sid="328743365482229" type="System">
-                    <param id="0" name="Object to create">Button</param>
-                    <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
-                    <param id="2" name="X">ViewportRight(&quot;UI_Fixed_To_Screen&quot;)/2</param>
-                    <param id="3" name="Y">ViewportBottom(&quot;UI_Fixed_To_Screen&quot;) - 150</param>
-                </action>
-                <action id="-10" name="Set value" sid="740093433874449" type="Button">
-                    <param id="0" name="Instance variable">Button_Name</param>
-                    <param id="1" name="Value">&quot;Go_To_Main_Menu&quot;</param>
-                </action>
-                <action id="-7" name="Set size" sid="831225059105964" type="Button">
-                    <param id="0" name="Width">400</param>
-                    <param id="1" name="Height">50</param>
-                </action>
-                <action id="-3" name="Create object" sid="209457546484889" type="System">
-                    <param id="0" name="Object to create">Pixel_Font_Text</param>
-                    <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
-                    <param id="2" name="X">ViewportRight(&quot;UI_Fixed_To_Screen&quot;)/2</param>
-                    <param id="3" name="Y">ViewportBottom(&quot;UI_Fixed_To_Screen&quot;) - 150</param>
-                </action>
-                <action id="0" name="Set text" sid="701256424768921" type="Pixel_Font_Text">
-                    <param id="0" name="Text">&quot;Volver al Menu Principal&quot;</param>
-                </action>
-                <action id="-7" name="Set size" sid="337034873141346" type="Pixel_Font_Text">
-                    <param id="0" name="Width">400</param>
-                    <param id="1" name="Height">50</param>
-                </action>
-                <action id="3" name="Set font size" sid="887860766695512" type="Pixel_Font_Text">
-                    <param id="0" name="Size (pt)">12</param>
-                </action>
-                <action id="-10" name="Set value" sid="992837775265163" type="Pixel_Font_Text">
-                    <param id="0" name="Instance variable">Target_Layout</param>
-                    <param id="1" name="Value">&quot;Main Menu&quot;</param>
-                </action>
-                <action id="-3" name="Create object" sid="470358959338060" type="System">
-                    <param id="0" name="Object to create">Pixel_Font_Text</param>
-                    <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
-                    <param id="2" name="X">ViewportRight(&quot;UI_Fixed_To_Screen&quot;)/2</param>
-                    <param id="3" name="Y">ViewportTop(&quot;UI_Fixed_To_Screen&quot;) + 150</param>
-                </action>
-                <action id="0" name="Set text" sid="437151336087063" type="Pixel_Font_Text">
-                    <param id="0" name="Text">&quot;Has Muerto&quot;</param>
-                </action>
-                <action id="-7" name="Set size" sid="374822839082671" type="Pixel_Font_Text">
-                    <param id="0" name="Width">400</param>
-                    <param id="1" name="Height">50</param>
-                </action>
-                <action id="3" name="Set font size" sid="172698182544857" type="Pixel_Font_Text">
-                    <param id="0" name="Size (pt)">12</param>
-                </action>
-                <action id="0" name="Set cursor style" sid="219032564223572" type="Mouse">
-                    <param id="0" name="Cursor style">0</param>
-                </action>
-                <action id="1" name="Set cursor from sprite" sid="131147323238429" type="Mouse">
-                    <param id="0" name="Sprite">Cursor_Default</param>
                 </action>
             </actions>
         </event-block>

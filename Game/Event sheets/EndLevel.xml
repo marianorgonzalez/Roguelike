@@ -36,10 +36,6 @@
                     <param id="0" name="Width">WindowWidth * 2</param>
                     <param id="1" name="Height">WindowHeight</param>
                 </action>
-                <action id="5" name="Set web font" sid="490607521219179" type="Pixel_Font_Text">
-                    <param id="0" name="Family name">&quot;dungeon_moderegular&quot;</param>
-                    <param id="1" name="CSS URL">&quot;stylesheet.css&quot;</param>
-                </action>
             </actions>
             <sub-events>
                 <event-block sid="930919770187626">
@@ -60,12 +56,12 @@
                                 <action id="0" name="Play" sid="809309270812569" type="Audio">
                                     <param id="0" name="Audio file">final_zone</param>
                                     <param id="2" name="Loop">1</param>
-                                    <param id="3" name="Volume">-10</param>
-                                    <param id="1" name="Tag (optional)">&quot;Final_Zone_BGM&quot;</param>
+                                    <param id="3" name="Volume">-15</param>
+                                    <param id="1" name="Tag (optional)">&quot;BGM&quot;</param>
                                 </action>
                                 <action id="0" name="Call function" sid="365063959420639" type="Function">
                                     <param id="0" name="Name">&quot;FadeInAudio&quot;</param>
-                                    <param id="1" name="Parameter {n}">&quot;Final_Zone_BGM&quot;{###}2</param>
+                                    <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}2</param>
                                 </action>
                                 <action id="-3" name="Create object" sid="399774452449439" type="System">
                                     <param id="0" name="Object to create">Player</param>
@@ -151,7 +147,7 @@
             <actions>
                 <action id="0" name="Call function" sid="884996285997610" type="Function">
                     <param id="0" name="Name">&quot;FadeOutAudio&quot;</param>
-                    <param id="1" name="Parameter {n}">&quot;Final_Zone_BGM&quot;{###}1</param>
+                    <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}1</param>
                 </action>
             </actions>
         </event-block>
@@ -167,7 +163,7 @@
                     <param id="0" name="Audio file">victory</param>
                     <param id="2" name="Loop">1</param>
                     <param id="3" name="Volume">-10</param>
-                    <param id="1" name="Tag (optional)">&quot;Final_Zone_BGM&quot;</param>
+                    <param id="1" name="Tag (optional)">&quot;BGM&quot;</param>
                 </action>
                 <action id="-12" name="Set group active" sid="676345132611915" type="System">
                     <param id="0" name="Group name">&quot;Player_Movement&quot;</param>
@@ -212,96 +208,27 @@
                     <param id="2" name="X">ViewportRight(&quot;UI_Fixed_To_Screen&quot;)/2</param>
                     <param id="3" name="Y">ViewportBottom(&quot;UI_Fixed_To_Screen&quot;) - 150</param>
                 </action>
-                <action id="0" name="Set text" sid="295300541144704" type="Pixel_Font_Text">
+                <action id="0" name="Set text" sid="990338840356403" type="Pixel_Font_Text">
                     <param id="0" name="Text">&quot;Volver al Menu Principal&quot;</param>
                 </action>
-                <action id="-10" name="Set value" sid="957370932886734" type="Pixel_Font_Text">
-                    <param id="0" name="Instance variable">Target_Layout</param>
-                    <param id="1" name="Value">&quot;Main Menu&quot;</param>
-                </action>
-                <action id="-7" name="Set size" sid="622937520772963" type="Pixel_Font_Text">
+                <action id="-7" name="Set size" sid="923282010489517" type="Pixel_Font_Text">
                     <param id="0" name="Width">400</param>
                     <param id="1" name="Height">50</param>
                 </action>
-                <action id="3" name="Set font size" sid="913838427391200" type="Pixel_Font_Text">
-                    <param id="0" name="Size (pt)">12</param>
+                <action id="3" name="Set font size" sid="547056067434655" type="Pixel_Font_Text">
+                    <param id="0" name="Size (pt)">18</param>
+                </action>
+                <action id="-10" name="Set value" sid="737523046825396" type="Pixel_Font_Text">
+                    <param id="0" name="Instance variable">Target_Layout</param>
+                    <param id="1" name="Value">&quot;Main Menu&quot;</param>
+                </action>
+                <action id="-2" name="Set Y" sid="569710370323615" type="Pixel_Font_Text">
+                    <param id="0" name="Y">Pixel_Font_Text.Y + 3</param>
                 </action>
                 <action id="0" name="Set cursor style" sid="329426760571615" type="Mouse">
                     <param id="0" name="Cursor style">0</param>
                 </action>
                 <action id="1" name="Set cursor from sprite" sid="672276033453716" type="Mouse">
-                    <param id="0" name="Sprite">Cursor_Default</param>
-                </action>
-            </actions>
-        </event-block>
-        <event-block sid="796808008249226">
-            <conditions>
-                <condition id="0" name="On function" sid="355972380217105" type="Function">
-                    <param id="0" name="Name">&quot;OnPlayerDeath&quot;</param>
-                </condition>
-            </conditions>
-            <actions>
-                <action id="0" name="Call function" sid="297092353915283" type="Function">
-                    <param id="0" name="Name">&quot;FadeOutAudio&quot;</param>
-                    <param id="1" name="Parameter {n}">&quot;Final_Zone_BGM&quot;{###}1</param>
-                </action>
-                <action id="-16" name="Wait" sid="479356174550469" type="System">
-                    <param id="0" name="Seconds">1.0</param>
-                </action>
-                <action id="-3" name="Create object" sid="342375736858707" type="System">
-                    <param id="0" name="Object to create">Button</param>
-                    <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
-                    <param id="2" name="X">ViewportRight(&quot;UI_Fixed_To_Screen&quot;)/2</param>
-                    <param id="3" name="Y">ViewportBottom(&quot;UI_Fixed_To_Screen&quot;) - 150</param>
-                </action>
-                <action id="-10" name="Set value" sid="788335625974494" type="Button">
-                    <param id="0" name="Instance variable">Button_Name</param>
-                    <param id="1" name="Value">&quot;Go_To_Main_Menu&quot;</param>
-                </action>
-                <action id="-7" name="Set size" sid="971893942441205" type="Button">
-                    <param id="0" name="Width">400</param>
-                    <param id="1" name="Height">50</param>
-                </action>
-                <action id="-3" name="Create object" sid="424461020488734" type="System">
-                    <param id="0" name="Object to create">Pixel_Font_Text</param>
-                    <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
-                    <param id="2" name="X">ViewportRight(&quot;UI_Fixed_To_Screen&quot;)/2</param>
-                    <param id="3" name="Y">ViewportBottom(&quot;UI_Fixed_To_Screen&quot;) - 150</param>
-                </action>
-                <action id="0" name="Set text" sid="708332980392431" type="Pixel_Font_Text">
-                    <param id="0" name="Text">&quot;Volver al Menu Principal&quot;</param>
-                </action>
-                <action id="-7" name="Set size" sid="172161184476085" type="Pixel_Font_Text">
-                    <param id="0" name="Width">400</param>
-                    <param id="1" name="Height">50</param>
-                </action>
-                <action id="3" name="Set font size" sid="672439467873183" type="Pixel_Font_Text">
-                    <param id="0" name="Size (pt)">12</param>
-                </action>
-                <action id="-10" name="Set value" sid="868533540477850" type="Pixel_Font_Text">
-                    <param id="0" name="Instance variable">Target_Layout</param>
-                    <param id="1" name="Value">&quot;Main Menu&quot;</param>
-                </action>
-                <action id="-3" name="Create object" sid="609615418252870" type="System">
-                    <param id="0" name="Object to create">Pixel_Font_Text</param>
-                    <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
-                    <param id="2" name="X">ViewportRight(&quot;UI_Fixed_To_Screen&quot;)/2</param>
-                    <param id="3" name="Y">ViewportTop(&quot;UI_Fixed_To_Screen&quot;) + 150</param>
-                </action>
-                <action id="0" name="Set text" sid="795976196496683" type="Pixel_Font_Text">
-                    <param id="0" name="Text">&quot;Has Muerto&quot;</param>
-                </action>
-                <action id="-7" name="Set size" sid="950719171302245" type="Pixel_Font_Text">
-                    <param id="0" name="Width">400</param>
-                    <param id="1" name="Height">50</param>
-                </action>
-                <action id="3" name="Set font size" sid="171133551481183" type="Pixel_Font_Text">
-                    <param id="0" name="Size (pt)">12</param>
-                </action>
-                <action id="0" name="Set cursor style" sid="432825193609497" type="Mouse">
-                    <param id="0" name="Cursor style">0</param>
-                </action>
-                <action id="1" name="Set cursor from sprite" sid="837123801426509" type="Mouse">
                     <param id="0" name="Sprite">Cursor_Default</param>
                 </action>
             </actions>
@@ -412,7 +339,7 @@
                 <action id="-9" name="Destroy" sid="610812659749057" type="Fake_Door2" />
                 <action id="0" name="Call function" sid="231275634260348" type="Function">
                     <param id="0" name="Name">&quot;FadeOutAudio&quot;</param>
-                    <param id="1" name="Parameter {n}">&quot;Final_Zone_BGM&quot;{###}2</param>
+                    <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}2</param>
                 </action>
             </actions>
             <sub-events>

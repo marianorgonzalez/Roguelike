@@ -44,20 +44,6 @@
                 </action>
             </actions>
         </event-block>
-        <event-block sid="356870297467180">
-            <conditions>
-                <condition id="-18" name="On created" sid="879067216720591" type="Pixel_Font_Text" />
-                <condition id="-8" name="Is boolean instance variable set" sid="352878748406977" type="Pixel_Font_Text">
-                    <param id="0" name="Instance variable">Use_Pixel_Font</param>
-                </condition>
-            </conditions>
-            <actions>
-                <action id="5" name="Set web font" sid="219471571815932" type="Pixel_Font_Text">
-                    <param id="0" name="Family name">&quot;dungeon_moderegular&quot;</param>
-                    <param id="1" name="CSS URL">&quot;stylesheet.css&quot;</param>
-                </action>
-            </actions>
-        </event-block>
         <event-block sid="253096615339134">
             <conditions>
                 <condition id="0" name="On function" sid="760374124575936" type="Function">
@@ -160,16 +146,86 @@
                 </event-block>
             </sub-events>
         </event-block>
-        <event-block sid="581406870090102">
-            <conditions>
-                <condition id="-18" name="On created" sid="703320597728299" type="Victory_Text" />
-            </conditions>
-            <actions>
-                <action id="5" name="Set web font" sid="856218576946266" type="Pixel_Font_Text">
-                    <param id="0" name="Family name">&quot;dungeon_moderegular&quot;</param>
-                    <param id="1" name="CSS URL">&quot;stylesheet.css&quot;</param>
-                </action>
-            </actions>
-        </event-block>
+        <event-group description="" sid="735245124770488" title="Fonts">
+            <sub-events>
+                <variable constant="1" name="PATH_FUENTE_ABADDON" sid="506981701869559" static="1" type="text">abaddon.css</variable>
+                <variable constant="1" name="PATH_FUENTE_DUNGEON_MODE" sid="215729744563218" static="1" type="text">dungeon-mode.css</variable>
+                <variable constant="1" name="NOMBRE_FUENTE_DUNGEON_MODE" sid="501357855206834" static="1" type="text">dungeon_moderegular</variable>
+                <variable constant="1" name="NOMBRE_FUENTE_ABADDON" sid="741499849048491" static="1" type="text">abaddon_boldregular</variable>
+                <event-block sid="356870297467180">
+                    <conditions>
+                        <condition id="-18" name="On created" sid="879067216720591" type="Pixel_Font_Text" />
+                        <condition id="-8" name="Is boolean instance variable set" sid="352878748406977" type="Pixel_Font_Text">
+                            <param id="0" name="Instance variable">Use_Pixel_Font</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="669269724066368">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="328130620164355" type="System">
+                                    <param id="0" name="First value">LayoutName</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Second value">&quot;Main Menu&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="5" name="Set web font" sid="718872582070826" type="Pixel_Font_Text">
+                                    <param id="0" name="Family name">NOMBRE_FUENTE_DUNGEON_MODE</param>
+                                    <param id="1" name="CSS URL">PATH_FUENTE_DUNGEON_MODE</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="698417227999457">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="144290532285862" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="5" name="Set web font" sid="571307418741719" type="Pixel_Font_Text">
+                                    <param id="0" name="Family name">NOMBRE_FUENTE_ABADDON</param>
+                                    <param id="1" name="CSS URL">PATH_FUENTE_ABADDON</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block any="1" sid="806788168001958">
+                    <conditions>
+                        <condition id="-18" name="On created" sid="637881974201856" type="Coin_Counter" />
+                    </conditions>
+                    <actions>
+                        <action id="5" name="Set web font" sid="184796661799314" type="Coin_Counter">
+                            <param id="0" name="Family name">NOMBRE_FUENTE_DUNGEON_MODE</param>
+                            <param id="1" name="CSS URL">PATH_FUENTE_DUNGEON_MODE</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="297166894470578">
+                    <conditions>
+                        <condition id="-18" name="On created" sid="226871741919529" type="Tutorial_Message" />
+                    </conditions>
+                    <actions>
+                        <action id="-15" name="Set visible" sid="918122080898673" type="Tutorial_Message">
+                            <param id="0" name="Visibility">0</param>
+                        </action>
+                        <action id="5" name="Set web font" sid="843614515221149" type="Tutorial_Message">
+                            <param id="0" name="Family name">NOMBRE_FUENTE_ABADDON</param>
+                            <param id="1" name="CSS URL">PATH_FUENTE_ABADDON</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="363676077756050">
+                    <conditions>
+                        <condition id="-18" name="On created" sid="552993989310912" type="ShieldCooldownText" />
+                    </conditions>
+                    <actions>
+                        <action id="5" name="Set web font" sid="854210380859689" type="ShieldCooldownText">
+                            <param id="0" name="Family name">NOMBRE_FUENTE_DUNGEON_MODE</param>
+                            <param id="1" name="CSS URL">PATH_FUENTE_DUNGEON_MODE</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-group>
     </events>
 </c2eventsheet>

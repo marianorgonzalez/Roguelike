@@ -82,7 +82,7 @@
                         <opacity>1</opacity>
                     </world>
                     <tilemap-data>
-                        <width>53</width>
+                        <width>40</width>
                         <height>40</height>
                         <max-width>53</max-width>
                         <max-height>40</max-height>
@@ -225,7 +225,7 @@
                         <opacity>1</opacity>
                     </world>
                     <tilemap-data>
-                        <width>53</width>
+                        <width>40</width>
                         <height>40</height>
                         <max-width>53</max-width>
                         <max-height>40</max-height>
@@ -289,10 +289,10 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>336.68939209</x>
+                        <x>356.965698242</x>
                         <y>114.274215698</y>
                         <z>0</z>
-                        <width>16.235198975</width>
+                        <width>56.787811279</width>
                         <height>116.451568604</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
@@ -792,10 +792,10 @@
                         <right-margin>16</right-margin>
                         <top-margin>16</top-margin>
                         <bottom-margin>16</bottom-margin>
-                        <edges>Stretch</edges>
-                        <fill>Stretch</fill>
+                        <edges>Tile</edges>
+                        <fill>Tile</fill>
                         <initial-visibility>Invisible</initial-visibility>
-                        <hotspot>Top-left</hotspot>
+                        <hotspot>Center</hotspot>
                         <seams>Overlap</seams>
                     </properties>
                     <instance-variables>
@@ -804,14 +804,14 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>14.486175537</x>
-                        <y>194.980804443</y>
+                        <x>126</x>
+                        <y>220</y>
                         <z>0</z>
-                        <width>214.768692017</width>
-                        <height>44.977127075</height>
+                        <width>205</width>
+                        <height>52</height>
                         <depth>0</depth>
-                        <hotspotX>0</hotspotX>
-                        <hotspotY>0</hotspotY>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
                         <opacity>1</opacity>
                     </world>
                 </instance>
@@ -821,10 +821,10 @@
                         <right-margin>16</right-margin>
                         <top-margin>16</top-margin>
                         <bottom-margin>16</bottom-margin>
-                        <edges>Stretch</edges>
-                        <fill>Stretch</fill>
+                        <edges>Tile</edges>
+                        <fill>Tile</fill>
                         <initial-visibility>Invisible</initial-visibility>
-                        <hotspot>Top-left</hotspot>
+                        <hotspot>Center</hotspot>
                         <seams>Overlap</seams>
                     </properties>
                     <instance-variables>
@@ -833,14 +833,14 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>396.13470459</x>
-                        <y>193.64012146</y>
+                        <x>542.859191895</x>
+                        <y>224.585693359</y>
                         <z>0</z>
                         <width>306.639465332</width>
-                        <height>44.977493286</height>
+                        <height>52.162445068</height>
                         <depth>0</depth>
-                        <hotspotX>0</hotspotX>
-                        <hotspotY>0</hotspotY>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
                         <opacity>1</opacity>
                     </world>
                 </instance>
@@ -850,10 +850,10 @@
                         <right-margin>16</right-margin>
                         <top-margin>16</top-margin>
                         <bottom-margin>16</bottom-margin>
-                        <edges>Stretch</edges>
-                        <fill>Stretch</fill>
+                        <edges>Tile</edges>
+                        <fill>Tile</fill>
                         <initial-visibility>Invisible</initial-visibility>
-                        <hotspot>Top-left</hotspot>
+                        <hotspot>Center</hotspot>
                         <seams>Overlap</seams>
                     </properties>
                     <instance-variables>
@@ -862,14 +862,14 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>997.403320313</x>
-                        <y>44.808586121</y>
+                        <x>1101.21472168</x>
+                        <y>85.840820313</y>
                         <z>0</z>
-                        <width>200.91027832</width>
+                        <width>204.828735352</width>
                         <height>55.406944275</height>
                         <depth>0</depth>
-                        <hotspotX>0</hotspotX>
-                        <hotspotY>0</hotspotY>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
                         <opacity>1</opacity>
                     </world>
                 </instance>
@@ -879,10 +879,10 @@
                         <right-margin>16</right-margin>
                         <top-margin>16</top-margin>
                         <bottom-margin>16</bottom-margin>
-                        <edges>Stretch</edges>
-                        <fill>Stretch</fill>
+                        <edges>Tile</edges>
+                        <fill>Tile</fill>
                         <initial-visibility>Invisible</initial-visibility>
-                        <hotspot>Top-left</hotspot>
+                        <hotspot>Center</hotspot>
                         <seams>Overlap</seams>
                     </properties>
                     <instance-variables>
@@ -891,14 +891,14 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>997.034667969</x>
-                        <y>256.078521729</y>
+                        <x>1099.598754883</x>
+                        <y>278.488952637</y>
                         <z>0</z>
                         <width>198.950195313</width>
-                        <height>41.210525513</height>
+                        <height>51.66053772</height>
                         <depth>0</depth>
-                        <hotspotX>0</hotspotX>
-                        <hotspotY>0</hotspotY>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
                         <opacity>1</opacity>
                     </world>
                 </instance>
@@ -908,10 +908,10 @@
                         <right-margin>16</right-margin>
                         <top-margin>16</top-margin>
                         <bottom-margin>16</bottom-margin>
-                        <edges>Stretch</edges>
-                        <fill>Stretch</fill>
+                        <edges>Tile</edges>
+                        <fill>Tile</fill>
                         <initial-visibility>Invisible</initial-visibility>
-                        <hotspot>Top-left</hotspot>
+                        <hotspot>Center</hotspot>
                         <seams>Overlap</seams>
                     </properties>
                     <instance-variables>
@@ -920,14 +920,14 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>577.296875</x>
-                        <y>352.588867188</y>
+                        <x>719</x>
+                        <y>381</y>
                         <z>0</z>
                         <width>264.975891113</width>
-                        <height>80.25604248</height>
+                        <height>95.27835083</height>
                         <depth>0</depth>
-                        <hotspotX>0</hotspotX>
-                        <hotspotY>0</hotspotY>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
                         <opacity>1</opacity>
                     </world>
                 </instance>
@@ -937,10 +937,10 @@
                         <right-margin>16</right-margin>
                         <top-margin>16</top-margin>
                         <bottom-margin>16</bottom-margin>
-                        <edges>Stretch</edges>
-                        <fill>Stretch</fill>
+                        <edges>Tile</edges>
+                        <fill>Tile</fill>
                         <initial-visibility>Invisible</initial-visibility>
-                        <hotspot>Top-left</hotspot>
+                        <hotspot>Center</hotspot>
                         <seams>Overlap</seams>
                     </properties>
                     <instance-variables>
@@ -949,14 +949,14 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>330.927185059</x>
-                        <y>531.868896484</y>
+                        <x>473.619171143</x>
+                        <y>546.011352539</y>
                         <z>0</z>
                         <width>348.056427002</width>
                         <height>54.439666748</height>
                         <depth>0</depth>
-                        <hotspotX>0</hotspotX>
-                        <hotspotY>0</hotspotY>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
                         <opacity>1</opacity>
                     </world>
                 </instance>
@@ -966,10 +966,10 @@
                         <right-margin>16</right-margin>
                         <top-margin>16</top-margin>
                         <bottom-margin>16</bottom-margin>
-                        <edges>Stretch</edges>
-                        <fill>Stretch</fill>
+                        <edges>Tile</edges>
+                        <fill>Tile</fill>
                         <initial-visibility>Invisible</initial-visibility>
-                        <hotspot>Top-left</hotspot>
+                        <hotspot>Center</hotspot>
                         <seams>Overlap</seams>
                     </properties>
                     <instance-variables>
@@ -978,14 +978,14 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>29.569580078</x>
-                        <y>773.518615723</y>
+                        <x>145.631393433</x>
+                        <y>797.028930664</y>
                         <z>0</z>
                         <width>223.104034424</width>
-                        <height>38.595184326</height>
+                        <height>51.65725708</height>
                         <depth>0</depth>
-                        <hotspotX>0</hotspotX>
-                        <hotspotY>0</hotspotY>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
                         <opacity>1</opacity>
                     </world>
                 </instance>
@@ -1012,11 +1012,11 @@
                     <properties>
                         <text>Muevete con WASD o las flechas direccionales</text>
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Arial,-9,400,0</font>
+                        <font>Arial,-16,400,0</font>
                         <color>255,255,255</color>
                         <horizontal-alignment>Center</horizontal-alignment>
-                        <vertical-alignment>Top</vertical-alignment>
-                        <hotspot>Top-left</hotspot>
+                        <vertical-alignment>Center</vertical-alignment>
+                        <hotspot>Center</hotspot>
                         <wrapping>Word</wrapping>
                         <line-height>0</line-height>
                     </properties>
@@ -1026,14 +1026,14 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>17.089355469</x>
-                        <y>203.410980225</y>
+                        <x>126</x>
+                        <y>222.158981323</y>
                         <z>0</z>
-                        <width>208.456298828</width>
-                        <height>36.213394165</height>
+                        <width>205</width>
+                        <height>47.682037354</height>
                         <depth>0</depth>
-                        <hotspotX>0</hotspotX>
-                        <hotspotY>0</hotspotY>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
                         <angle>0</angle>
                         <opacity>1</opacity>
                     </world>
@@ -1042,11 +1042,11 @@
                     <properties>
                         <text>Los cuadrados rojos en el suelo indican donde atacara el enemigo</text>
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Arial,-9,400,0</font>
+                        <font>Arial,-16,400,0</font>
                         <color>255,255,255</color>
                         <horizontal-alignment>Center</horizontal-alignment>
-                        <vertical-alignment>Top</vertical-alignment>
-                        <hotspot>Top-left</hotspot>
+                        <vertical-alignment>Center</vertical-alignment>
+                        <hotspot>Center</hotspot>
                         <wrapping>Word</wrapping>
                         <line-height>0</line-height>
                     </properties>
@@ -1056,14 +1056,14 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>407.97668457</x>
-                        <y>202.434524536</y>
+                        <x>544.955505371</x>
+                        <y>228.704605103</y>
                         <z>0</z>
-                        <width>284.203277588</width>
-                        <height>30.701202393</height>
+                        <width>297.265350342</width>
+                        <height>48.108947754</height>
                         <depth>0</depth>
-                        <hotspotX>0</hotspotX>
-                        <hotspotY>0</hotspotY>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
                         <angle>0</angle>
                         <opacity>1</opacity>
                     </world>
@@ -1072,11 +1072,11 @@
                     <properties>
                         <text>Choca contra el enemigo para dañarlo</text>
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Arial,-9,400,0</font>
+                        <font>Arial,-16,400,0</font>
                         <color>255,255,255</color>
                         <horizontal-alignment>Center</horizontal-alignment>
-                        <vertical-alignment>Top</vertical-alignment>
-                        <hotspot>Top-left</hotspot>
+                        <vertical-alignment>Center</vertical-alignment>
+                        <hotspot>Center</hotspot>
                         <wrapping>Word</wrapping>
                         <line-height>0</line-height>
                     </properties>
@@ -1086,14 +1086,14 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>1003.276000977</x>
-                        <y>262.83291626</y>
+                        <x>1100.549072266</x>
+                        <y>281.34664917</y>
                         <z>0</z>
-                        <width>185.16796875</width>
-                        <height>29.964889526</height>
+                        <width>192.352478027</width>
+                        <height>48.253234863</height>
                         <depth>0</depth>
-                        <hotspotX>0</hotspotX>
-                        <hotspotY>0</hotspotY>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
                         <angle>0</angle>
                         <opacity>1</opacity>
                     </world>
@@ -1102,11 +1102,11 @@
                     <properties>
                         <text>Los enemigos derrotados dejan caer oro. Al final de cada piso, podras usar el oro obtenido para comprar objetos utiles</text>
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Arial,-9,400,0</font>
+                        <font>Arial,-16,400,0</font>
                         <color>255,255,255</color>
                         <horizontal-alignment>Center</horizontal-alignment>
-                        <vertical-alignment>Bottom</vertical-alignment>
-                        <hotspot>Bottom</hotspot>
+                        <vertical-alignment>Center</vertical-alignment>
+                        <hotspot>Center</hotspot>
                         <wrapping>Word</wrapping>
                         <line-height>0</line-height>
                     </properties>
@@ -1116,14 +1116,14 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>707.937744141</x>
-                        <y>430.572387695</y>
+                        <x>721.032165527</x>
+                        <y>384.315338135</y>
                         <z>0</z>
-                        <width>247.546051025</width>
-                        <height>149.254684448</height>
+                        <width>256.687774658</width>
+                        <height>91.781600952</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
-                        <hotspotY>1</hotspotY>
+                        <hotspotY>0.5</hotspotY>
                         <angle>0</angle>
                         <opacity>1</opacity>
                     </world>
@@ -1132,11 +1132,11 @@
                     <properties>
                         <text>Pulsa la barra espaciadora para activar tu escudo y volverte invencible por un momento</text>
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Arial,-9,400,0</font>
+                        <font>Arial,-16,400,0</font>
                         <color>255,255,255</color>
                         <horizontal-alignment>Center</horizontal-alignment>
-                        <vertical-alignment>Top</vertical-alignment>
-                        <hotspot>Top-left</hotspot>
+                        <vertical-alignment>Center</vertical-alignment>
+                        <hotspot>Center</hotspot>
                         <wrapping>Word</wrapping>
                         <line-height>0</line-height>
                     </properties>
@@ -1146,14 +1146,14 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>366.512756348</x>
-                        <y>539.423461914</y>
+                        <x>472.204437256</x>
+                        <y>547.901733398</y>
                         <z>0</z>
-                        <width>284.773071289</width>
-                        <height>52.936813354</height>
+                        <width>342.245727539</width>
+                        <height>50.324203491</height>
                         <depth>0</depth>
-                        <hotspotX>0</hotspotX>
-                        <hotspotY>0</hotspotY>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
                         <angle>0</angle>
                         <opacity>1</opacity>
                     </world>
@@ -1162,11 +1162,11 @@
                     <properties>
                         <text>El tesoro esta en el 7mo piso Buena suerte</text>
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Arial,-9,400,0</font>
+                        <font>Arial,-16,400,0</font>
                         <color>255,255,255</color>
                         <horizontal-alignment>Center</horizontal-alignment>
-                        <vertical-alignment>Top</vertical-alignment>
-                        <hotspot>Top-left</hotspot>
+                        <vertical-alignment>Center</vertical-alignment>
+                        <hotspot>Center</hotspot>
                         <wrapping>Word</wrapping>
                         <line-height>0</line-height>
                     </properties>
@@ -1176,14 +1176,14 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>56.431228638</x>
-                        <y>780.057006836</y>
+                        <x>144.886825562</x>
+                        <y>800.404968262</y>
                         <z>0</z>
-                        <width>175.309753418</width>
-                        <height>128.714279175</height>
+                        <width>217.109146118</width>
+                        <height>46.42527771</height>
                         <depth>0</depth>
-                        <hotspotX>0</hotspotX>
-                        <hotspotY>0</hotspotY>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
                         <angle>0</angle>
                         <opacity>1</opacity>
                     </world>
@@ -1192,11 +1192,11 @@
                     <properties>
                         <text>Manten pulsado Shift para moverte mas rapido</text>
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Arial,-9,400,0</font>
+                        <font>Arial,-16,400,0</font>
                         <color>255,255,255</color>
                         <horizontal-alignment>Center</horizontal-alignment>
-                        <vertical-alignment>Top</vertical-alignment>
-                        <hotspot>Top-left</hotspot>
+                        <vertical-alignment>Center</vertical-alignment>
+                        <hotspot>Center</hotspot>
                         <wrapping>Word</wrapping>
                         <line-height>0</line-height>
                     </properties>
@@ -1206,14 +1206,14 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>1006.273925781</x>
-                        <y>52.992485046</y>
+                        <x>1101.488769531</x>
+                        <y>87.612960815</y>
                         <z>0</z>
-                        <width>180.33013916</width>
-                        <height>42.294548035</height>
+                        <width>196.658203125</width>
+                        <height>50.131408691</height>
                         <depth>0</depth>
-                        <hotspotX>0</hotspotX>
-                        <hotspotY>0</hotspotY>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
                         <angle>0</angle>
                         <opacity>1</opacity>
                     </world>

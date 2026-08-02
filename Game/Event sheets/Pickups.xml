@@ -414,10 +414,6 @@
                         <action id="0" name="Set text" sid="462111265216482" type="Coin_Counter">
                             <param id="0" name="Text">Coin_Count</param>
                         </action>
-                        <action id="5" name="Set web font" sid="586774880135998" type="Coin_Counter">
-                            <param id="0" name="Family name">&quot;dungeon_moderegular&quot;</param>
-                            <param id="1" name="CSS URL">&quot;stylesheet.css&quot;</param>
-                        </action>
                     </actions>
                 </event-block>
                 <event-block sid="881651276531126">
@@ -445,6 +441,10 @@
                             <param id="2" name="X">CoinBackground.ImagePointX(1)</param>
                             <param id="3" name="Y">CoinBackground.ImagePointY(1)</param>
                         </action>
+                        <action id="-7" name="Set size" sid="678415453207453" type="Coins_UI_Icon">
+                            <param id="0" name="Width">25</param>
+                            <param id="1" name="Height">25</param>
+                        </action>
                         <action id="-3" name="Create object" sid="495411616751204" type="System">
                             <param id="0" name="Object to create">Coin_Counter</param>
                             <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
@@ -453,6 +453,13 @@
                         </action>
                         <action id="0" name="Set text" sid="849768723542302" type="Coin_Counter">
                             <param id="0" name="Text">Coin_Count</param>
+                        </action>
+                        <action id="3" name="Set font size" sid="693824587078497" type="Coin_Counter">
+                            <param id="0" name="Size (pt)">18</param>
+                        </action>
+                        <action id="-7" name="Set size" sid="225807426911199" type="Coin_Counter">
+                            <param id="0" name="Width">CoinBackground.Width - (CoinBackground.ImagePointX(1) - CoinBackground.X)</param>
+                            <param id="1" name="Height">CoinBackground.Height</param>
                         </action>
                     </actions>
                 </event-block>
@@ -514,23 +521,13 @@
                         </action>
                     </actions>
                 </event-block>
-                <event-block sid="181111456515484">
-                    <conditions>
-                        <condition id="0" name="On function" sid="862207808909699" type="Function">
-                            <param id="0" name="Name">&quot;PickupBigDamageAmulet&quot;</param>
-                        </condition>
-                    </conditions>
-                    <actions>
-                        <action id="-11" name="Add to" sid="818603164562981" type="Player">
-                            <param id="0" name="Instance variable">Damage</param>
-                            <param id="1" name="Value">2</param>
-                        </action>
-                    </actions>
-                </event-block>
-                <event-block sid="740254969008346">
+                <event-block any="1" sid="740254969008346">
                     <conditions>
                         <condition id="0" name="On function" sid="776331808422010" type="Function">
                             <param id="0" name="Name">&quot;PickupDamageAmulet&quot;</param>
+                        </condition>
+                        <condition id="0" name="On function" sid="775282652787236" type="Function">
+                            <param id="0" name="Name">&quot;PickupDamageRing&quot;</param>
                         </condition>
                     </conditions>
                     <actions>
@@ -552,7 +549,7 @@
                     <actions>
                         <action id="-12" name="Subtract from" sid="851027017821587" type="Player">
                             <param id="0" name="Instance variable">Player_Shield_Cooldown</param>
-                            <param id="1" name="Value">Player.Player_Shield_Cooldown / 2</param>
+                            <param id="1" name="Value">2</param>
                         </action>
                     </actions>
                 </event-block>

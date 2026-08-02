@@ -166,6 +166,8 @@
                     <instance-variable name="Fire_Breath_Range" sid="275465261740594" type="number" />
                     <instance-variable name="Angle_Of_Dragon_To_Player" sid="325763555172778" type="number" />
                     <instance-variable name="Attack_Range" sid="700123393030891" type="number" />
+                    <instance-variable name="Last_Used_Attack" sid="668986376684881" type="number" />
+                    <instance-variable name="Chosen_Attack" sid="142070324896115" type="number" />
                 </instance-variables>
                 <behaviors>
                     <behavior-type name="Vision" sid="710104826286025">
@@ -647,6 +649,7 @@
                 <animation-folder>
                     <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="158781327414867" speed="5">
                         <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png">
+                            <image-point name="Cooldown_Icon_Position" x="0.85" y="0.818182" />
                             <collision-poly>
                                 <point x="0" y="0" />
                                 <point x="1" y="0" />
@@ -715,8 +718,8 @@
                 <animation-folder>
                     <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="515867460473060" speed="5">
                         <frame duration="1" hotspotX="0.5" hotspotY="0.5">
-                            <image-point name="Coin_Bag_Icon " x="0.175" y="0.5" />
-                            <image-point name="Counter" x="0.425" y="0.5" />
+                            <image-point name="Coin_Bag_Icon " x="0.2" y="0.5" />
+                            <image-point name="Counter" x="0.375" y="0.5" />
                         </frame>
                     </animation>
                 </animation-folder>
@@ -1214,7 +1217,7 @@
                     </animation>
                 </animation-folder>
             </object-type>
-            <object-type name="BigDamageAmulet" sid="672484903101812">
+            <object-type name="DamageAmulet" sid="672484903101812">
                 <plugin id="Sprite" />
                 <animation-folder>
                     <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="403318687060875" speed="5">
@@ -1424,9 +1427,9 @@
         <family name="Pickups" plugin-id="Sprite" sid="582502028224094">
             <members>
                 <member>1UpAnkh</member>
-                <member>BigDamageAmulet</member>
                 <member>BlockPendant</member>
                 <member>Coin_Pickup</member>
+                <member>DamageAmulet</member>
                 <member>DamageRing</member>
                 <member>Gauntlets</member>
                 <member>Greaves</member>
@@ -1574,9 +1577,11 @@
     </sounds-folder>
     <music-folder>
         <file name="main_menu.ogg" />
-        <file name="main_level.ogg" />
+        <file name="first_zone.ogg" />
         <file name="victory.ogg" />
         <file name="final_zone.ogg" />
+        <file name="second_zone.ogg" />
+        <file name="third_zone.ogg" />
     </music-folder>
     <files-folder>
         <file-folder name="Icons">
@@ -1588,10 +1593,16 @@
             <file name="loading-logo.png" />
         </file-folder>
         <file-folder name="Fonts">
-            <file name="dungeon-mode-webfont.woff" />
-            <file name="stylesheet.css" />
-            <file name="dungeon-mode.ttf" />
-            <file name="dungeon-mode-webfont.woff2" />
+            <file-folder name="Abaddon">
+                <file name="abaddon.woff" />
+                <file name="abaddon.woff2" />
+                <file name="abaddon.css" />
+            </file-folder>
+            <file-folder name="DUNGEON.mode">
+                <file name="dungeon-mode-webfont.woff" />
+                <file name="dungeon-mode-webfont.woff2" />
+                <file name="dungeon-mode.css" />
+            </file-folder>
         </file-folder>
         <file name="Level_Data.json" />
     </files-folder>

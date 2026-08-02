@@ -81,8 +81,8 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>416</x>
-                        <y>128</y>
+                        <x>160</x>
+                        <y>96</y>
                         <z>0</z>
                         <width>32</width>
                         <height>32</height>
@@ -540,7 +540,7 @@
                         <Tiles_Per_Move>1</Tiles_Per_Move>
                         <Horizontal_Direction>0</Horizontal_Direction>
                         <Vertical_Direction>0</Vertical_Direction>
-                        <Health>50</Health>
+                        <Health>3</Health>
                         <Damage>1</Damage>
                         <Damages_On_Contact>false</Damages_On_Contact>
                         <Min_Floor>2</Min_Floor>
@@ -625,8 +625,8 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>416</x>
-                        <y>256</y>
+                        <x>192</x>
+                        <y>192</y>
                         <z>0</z>
                         <width>32</width>
                         <height>32</height>

@@ -68,6 +68,12 @@
         <layout>Layout 8.xml</layout>
         <layout>Layout 9.xml</layout>
         <layout>Layout 10.xml</layout>
+        <layout>Layout 11.xml</layout>
+        <layout>Layout 12.xml</layout>
+        <layout>Layout 13.xml</layout>
+        <layout>Layout 14.xml</layout>
+        <layout>Layout 15.xml</layout>
+        <layout>Layout 16.xml</layout>
         <layout>End.xml</layout>
     </layout-folder>
     <event-folder>

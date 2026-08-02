@@ -1958,28 +1958,6 @@
                                     <param id="0" name="Variable">Current_Enemy_UID</param>
                                     <param id="1" name="Value">Enemy.UID</param>
                                 </action>
-                                <action id="-3" name="Create object" sid="372706964353970" type="System">
-                                    <param id="0" name="Object to create">Enemy_Health_Display</param>
-                                    <param id="1" name="Layer">&quot;UI_Dynamic&quot;</param>
-                                    <param id="2" name="X">Enemy.X - (16 * Enemy.Health) / 2 </param>
-                                    <param id="3" name="Y">Enemy.Y  - Enemy.Height</param>
-                                </action>
-                                <action id="-7" name="Set size" sid="207515021493578" type="Enemy_Health_Display">
-                                    <param id="0" name="Width">16 * Enemy.Health</param>
-                                    <param id="1" name="Height">16</param>
-                                </action>
-                                <action id="-10" name="Set value" sid="102021529400002" type="Enemy_Health_Display">
-                                    <param id="0" name="Instance variable">ParentEnemyUID</param>
-                                    <param id="1" name="Value">Enemy.UID</param>
-                                </action>
-                                <action behavior="Pin" id="0" name="Pin to object" sid="974521342544614" type="Enemy_Health_Display">
-                                    <param id="0" name="Pin to">Enemy</param>
-                                    <param id="1" name="Mode">1</param>
-                                </action>
-                                <action id="-9" name="Set value" sid="578845501711391" type="System">
-                                    <param id="0" name="Variable">Current_Health_Display_UID</param>
-                                    <param id="1" name="Value">Enemy_Health_Display.UID</param>
-                                </action>
                             </actions>
                             <sub-events>
                                 <event-block sid="907570401330214">
@@ -1996,6 +1974,25 @@
                                             <param id="1" name="Value">1</param>
                                         </action>
                                         <action id="-11" name="Add to" sid="270642440443975" type="Enemy">
+                                            <param id="0" name="Instance variable">Damage</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="964169058170271">
+                                    <conditions>
+                                        <condition id="-14" name="Compare variable" sid="530861510575611" type="System">
+                                            <param id="0" name="Variable">Current_Floor</param>
+                                            <param id="1" name="Comparison">5</param>
+                                            <param id="2" name="Value">SECOND_ZONE_FLOOR_THRESHOLD</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-11" name="Add to" sid="584522939994996" type="Enemy">
+                                            <param id="0" name="Instance variable">Health</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                        <action id="-11" name="Add to" sid="399813688587223" type="Enemy">
                                             <param id="0" name="Instance variable">Damage</param>
                                             <param id="1" name="Value">1</param>
                                         </action>

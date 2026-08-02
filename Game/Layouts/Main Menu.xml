@@ -128,7 +128,7 @@
                     <properties>
                         <text>EMPEZAR SIN TUTORIAL</text>
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Arial,-16</font>
+                        <font>Times New Roman,-24,400,0</font>
                         <color>255,255,255</color>
                         <horizontal-alignment>Center</horizontal-alignment>
                         <vertical-alignment>Center</vertical-alignment>
@@ -177,11 +177,11 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>425</x>
-                        <y>233</y>
+                        <x>430</x>
+                        <y>270</y>
                         <z>0</z>
-                        <width>350</width>
-                        <height>30</height>
+                        <width>500</width>
+                        <height>48</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
                         <hotspotY>0.5</hotspotY>
@@ -313,7 +313,7 @@
                     <properties>
                         <text>EMPEZAR</text>
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Arial,-16</font>
+                        <font>Times New Roman,-24,400,0</font>
                         <color>255,255,255</color>
                         <horizontal-alignment>Center</horizontal-alignment>
                         <vertical-alignment>Center</vertical-alignment>
@@ -362,11 +362,11 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>425</x>
-                        <y>192.363601685</y>
+                        <x>430</x>
+                        <y>201.363601685</y>
                         <z>0</z>
-                        <width>128</width>
-                        <height>30</height>
+                        <width>170</width>
+                        <height>48</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
                         <hotspotY>0.5</hotspotY>
@@ -378,7 +378,7 @@
                     <properties>
                         <text>Un juego de Mariano Gonzalez</text>
                         <initial-visibility>Visible</initial-visibility>
-                        <font>Arial,-16</font>
+                        <font>Times New Roman,-24,400,0</font>
                         <color>255,255,255</color>
                         <horizontal-alignment>Left</horizontal-alignment>
                         <vertical-alignment>Top</vertical-alignment>
@@ -427,11 +427,11 @@
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
-                        <x>255.183227539</x>
-                        <y>458.636413574</y>
+                        <x>430.183227539</x>
+                        <y>465.409118652</y>
                         <z>0</z>
-                        <width>478</width>
-                        <height>32.454589844</height>
+                        <width>828</width>
+                        <height>46</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
                         <hotspotY>0.5</hotspotY>

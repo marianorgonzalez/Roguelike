@@ -61,24 +61,6 @@
                 </event-block>
             </sub-events>
         </event-block>
-        <event-block sid="755248953356143">
-            <conditions>
-                <condition id="-19" name="On destroyed" sid="608049764836697" type="Up_Down_Enemy" />
-            </conditions>
-            <actions />
-        </event-block>
-        <event-block sid="116886150155972">
-            <conditions>
-                <condition id="-19" name="On destroyed" sid="642092156060130" type="Left_Right_Enemy" />
-            </conditions>
-            <actions />
-        </event-block>
-        <event-block sid="939582200354846">
-            <conditions>
-                <condition id="-19" name="On destroyed" sid="798940923066890" type="Pursuer_Enemy" />
-            </conditions>
-            <actions />
-        </event-block>
         <event-block sid="574209001444016">
             <conditions>
                 <condition id="-2" name="On start of layout" sid="823738782375238" type="System" />
@@ -97,21 +79,6 @@
                 <action id="-7" name="Set size" sid="494418506401958" type="Floor_Transition">
                     <param id="0" name="Width">WindowWidth * 2</param>
                     <param id="1" name="Height">WindowHeight</param>
-                </action>
-                <action id="5" name="Set web font" sid="121802462156201" type="Victory_Text">
-                    <param id="0" name="Family name">&quot;dungeon_moderegular&quot;</param>
-                    <param id="1" name="CSS URL">&quot;stylesheet.css&quot;</param>
-                </action>
-                <action id="5" name="Set web font" sid="953416458016926" type="Pixel_Font_Text">
-                    <param id="0" name="Family name">&quot;dungeon_moderegular&quot;</param>
-                    <param id="1" name="CSS URL">&quot;stylesheet.css&quot;</param>
-                </action>
-                <action id="-15" name="Set visible" sid="731073740094570" type="Tutorial_Message">
-                    <param id="0" name="Visibility">0</param>
-                </action>
-                <action id="5" name="Set web font" sid="282418395447275" type="Tutorial_Message">
-                    <param id="0" name="Family name">&quot;dungeon_moderegular&quot;</param>
-                    <param id="1" name="CSS URL">&quot;stylesheet.css&quot;</param>
                 </action>
             </actions>
             <sub-events>
