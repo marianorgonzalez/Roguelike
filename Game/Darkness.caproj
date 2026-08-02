@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <c2project>
-    <name>Dark Dive</name>
+    <name>Darkness</name>
     <description></description>
     <version>1.0.0.0</version>
     <author></author>
@@ -1051,6 +1051,30 @@
             <object-type global="1" name="PickedupItems" sid="952993771324474">
                 <plugin id="Dictionary" />
             </object-type>
+            <object-type name="Dragon_Marker" sid="699660236968414">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="791569074563551" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Dragon_Trigger" sid="567476826353953">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="833422376917398" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Torch_Marker" sid="223767868132215">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="591482636169952" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
         </object-folder>
         <object-folder name="Pickups">
             <object-type name="Coin_Pickup" sid="993049961939484">
@@ -1288,30 +1312,6 @@
                 </animation-folder>
             </object-type>
         </object-folder>
-        <object-type name="Torch_Marker" sid="223767868132215">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="591482636169952" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Dragon_Trigger" sid="567476826353953">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="833422376917398" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Dragon_Marker" sid="699660236968414">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="791569074563551" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                </animation>
-            </animation-folder>
-        </object-type>
     </object-folder>
     <families>
         <family name="TileMovableSprites" plugin-id="Sprite" sid="507460995887860">
@@ -1594,6 +1594,5 @@
             <file name="dungeon-mode-webfont.woff2" />
         </file-folder>
         <file name="Level_Data.json" />
-        <file name="Super_Mario_Bros._coin_edited.png" />
     </files-folder>
 </c2project>

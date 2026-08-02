@@ -286,7 +286,7 @@
                 </action>
                 <action id="-10" name="Set value" sid="992837775265163" type="Pixel_Font_Text">
                     <param id="0" name="Instance variable">Target_Layout</param>
-                    <param id="1" name="Value">&quot;MainMenu&quot;</param>
+                    <param id="1" name="Value">&quot;Main Menu&quot;</param>
                 </action>
                 <action id="-3" name="Create object" sid="470358959338060" type="System">
                     <param id="0" name="Object to create">Pixel_Font_Text</param>
