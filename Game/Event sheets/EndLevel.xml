@@ -9,18 +9,22 @@
         <include>Enemies</include>
         <include>Player</include>
         <include>LevelGeneration</include>
+        <include>Traps</include>
+        <include>Pickups</include>
         <event-block sid="917697306825067">
             <conditions>
                 <condition id="-2" name="On start of layout" sid="258317737821347" type="System" />
-                <condition id="-13" name="Pick nth instance" sid="250925498984076" type="System">
-                    <param id="0" name="Object">Room_Data</param>
-                    <param id="1" name="Instance">0</param>
-                </condition>
             </conditions>
             <actions>
-                <action id="0" name="Call function" sid="522971379546576" type="Function">
-                    <param id="0" name="Name">&quot;FadeOutAudio&quot;</param>
-                    <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}1</param>
+                <action id="4" name="Preload" sid="556968715890453" type="Audio">
+                    <param id="0" name="Audio file">final_zone</param>
+                </action>
+                <action id="4" name="Preload" sid="544813039835762" type="Audio">
+                    <param id="0" name="Audio file">victory</param>
+                </action>
+                <action id="-9" name="Set value" sid="591901118110281" type="System">
+                    <param id="0" name="Variable">Current_Floor</param>
+                    <param id="1" name="Value">FINAL_ZONE_THRESHOLD</param>
                 </action>
                 <action id="-3" name="Create object" sid="320063362674165" type="System">
                     <param id="0" name="Object to create">Floor_Transition</param>
@@ -32,59 +36,124 @@
                     <param id="0" name="Width">WindowWidth * 2</param>
                     <param id="1" name="Height">WindowHeight</param>
                 </action>
-                <action id="5" name="Set web font" sid="107948130542110" type="Victory_Text">
-                    <param id="0" name="Family name">&quot;dungeon_moderegular&quot;</param>
-                    <param id="1" name="CSS URL">&quot;stylesheet.css&quot;</param>
-                </action>
                 <action id="5" name="Set web font" sid="490607521219179" type="Pixel_Font_Text">
                     <param id="0" name="Family name">&quot;dungeon_moderegular&quot;</param>
                     <param id="1" name="CSS URL">&quot;stylesheet.css&quot;</param>
                 </action>
             </actions>
             <sub-events>
-                <event-block sid="336465108605098">
-                    <conditions />
-                    <actions>
-                        <action id="-41" name="Wait for signal" sid="474112055940379" type="System">
-                            <param id="0" name="Tag">&quot;RoomFinishedBaking&quot; &amp; Room_Data.UID</param>
-                        </action>
-                        <action id="-3" name="Create object" sid="399774452449439" type="System">
-                            <param id="0" name="Object to create">Player</param>
-                            <param id="1" name="Layer">&quot;Player&quot;</param>
-                            <param id="2" name="X">Function.Call(&quot;GetVectorX&quot;, PossibleStartPositions.At(0))</param>
-                            <param id="3" name="Y">Function.Call(&quot;GetVectorY&quot;, PossibleStartPositions.At(0))</param>
-                        </action>
-                        <action id="-16" name="Wait" sid="489095374856846" type="System">
-                            <param id="0" name="Seconds">1</param>
-                        </action>
-                        <action id="0" name="Call function" sid="929151649541238" type="Function">
-                            <param id="0" name="Name">&quot;BlackScreenDetransition&quot;</param>
-                            <param id="1" name="Parameter {n}"></param>
-                        </action>
-                        <action id="-41" name="Wait for signal" sid="169652171481885" type="System">
-                            <param id="0" name="Tag">&quot;DetransitionFinished&quot;</param>
-                        </action>
-                        <action id="-12" name="Set group active" sid="729737540211784" type="System">
-                            <param id="0" name="Group name">&quot;Player_Movement&quot;</param>
-                            <param id="1" name="State">1</param>
-                        </action>
-                    </actions>
-                </event-block>
-                <event-block sid="413375406952178">
-                    <conditions />
-                    <actions>
-                        <action id="1" name="Set size" sid="235151710200800" type="PossibleStartPositions">
-                            <param id="0" name="Width">0</param>
-                            <param id="1" name="Height">1</param>
-                            <param id="2" name="Depth">1</param>
-                        </action>
-                        <action id="0" name="Call function" sid="765015376926003" type="Function">
-                            <param id="0" name="Name">&quot;BakeRoomTileMap&quot;</param>
-                            <param id="1" name="Parameter {n}">Room_Data.UID</param>
-                        </action>
-                    </actions>
+                <event-block sid="930919770187626">
+                    <conditions>
+                        <condition id="-13" name="Pick nth instance" sid="699755285924596" type="System">
+                            <param id="0" name="Object">Room_Data</param>
+                            <param id="1" name="Instance">0</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="336465108605098">
+                            <conditions />
+                            <actions>
+                                <action id="-41" name="Wait for signal" sid="474112055940379" type="System">
+                                    <param id="0" name="Tag">&quot;RoomFinishedBaking&quot; &amp; Room_Data.UID</param>
+                                </action>
+                                <action id="0" name="Play" sid="809309270812569" type="Audio">
+                                    <param id="0" name="Audio file">final_zone</param>
+                                    <param id="2" name="Loop">1</param>
+                                    <param id="3" name="Volume">-10</param>
+                                    <param id="1" name="Tag (optional)">&quot;Final_Zone_BGM&quot;</param>
+                                </action>
+                                <action id="0" name="Call function" sid="365063959420639" type="Function">
+                                    <param id="0" name="Name">&quot;FadeInAudio&quot;</param>
+                                    <param id="1" name="Parameter {n}">&quot;Final_Zone_BGM&quot;{###}2</param>
+                                </action>
+                                <action id="-3" name="Create object" sid="399774452449439" type="System">
+                                    <param id="0" name="Object to create">Player</param>
+                                    <param id="1" name="Layer">&quot;Player&quot;</param>
+                                    <param id="2" name="X">Function.Call(&quot;GetVectorX&quot;, PossibleStartPositions.At(0))</param>
+                                    <param id="3" name="Y">Function.Call(&quot;GetVectorY&quot;, PossibleStartPositions.At(0))</param>
+                                </action>
+                                <action id="-12" name="Set group active" sid="435164000240028" type="System">
+                                    <param id="0" name="Group name">&quot;Player_Movement&quot;</param>
+                                    <param id="1" name="State">0</param>
+                                </action>
+                                <action id="-16" name="Wait" sid="804054970424501" type="System">
+                                    <param id="0" name="Seconds">0</param>
+                                </action>
+                                <action id="0" name="Call function" sid="732529508407245" type="Function">
+                                    <param id="0" name="Name">&quot;DrawPlayerHealthDisplay&quot;</param>
+                                    <param id="1" name="Parameter {n}"></param>
+                                </action>
+                                <action id="0" name="Call function" sid="136635477244208" type="Function">
+                                    <param id="0" name="Name">&quot;DrawShieldUI&quot;</param>
+                                    <param id="1" name="Parameter {n}"></param>
+                                </action>
+                                <action id="-16" name="Wait" sid="489095374856846" type="System">
+                                    <param id="0" name="Seconds">1</param>
+                                </action>
+                                <action id="0" name="Call function" sid="929151649541238" type="Function">
+                                    <param id="0" name="Name">&quot;BlackScreenDetransition&quot;</param>
+                                    <param id="1" name="Parameter {n}"></param>
+                                </action>
+                                <action id="-41" name="Wait for signal" sid="169652171481885" type="System">
+                                    <param id="0" name="Tag">&quot;DetransitionFinished&quot;</param>
+                                </action>
+                                <action id="-12" name="Set group active" sid="729737540211784" type="System">
+                                    <param id="0" name="Group name">&quot;Player_Movement&quot;</param>
+                                    <param id="1" name="State">1</param>
+                                </action>
+                            </actions>
+                            <sub-events>
+                                <event-block sid="557114837692887">
+                                    <conditions>
+                                        <condition id="1" name="For each key" sid="208089895849833" type="PickedupItems" />
+                                    </conditions>
+                                    <actions>
+                                        <action id="0" name="Call function" sid="314966220416154" type="Function">
+                                            <param id="0" name="Name">&quot;Pickup&quot; &amp; PickedupItems.CurrentKey</param>
+                                            <param id="1" name="Parameter {n}"></param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                        <event-block sid="413375406952178">
+                            <conditions />
+                            <actions>
+                                <action id="1" name="Set size" sid="235151710200800" type="PossibleStartPositions">
+                                    <param id="0" name="Width">0</param>
+                                    <param id="1" name="Height">1</param>
+                                    <param id="2" name="Depth">1</param>
+                                </action>
+                                <action id="0" name="Call function" sid="765015376926003" type="Function">
+                                    <param id="0" name="Name">&quot;BakeRoomTileMap&quot;</param>
+                                    <param id="1" name="Parameter {n}">Room_Data.UID</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
                 </event-block>
             </sub-events>
+        </event-block>
+        <event-block sid="488762200227002">
+            <conditions>
+                <condition id="6" name="On object clicked" sid="930609990578768" type="Mouse">
+                    <param id="0" name="Mouse button">0</param>
+                    <param id="1" name="Click type">0</param>
+                    <param id="2" name="Object clicked">Pixel_Font_Text</param>
+                </condition>
+                <condition id="-7" name="Compare instance variable" sid="348770504872337" type="Pixel_Font_Text">
+                    <param id="0" name="Instance variable">Target_Layout</param>
+                    <param id="1" name="Comparison">1</param>
+                    <param id="2" name="Value">&quot;&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="0" name="Call function" sid="884996285997610" type="Function">
+                    <param id="0" name="Name">&quot;FadeOutAudio&quot;</param>
+                    <param id="1" name="Parameter {n}">&quot;Final_Zone_BGM&quot;{###}1</param>
+                </action>
+            </actions>
         </event-block>
         <event-block sid="342018745846967">
             <conditions>
@@ -94,122 +163,198 @@
                 <condition id="-4" name="Trigger once while true" sid="468162228862298" type="System" />
             </conditions>
             <actions>
+                <action id="0" name="Play" sid="878326402530802" type="Audio">
+                    <param id="0" name="Audio file">victory</param>
+                    <param id="2" name="Loop">1</param>
+                    <param id="3" name="Volume">-10</param>
+                    <param id="1" name="Tag (optional)">&quot;Final_Zone_BGM&quot;</param>
+                </action>
                 <action id="-12" name="Set group active" sid="676345132611915" type="System">
                     <param id="0" name="Group name">&quot;Player_Movement&quot;</param>
                     <param id="1" name="State">0</param>
                 </action>
-                <action id="-15" name="Set visible" sid="642121816578753" type="Victory_Text">
-                    <param id="0" name="Visibility">1</param>
+                <action id="-3" name="Create object" sid="181603703609898" type="System">
+                    <param id="0" name="Object to create">Victory_Text</param>
+                    <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
+                    <param id="2" name="X">ViewportRight(&quot;UI_Fixed_To_Screen&quot;)/2</param>
+                    <param id="3" name="Y">ViewportTop(&quot;UI_Fixed_To_Screen&quot;) + 50</param>
                 </action>
-                <action behavior="Fade" id="1" name="Start fade" sid="581916295282651" type="Victory_Text" />
+                <action id="0" name="Set text" sid="811191335042630" type="Victory_Text">
+                    <param id="0" name="Text">&quot;¡El tesoro es tuyo!&quot;</param>
+                </action>
+                <action id="-7" name="Set size" sid="758927721930667" type="Victory_Text">
+                    <param id="0" name="Width">LayoutWidth / 5 * 4</param>
+                    <param id="1" name="Height">LayoutHeight / 5 * 2</param>
+                </action>
+                <action id="3" name="Set font size" sid="340836017300994" type="Victory_Text">
+                    <param id="0" name="Size (pt)">42</param>
+                </action>
+                <action id="-16" name="Wait" sid="469591299199286" type="System">
+                    <param id="0" name="Seconds">1.0</param>
+                </action>
+                <action id="-3" name="Create object" sid="307828048767523" type="System">
+                    <param id="0" name="Object to create">Button</param>
+                    <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
+                    <param id="2" name="X">ViewportRight(&quot;UI_Fixed_To_Screen&quot;)/2</param>
+                    <param id="3" name="Y">ViewportBottom(&quot;UI_Fixed_To_Screen&quot;) - 150</param>
+                </action>
+                <action id="-10" name="Set value" sid="230098784835949" type="Button">
+                    <param id="0" name="Instance variable">Button_Name</param>
+                    <param id="1" name="Value">&quot;Go_To_Main_Menu&quot;</param>
+                </action>
+                <action id="-7" name="Set size" sid="473519928261793" type="Button">
+                    <param id="0" name="Width">400</param>
+                    <param id="1" name="Height">50</param>
+                </action>
+                <action id="-3" name="Create object" sid="547575312612885" type="System">
+                    <param id="0" name="Object to create">Pixel_Font_Text</param>
+                    <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
+                    <param id="2" name="X">ViewportRight(&quot;UI_Fixed_To_Screen&quot;)/2</param>
+                    <param id="3" name="Y">ViewportBottom(&quot;UI_Fixed_To_Screen&quot;) - 150</param>
+                </action>
+                <action id="0" name="Set text" sid="295300541144704" type="Pixel_Font_Text">
+                    <param id="0" name="Text">&quot;Volver al Menu Principal&quot;</param>
+                </action>
+                <action id="-10" name="Set value" sid="957370932886734" type="Pixel_Font_Text">
+                    <param id="0" name="Instance variable">Target_Layout</param>
+                    <param id="1" name="Value">&quot;Main Menu&quot;</param>
+                </action>
+                <action id="-7" name="Set size" sid="622937520772963" type="Pixel_Font_Text">
+                    <param id="0" name="Width">400</param>
+                    <param id="1" name="Height">50</param>
+                </action>
+                <action id="3" name="Set font size" sid="913838427391200" type="Pixel_Font_Text">
+                    <param id="0" name="Size (pt)">12</param>
+                </action>
+                <action id="0" name="Set cursor style" sid="329426760571615" type="Mouse">
+                    <param id="0" name="Cursor style">0</param>
+                </action>
+                <action id="1" name="Set cursor from sprite" sid="672276033453716" type="Mouse">
+                    <param id="0" name="Sprite">Cursor_Default</param>
+                </action>
             </actions>
         </event-block>
-        <event-block sid="474753047477487">
+        <event-block sid="117274419424430">
             <conditions>
-                <condition id="1" name="Is overlapping another object" sid="903332242039169" type="Player">
+                <condition id="1" name="Is overlapping another object" sid="297237937297873" type="Player">
                     <param id="0" name="Object">Victory_Trigger</param>
                 </condition>
-                <condition id="-6" name="Every X seconds" sid="699903434885694" type="System">
+                <condition id="-6" name="Every X seconds" sid="507496869151256" type="System">
                     <param id="0" name="Interval (seconds)">0.5</param>
                 </condition>
-                <condition id="-4" name="Trigger once while true" sid="899416857190619" type="System" />
             </conditions>
             <actions>
-                <action id="0" name="Call function" sid="377468355708108" type="Function">
+                <action id="-14" name="Toggle boolean" sid="585868980720907" type="Player">
+                    <param id="0" name="Instance variable">Is_Mirrored</param>
+                </action>
+                <action id="0" name="Call function" sid="655506631165194" type="Function">
                     <param id="0" name="Name">&quot;SquashAndStretch&quot;</param>
                     <param id="1" name="Parameter {n}">Player_Visuals.UID</param>
                 </action>
             </actions>
+        </event-block>
+        <event-block sid="204420130635839">
+            <conditions>
+                <condition id="1" name="Is overlapping another object" sid="831005538083159" type="Dragon_Trigger">
+                    <param id="0" name="Object">Player</param>
+                </condition>
+                <condition id="-4" name="Trigger once while true" sid="855904125746212" type="System" />
+            </conditions>
+            <actions>
+                <action id="-9" name="Destroy" sid="180093908976861" type="Dragon_Trigger" />
+            </actions>
             <sub-events>
-                <event-block sid="413606254706356">
+                <event-block sid="172493180096578">
                     <conditions>
-                        <condition id="7" name="Is mirrored" sid="521626791516539" type="Player_Visuals" />
+                        <condition id="-11" name="For Each" sid="354882614396909" type="System">
+                            <param id="0" name="Object">Torch_Marker</param>
+                        </condition>
                     </conditions>
                     <actions>
-                        <action id="7" name="Set mirrored" sid="849861350215068" type="Player_Visuals">
-                            <param id="0" name="State">1</param>
+                        <action id="0" name="Spawn another object" sid="948206477354269" type="Torch_Marker">
+                            <param id="0" name="Object">Torch</param>
+                            <param id="1" name="Layer">&quot;Player&quot;</param>
+                            <param id="2" name="Image point">0</param>
                         </action>
+                        <action id="-9" name="Destroy" sid="293179665325628" type="Torch_Marker" />
                     </actions>
                 </event-block>
-                <event-block sid="299058216958519">
+                <event-block sid="409493742838871">
                     <conditions>
-                        <condition id="-22" name="Else" sid="797613168885948" type="System" />
+                        <condition id="-13" name="Pick nth instance" sid="808940691661617" type="System">
+                            <param id="0" name="Object">Dragon_Marker</param>
+                            <param id="1" name="Instance">0</param>
+                        </condition>
                     </conditions>
                     <actions>
-                        <action id="7" name="Set mirrored" sid="394557638440146" type="Player_Visuals">
-                            <param id="0" name="State">0</param>
+                        <action id="0" name="Spawn another object" sid="454006867167932" type="Dragon_Marker">
+                            <param id="0" name="Object">Dragon</param>
+                            <param id="1" name="Layer">&quot;Enemy&quot;</param>
+                            <param id="2" name="Image point">0</param>
+                        </action>
+                        <action id="-9" name="Destroy" sid="314659449641999" type="Dragon_Marker" />
+                        <action id="-10" name="Set value" sid="419354163229925" type="Dragon">
+                            <param id="0" name="Instance variable">Wait_Timer</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="0" name="Play" sid="906360122429611" type="Audio">
+                            <param id="0" name="Audio file">dragon_cry</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">-5</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
                         </action>
                     </actions>
                 </event-block>
             </sub-events>
         </event-block>
-        <event-block sid="723051258649985">
+        <event-block any="1" sid="401618903709852">
             <conditions>
-                <condition behavior="Fade" id="1" name="On fade-in finished" sid="699007681742380" type="Victory_Text" />
+                <condition id="-8" name="Is boolean instance variable set" sid="755561706119188" type="Player">
+                    <param id="0" name="Instance variable">Collided_This_Tick</param>
+                </condition>
+                <condition id="-8" name="Is boolean instance variable set" sid="164924623611780" type="Player">
+                    <param id="0" name="Instance variable">Moved_This_Tick</param>
+                </condition>
+                <condition id="-8" name="Is boolean instance variable set" sid="162299099759789" type="Player">
+                    <param id="0" name="Instance variable">Shielded_This_Tick</param>
+                </condition>
             </conditions>
             <actions>
-                <action id="0" name="Play" sid="259788180036146" type="Audio">
-                    <param id="0" name="Audio file">kids-cheering-fnaf-1-sound-effects-made-with-Voicemod</param>
-                    <param id="2" name="Loop">0</param>
-                    <param id="3" name="Volume">0</param>
-                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                <action id="-3" name="Create object" sid="827957386865781" type="System">
+                    <param id="0" name="Object to create">Turn</param>
+                    <param id="1" name="Layer">0</param>
+                    <param id="2" name="X">0</param>
+                    <param id="3" name="Y">0</param>
                 </action>
-                <action id="0" name="Play" sid="131163340596467" type="Audio">
-                    <param id="0" name="Audio file">musiquita-bailando</param>
-                    <param id="2" name="Loop">1</param>
-                    <param id="3" name="Volume">-5</param>
-                    <param id="1" name="Tag (optional)">&quot;Musiquita&quot;</param>
+                <action id="-16" name="Wait" sid="532368739536494" type="System">
+                    <param id="0" name="Seconds">0</param>
                 </action>
-                <action id="0" name="Call function" sid="575993482879403" type="Function">
-                    <param id="0" name="Name">&quot;FadeInAudio&quot;</param>
-                    <param id="1" name="Parameter {n}">&quot;Musiquita&quot;{###}0.30</param>
-                </action>
-                <action id="-15" name="Set visible" sid="323105941515096" type="Gatito_Bailando">
-                    <param id="0" name="Visibility">1</param>
-                </action>
-                <action id="-15" name="Set visible" sid="853855202372740" type="Gatito_Rebotando">
-                    <param id="0" name="Visibility">1</param>
-                </action>
-                <action id="-15" name="Set visible" sid="952495320940532" type="Cucaratsita">
-                    <param id="0" name="Visibility">1</param>
-                </action>
-                <action id="-16" name="Wait" sid="688669448681338" type="System">
-                    <param id="0" name="Seconds">2</param>
-                </action>
-                <action id="-15" name="Set visible" sid="443709635220742" type="Button">
-                    <param id="0" name="Visibility">1</param>
-                </action>
-                <action id="-15" name="Set visible" sid="670011608731028" type="Pixel_Font_Text">
-                    <param id="0" name="Visibility">1</param>
-                </action>
-                <action behavior="Fade" id="1" name="Start fade" sid="972733060216679" type="Button" />
-                <action behavior="Fade" id="1" name="Start fade" sid="707716104267905" type="Pixel_Font_Text" />
+                <action id="-9" name="Destroy" sid="955486395575551" type="Turn" />
             </actions>
         </event-block>
-        <event-block sid="745019545723723">
+        <event-block sid="622635963389349">
             <conditions>
-                <condition id="6" name="On object clicked" sid="509084614141823" type="Mouse">
-                    <param id="0" name="Mouse button">0</param>
-                    <param id="1" name="Click type">0</param>
-                    <param id="2" name="Object clicked">Button</param>
-                </condition>
-                <condition id="-7" name="Compare instance variable" sid="234659824986374" type="Button">
-                    <param id="0" name="Instance variable">Button_Name</param>
-                    <param id="1" name="Comparison">0</param>
-                    <param id="2" name="Value">&quot;To_Main_Menu&quot;</param>
-                </condition>
+                <condition id="-19" name="On destroyed" sid="475869521530358" type="Dragon" />
             </conditions>
             <actions>
-                <action id="-16" name="Wait" sid="862608342845624" type="System">
-                    <param id="0" name="Seconds">0.1</param>
-                </action>
-                <action id="-2" name="Go to layout" sid="298915597185730" type="System">
-                    <param id="0" name="Layout">Main Menu</param>
-                </action>
-                <action id="6" name="Stop" sid="575001748750394" type="Audio">
-                    <param id="0" name="Tag">&quot;Musiquita&quot;</param>
+                <action id="-9" name="Destroy" sid="610812659749057" type="Fake_Door2" />
+                <action id="0" name="Call function" sid="231275634260348" type="Function">
+                    <param id="0" name="Name">&quot;FadeOutAudio&quot;</param>
+                    <param id="1" name="Parameter {n}">&quot;Final_Zone_BGM&quot;{###}2</param>
                 </action>
             </actions>
+            <sub-events>
+                <event-block sid="253526428728781">
+                    <conditions>
+                        <condition id="-11" name="For Each" sid="354446018412088" type="System">
+                            <param id="0" name="Object">Warning</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Destroy" sid="201301110804905" type="Warning" />
+                    </actions>
+                </event-block>
+            </sub-events>
         </event-block>
     </events>
 </c2eventsheet>

@@ -192,6 +192,10 @@
                                             <param id="0" name="Instance variable">Collided_This_Tick</param>
                                             <param id="1" name="Value">1</param>
                                         </action>
+                                        <action id="0" name="Call function" sid="498995352108421" type="Function">
+                                            <param id="0" name="Name">&quot;OnCollision&quot;</param>
+                                            <param id="1" name="Parameter {n}">TileMovableSprites.UID</param>
+                                        </action>
                                     </actions>
                                 </event-block>
                                 <event-block sid="874855516082733">

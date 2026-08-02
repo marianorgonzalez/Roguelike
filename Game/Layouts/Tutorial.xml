@@ -82,7 +82,7 @@
                         <opacity>1</opacity>
                     </world>
                     <tilemap-data>
-                        <width>40</width>
+                        <width>53</width>
                         <height>40</height>
                         <max-width>53</max-width>
                         <max-height>40</max-height>
@@ -225,7 +225,7 @@
                         <opacity>1</opacity>
                     </world>
                     <tilemap-data>
-                        <width>40</width>
+                        <width>53</width>
                         <height>40</height>
                         <max-width>53</max-width>
                         <max-height>40</max-height>

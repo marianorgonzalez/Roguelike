@@ -274,6 +274,19 @@
                                             <param id="1" name="Value">Mage_Enemy.UID</param>
                                         </action>
                                     </actions>
+                                    <sub-events>
+                                        <event-block sid="166069502202985">
+                                            <conditions>
+                                                <condition id="1" name="Is overlapping another object" sid="700473482040881" type="Warning">
+                                                    <param id="0" name="Object">32xSolid</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="-9" name="Destroy" sid="672066331513917" type="Warning" />
+                                                <action id="-24" name="Stop loop" sid="809625667459010" type="System" />
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
                                 </event-block>
                                 <event-block sid="640649027863062">
                                     <conditions>
@@ -291,6 +304,19 @@
                                             <param id="1" name="Value">Mage_Enemy.UID</param>
                                         </action>
                                     </actions>
+                                    <sub-events>
+                                        <event-block sid="629273557083704">
+                                            <conditions>
+                                                <condition id="1" name="Is overlapping another object" sid="549570859770143" type="Warning">
+                                                    <param id="0" name="Object">32xSolid</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="-9" name="Destroy" sid="678548844663657" type="Warning" />
+                                                <action id="-24" name="Stop loop" sid="999218987954241" type="System" />
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
                                 </event-block>
                             </sub-events>
                         </event-block>

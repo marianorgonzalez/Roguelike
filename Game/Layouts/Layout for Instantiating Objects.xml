@@ -115,28 +115,6 @@
                         <opacity>1</opacity>
                     </world>
                 </instance>
-                <instance type="Moneda" uid="12">
-                    <properties>
-                        <initial-visibility>Visible</initial-visibility>
-                        <initial-animation>Default</initial-animation>
-                        <initial-frame>0</initial-frame>
-                        <collisions>Enabled</collisions>
-                    </properties>
-                    <blend-mode>0</blend-mode>
-                    <effect-fallback>0</effect-fallback>
-                    <world>
-                        <x>685</x>
-                        <y>145</y>
-                        <z>0</z>
-                        <width>16</width>
-                        <height>16</height>
-                        <depth>0</depth>
-                        <hotspotX>0.5</hotspotX>
-                        <hotspotY>0.5</hotspotY>
-                        <angle>0</angle>
-                        <opacity>1</opacity>
-                    </world>
-                </instance>
                 <instance type="Room_Data" uid="13">
                     <properties>
                         <initial-visibility>Visible</initial-visibility>
@@ -1379,6 +1357,7 @@
                         <Pickup_Text></Pickup_Text>
                         <Price>0</Price>
                         <Must_Be_Bought>false</Must_Be_Bought>
+                        <Is_Equipment>false</Is_Equipment>
                         <Amount>0</Amount>
                     </instance-variables>
                     <behavior-instances>
@@ -1586,6 +1565,7 @@
                         <Pickup_Text>Revive 1 vez al morir</Pickup_Text>
                         <Price>30</Price>
                         <Must_Be_Bought>false</Must_Be_Bought>
+                        <Is_Equipment>true</Is_Equipment>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="Solid">
@@ -1621,6 +1601,7 @@
                         <Pickup_Text>+2 Salud</Pickup_Text>
                         <Price>20</Price>
                         <Must_Be_Bought>false</Must_Be_Bought>
+                        <Is_Equipment>true</Is_Equipment>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="Solid">
@@ -1656,6 +1637,7 @@
                         <Pickup_Text>Bloquea mas seguido</Pickup_Text>
                         <Price>10</Price>
                         <Must_Be_Bought>false</Must_Be_Bought>
+                        <Is_Equipment>true</Is_Equipment>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="Solid">
@@ -1691,6 +1673,7 @@
                         <Pickup_Text>+1 Salud</Pickup_Text>
                         <Price>10</Price>
                         <Must_Be_Bought>false</Must_Be_Bought>
+                        <Is_Equipment>true</Is_Equipment>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="Solid">
@@ -1726,6 +1709,7 @@
                         <Pickup_Text>+2 Daño</Pickup_Text>
                         <Price>20</Price>
                         <Must_Be_Bought>false</Must_Be_Bought>
+                        <Is_Equipment>true</Is_Equipment>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="Solid">
@@ -1761,6 +1745,7 @@
                         <Pickup_Text>+2 Salud</Pickup_Text>
                         <Price>20</Price>
                         <Must_Be_Bought>false</Must_Be_Bought>
+                        <Is_Equipment>true</Is_Equipment>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="Solid">
@@ -1796,6 +1781,7 @@
                         <Pickup_Text>Restaura toda tu salud</Pickup_Text>
                         <Price>10</Price>
                         <Must_Be_Bought>false</Must_Be_Bought>
+                        <Is_Equipment>false</Is_Equipment>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="Solid">
@@ -1831,6 +1817,7 @@
                         <Pickup_Text>+1 Salud</Pickup_Text>
                         <Price>10</Price>
                         <Must_Be_Bought>false</Must_Be_Bought>
+                        <Is_Equipment>true</Is_Equipment>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="Solid">
@@ -1866,6 +1853,7 @@
                         <Pickup_Text>+1 Salud</Pickup_Text>
                         <Price>10</Price>
                         <Must_Be_Bought>false</Must_Be_Bought>
+                        <Is_Equipment>true</Is_Equipment>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="Solid">
@@ -1901,6 +1889,7 @@
                         <Pickup_Text>+1 Salud</Pickup_Text>
                         <Price>10</Price>
                         <Must_Be_Bought>false</Must_Be_Bought>
+                        <Is_Equipment>true</Is_Equipment>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="Solid">
@@ -1936,6 +1925,7 @@
                         <Pickup_Text>+1 Daño</Pickup_Text>
                         <Price>12</Price>
                         <Must_Be_Bought>false</Must_Be_Bought>
+                        <Is_Equipment>true</Is_Equipment>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="Solid">
@@ -1971,6 +1961,7 @@
                         <Pickup_Text>Bloquea mas seguido</Pickup_Text>
                         <Price>10</Price>
                         <Must_Be_Bought>false</Must_Be_Bought>
+                        <Is_Equipment>true</Is_Equipment>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="Solid">
@@ -2148,6 +2139,17 @@
                         <initial-frame>0</initial-frame>
                         <collisions>Enabled</collisions>
                     </properties>
+                    <behavior-instances>
+                        <behavior-instance type="Fade">
+                            <properties>
+                                <active-at-start>No</active-at-start>
+                                <fade-in-time>0</fade-in-time>
+                                <wait-time>0</wait-time>
+                                <fade-out-time>0.5</fade-out-time>
+                                <destroy>After fade out</destroy>
+                            </properties>
+                        </behavior-instance>
+                    </behavior-instances>
                     <blend-mode>0</blend-mode>
                     <effect-fallback>0</effect-fallback>
                     <world>
@@ -2159,28 +2161,6 @@
                         <depth>0</depth>
                         <hotspotX>0.521739125</hotspotX>
                         <hotspotY>0.5</hotspotY>
-                        <angle>0</angle>
-                        <opacity>1</opacity>
-                    </world>
-                </instance>
-                <instance type="Sprite8" uid="85">
-                    <properties>
-                        <initial-visibility>Visible</initial-visibility>
-                        <initial-animation>Default</initial-animation>
-                        <initial-frame>0</initial-frame>
-                        <collisions>Enabled</collisions>
-                    </properties>
-                    <blend-mode>0</blend-mode>
-                    <effect-fallback>0</effect-fallback>
-                    <world>
-                        <x>646</x>
-                        <y>198</y>
-                        <z>0</z>
-                        <width>32</width>
-                        <height>32</height>
-                        <depth>0</depth>
-                        <hotspotX>8.5</hotspotX>
-                        <hotspotY>9</hotspotY>
                         <angle>0</angle>
                         <opacity>1</opacity>
                     </world>
@@ -2205,8 +2185,8 @@
                         <Tiles_Per_Move>1</Tiles_Per_Move>
                         <Horizontal_Direction>0</Horizontal_Direction>
                         <Vertical_Direction>0</Vertical_Direction>
-                        <Health>10</Health>
-                        <Damage>1</Damage>
+                        <Health>20</Health>
+                        <Damage>2</Damage>
                         <Damages_On_Contact>false</Damages_On_Contact>
                         <Min_Floor>100</Min_Floor>
                         <Is_Dying>false</Is_Dying>
@@ -2215,7 +2195,7 @@
                         <Wait_Timer>0</Wait_Timer>
                         <Fire_Breath_Range>5</Fire_Breath_Range>
                         <Angle_Of_Dragon_To_Player>0</Angle_Of_Dragon_To_Player>
-                        <Attack_Range>64</Attack_Range>
+                        <Attack_Range>128</Attack_Range>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="CollisionRaycast">
@@ -2371,6 +2351,129 @@
                         <z>0</z>
                         <width>192</width>
                         <height>32</height>
+                        <depth>0</depth>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="Pixel_Font_Text" uid="12">
+                    <properties>
+                        <text></text>
+                        <initial-visibility>Visible</initial-visibility>
+                        <font>Arial,-96,400,0</font>
+                        <color>255,255,255</color>
+                        <horizontal-alignment>Center</horizontal-alignment>
+                        <vertical-alignment>Center</vertical-alignment>
+                        <hotspot>Center</hotspot>
+                        <wrapping>Word</wrapping>
+                        <line-height>0</line-height>
+                    </properties>
+                    <instance-variables>
+                        <Glow_On_Hover>false</Glow_On_Hover>
+                        <Target_Layout></Target_Layout>
+                        <Use_Pixel_Font>true</Use_Pixel_Font>
+                    </instance-variables>
+                    <behavior-instances>
+                        <behavior-instance type="Fade">
+                            <properties>
+                                <active-at-start>No</active-at-start>
+                                <fade-in-time>0</fade-in-time>
+                                <wait-time>0</wait-time>
+                                <fade-out-time>1</fade-out-time>
+                                <destroy>After fade out</destroy>
+                            </properties>
+                        </behavior-instance>
+                    </behavior-instances>
+                    <effect-instances>
+                        <effect-instance type="GlowHorizontal">
+                            <parameters>
+                                <intensity>0</intensity>
+                            </parameters>
+                        </effect-instance>
+                        <effect-instance type="Sharpen">
+                            <parameters>
+                                <intensity>0</intensity>
+                            </parameters>
+                        </effect-instance>
+                        <effect-instance type="Warp">
+                            <parameters>
+                                <x-amplitude>0</x-amplitude>
+                                <x-frequency>0</x-frequency>
+                                <x-speed>0</x-speed>
+                                <y-amplitude>0</y-amplitude>
+                                <y-frequency>0</y-frequency>
+                                <y-speed>0</y-speed>
+                            </parameters>
+                        </effect-instance>
+                    </effect-instances>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>579.239440918</x>
+                        <y>19.711166382</y>
+                        <z>0</z>
+                        <width>503</width>
+                        <height>278</height>
+                        <depth>0</depth>
+                        <hotspotX>0.5</hotspotX>
+                        <hotspotY>0.5</hotspotY>
+                        <angle>0</angle>
+                        <opacity>1</opacity>
+                    </world>
+                </instance>
+                <instance type="Victory_Text" uid="197">
+                    <properties>
+                        <text>¡Has Ganado!</text>
+                        <initial-visibility>Visible</initial-visibility>
+                        <font>Times New Roman,-21,400,0</font>
+                        <color>255,255,255</color>
+                        <horizontal-alignment>Center</horizontal-alignment>
+                        <vertical-alignment>Center</vertical-alignment>
+                        <hotspot>Center</hotspot>
+                        <wrapping>Word</wrapping>
+                        <line-height>0</line-height>
+                    </properties>
+                    <instance-variables>
+                        <Name>0</Name>
+                    </instance-variables>
+                    <behavior-instances>
+                        <behavior-instance type="Fade">
+                            <properties>
+                                <active-at-start>Yes</active-at-start>
+                                <fade-in-time>0.5</fade-in-time>
+                                <wait-time>0</wait-time>
+                                <fade-out-time>0</fade-out-time>
+                                <destroy>No</destroy>
+                            </properties>
+                        </behavior-instance>
+                    </behavior-instances>
+                    <effect-instances>
+                        <effect-instance type="Warp">
+                            <parameters>
+                                <x-amplitude>5</x-amplitude>
+                                <x-frequency>25</x-frequency>
+                                <x-speed>2</x-speed>
+                                <y-amplitude>5</y-amplitude>
+                                <y-frequency>25</y-frequency>
+                                <y-speed>2</y-speed>
+                            </parameters>
+                        </effect-instance>
+                        <effect-instance type="Sharpen">
+                            <parameters>
+                                <intensity>1</intensity>
+                            </parameters>
+                        </effect-instance>
+                    </effect-instances>
+                    <blend-mode>0</blend-mode>
+                    <effect-fallback>0</effect-fallback>
+                    <world>
+                        <x>697.876403809</x>
+                        <y>133.346984863</y>
+                        <z>0</z>
+                        <width>316.362548828</width>
+                        <height>40.909072876</height>
                         <depth>0</depth>
                         <hotspotX>0.5</hotspotX>
                         <hotspotY>0.5</hotspotY>

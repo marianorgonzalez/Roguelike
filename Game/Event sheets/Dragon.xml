@@ -27,24 +27,8 @@
                     </conditions>
                     <actions />
                     <sub-events>
-                        <event-block sid="438095088266184">
-                            <conditions>
-                                <condition id="-7" name="Compare instance variable" sid="910673446702399" type="Dragon">
-                                    <param id="0" name="Instance variable">Wait_Timer</param>
-                                    <param id="1" name="Comparison">4</param>
-                                    <param id="2" name="Value">0</param>
-                                </condition>
-                            </conditions>
-                            <actions>
-                                <action id="-12" name="Subtract from" sid="550108767380729" type="Dragon">
-                                    <param id="0" name="Instance variable">Wait_Timer</param>
-                                    <param id="1" name="Value">1</param>
-                                </action>
-                            </actions>
-                        </event-block>
                         <event-block sid="315457323229305">
                             <conditions>
-                                <condition id="-22" name="Else" sid="698925961722278" type="System" />
                                 <condition id="-8" name="Is boolean instance variable set" sid="181993658934491" type="Dragon">
                                     <param id="0" name="Instance variable">Should_Attack</param>
                                 </condition>
@@ -59,10 +43,6 @@
                                     <param id="2" name="Loop">0</param>
                                     <param id="3" name="Volume">-15</param>
                                     <param id="1" name="Tag (optional)">&quot;&quot;</param>
-                                </action>
-                                <action id="-10" name="Set value" sid="724889588162215" type="Dragon">
-                                    <param id="0" name="Instance variable">Wait_Timer</param>
-                                    <param id="1" name="Value">3</param>
                                 </action>
                             </actions>
                             <sub-events>
@@ -115,24 +95,31 @@
                                 </event-block>
                             </sub-events>
                         </event-block>
+                        <event-block sid="470559814908425">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="629717955203342" type="System" />
+                                <condition id="-7" name="Compare instance variable" sid="970514875487672" type="Dragon">
+                                    <param id="0" name="Instance variable">Wait_Timer</param>
+                                    <param id="1" name="Comparison">4</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-12" name="Subtract from" sid="812024123280132" type="Dragon">
+                                    <param id="0" name="Instance variable">Wait_Timer</param>
+                                    <param id="1" name="Value">1</param>
+                                </action>
+                                <action behavior="Fade" id="1" name="Start fade" sid="951234143439222" type="DragonFire" />
+                            </actions>
+                        </event-block>
                         <event-block sid="657542543379338">
                             <conditions>
                                 <condition id="-22" name="Else" sid="381272700329182" type="System" />
                             </conditions>
                             <actions>
-                                <action id="0" name="Call function" sid="332890121210603" type="Function">
-                                    <param id="0" name="Name">&quot;MoveTowardPlayer&quot;</param>
-                                    <param id="1" name="Parameter {n}">Dragon.UID</param>
-                                </action>
-                                <action id="-10" name="Set value" sid="627145503502516" type="Dragon">
+                                <action id="-10" name="Set value" sid="540132132030196" type="Dragon">
                                     <param id="0" name="Instance variable">Angle_Of_Dragon_To_Player</param>
                                     <param id="1" name="Value">angle(Dragon.X, Dragon.Y, Player.X, Player.Y)</param>
-                                </action>
-                                <action id="0" name="Play" sid="369853486543529" type="Audio">
-                                    <param id="0" name="Audio file">dragon_walk_01</param>
-                                    <param id="2" name="Loop">0</param>
-                                    <param id="3" name="Volume">-15</param>
-                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
                                 </action>
                             </actions>
                             <sub-events>
@@ -140,7 +127,7 @@
                                     <conditions>
                                         <condition id="-8" name="Compare two values" sid="531227432886871" type="System">
                                             <param id="0" name="First value">distance(Dragon.X, Dragon.Y, Player.X, Player.Y)</param>
-                                            <param id="1" name="Comparison">5</param>
+                                            <param id="1" name="Comparison">3</param>
                                             <param id="2" name="Second value">Dragon.Attack_Range</param>
                                         </condition>
                                     </conditions>
@@ -245,6 +232,23 @@
                                         </event-block>
                                     </sub-events>
                                 </event-block>
+                                <event-block sid="356383468644318">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="884375947796807" type="System" />
+                                    </conditions>
+                                    <actions>
+                                        <action id="0" name="Call function" sid="636524879603941" type="Function">
+                                            <param id="0" name="Name">&quot;MoveTowardPlayer&quot;</param>
+                                            <param id="1" name="Parameter {n}">Dragon.UID</param>
+                                        </action>
+                                        <action id="0" name="Play" sid="324289133861780" type="Audio">
+                                            <param id="0" name="Audio file">dragon_walk_01</param>
+                                            <param id="2" name="Loop">0</param>
+                                            <param id="3" name="Volume">-15</param>
+                                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
                             </sub-events>
                         </event-block>
                     </sub-events>
@@ -265,13 +269,18 @@
                             <param id="0" name="Unique ID">Function.Param(0)</param>
                         </condition>
                     </conditions>
-                    <actions />
+                    <actions>
+                        <action id="-10" name="Set value" sid="562820974816233" type="Dragon">
+                            <param id="0" name="Instance variable">Wait_Timer</param>
+                            <param id="1" name="Value">2</param>
+                        </action>
+                    </actions>
                     <sub-events>
                         <event-block sid="464153338580352">
                             <conditions>
                                 <condition id="-10" name="For" sid="739197480302531" type="System">
                                     <param id="0" name="Name">&quot;horizontal_range&quot;</param>
-                                    <param id="1" name="Start index">Function.Param(1)</param>
+                                    <param id="1" name="Start index">0</param>
                                     <param id="2" name="End index">Dragon.Fire_Breath_Range * Function.Param(1)</param>
                                 </condition>
                             </conditions>
@@ -329,13 +338,18 @@
                             <param id="0" name="Unique ID">Dragon.UID</param>
                         </condition>
                     </conditions>
-                    <actions />
+                    <actions>
+                        <action id="-10" name="Set value" sid="957023057512851" type="Dragon">
+                            <param id="0" name="Instance variable">Wait_Timer</param>
+                            <param id="1" name="Value">2</param>
+                        </action>
+                    </actions>
                     <sub-events>
                         <event-block sid="365725928530574">
                             <conditions>
                                 <condition id="-10" name="For" sid="127426153134091" type="System">
                                     <param id="0" name="Name">&quot;vertical_range&quot;</param>
-                                    <param id="1" name="Start index">Function.Param(1)</param>
+                                    <param id="1" name="Start index">0</param>
                                     <param id="2" name="End index">Dragon.Fire_Breath_Range * Function.Param(1)</param>
                                 </condition>
                             </conditions>
@@ -393,7 +407,12 @@
                             <param id="0" name="Unique ID">Function.Param(0)</param>
                         </condition>
                     </conditions>
-                    <actions />
+                    <actions>
+                        <action id="-10" name="Set value" sid="504611408073263" type="Dragon">
+                            <param id="0" name="Instance variable">Wait_Timer</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                    </actions>
                     <sub-events>
                         <event-block sid="362398150968796">
                             <conditions>
@@ -455,7 +474,7 @@
                 </condition>
             </conditions>
             <actions>
-                <action id="-9" name="Destroy" sid="706630128962882" type="DragonFire" />
+                <action behavior="Fade" id="1" name="Start fade" sid="776609828583615" type="DragonFire" />
             </actions>
         </event-block>
     </events>

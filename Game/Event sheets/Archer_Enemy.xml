@@ -176,6 +176,19 @@
                                     <param id="1" name="Value">Archer_Enemy.UID</param>
                                 </action>
                             </actions>
+                            <sub-events>
+                                <event-block sid="341736473675777">
+                                    <conditions>
+                                        <condition id="1" name="Is overlapping another object" sid="953935616395061" type="Warning">
+                                            <param id="0" name="Object">32xSolid</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-9" name="Destroy" sid="585442263547629" type="Warning" />
+                                        <action id="-24" name="Stop loop" sid="959654962308077" type="System" />
+                                    </actions>
+                                </event-block>
+                            </sub-events>
                         </event-block>
                     </sub-events>
                 </event-block>

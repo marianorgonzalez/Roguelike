@@ -36,14 +36,12 @@
         <behavior author="Scirra" id="solid" version="1">Solid</behavior>
     </used-behaviors>
     <used-effects>
-        <effect author="Scirra" id="blurhorizontal">Blur Horizontal</effect>
         <effect author="Scirra" id="brightness">Brightness</effect>
         <effect author="Brad Larson" id="bulge">Bulge</effect>
         <effect author="Anata" id="crt shader">CRT shader</effect>
         <effect author="Scirra" id="glowhorizontal">Glow Horizontal</effect>
         <effect author="Scirra" id="noise">Noise</effect>
         <effect author="R0J0hound" id="outline">Outline</effect>
-        <effect author="Scirra" id="pixellate">Pixellate</effect>
         <effect author="Brad Larson" id="sharpen">Sharpen</effect>
         <effect author="Scirra" id="tint">Tint</effect>
         <effect author="Brad Larson" id="vignette">Vignette</effect>
@@ -258,6 +256,78 @@
                         </frame>
                     </animation>
                 </animation-folder>
+            </object-type>
+            <object-type name="Merchant" sid="711003663871522">
+                <plugin id="Sprite" />
+                <behaviors>
+                    <behavior-type name="Solid" sid="836981125168925">
+                        <behavior id="solid" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="722693652093496" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\rogues.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Torch" sid="914879896495297">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="6" loop="1" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="486792064057618" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.6" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\animated-tiles.png">
+                            <image-point name="Light" x="0.5" y="0.3" />
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.636364" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.666667" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.652174" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.578947" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.555556" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="MainMenuBackground" sid="910736063660841">
+                <plugin id="TiledBg" />
+                <behaviors>
+                    <behavior-type name="Bullet" sid="739404373663846">
+                        <behavior id="Bullet" />
+                    </behavior-type>
+                </behaviors>
+                <effects>
+                    <effect-type name="Vignette">
+                        <effect id="vignette" />
+                    </effect-type>
+                    <effect-type name="Bulge">
+                        <effect id="bulge" />
+                    </effect-type>
+                    <effect-type name="Brightness">
+                        <effect id="brightness" />
+                    </effect-type>
+                </effects>
+                <texture original-source="C:\Users\PC\Downloads\32rogues\tiles.png" />
+            </object-type>
+            <object-type name="Fake_Door" sid="249787263217221">
+                <plugin id="TiledBg" />
+                <instance-variables>
+                    <instance-variable name="Associated_Enemy" sid="160546266719461" type="number" />
+                </instance-variables>
+                <behaviors>
+                    <behavior-type name="Solid" sid="377030068187774">
+                        <behavior id="solid" />
+                    </behavior-type>
+                </behaviors>
+                <texture original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\tiles.png" />
+            </object-type>
+            <object-type name="Fake_Door2" sid="640867027292574">
+                <plugin id="TiledBg" />
+                <instance-variables>
+                    <instance-variable name="Associated_Enemy" sid="190980167420180" type="number" />
+                </instance-variables>
+                <behaviors>
+                    <behavior-type name="Solid" sid="583770782263698">
+                        <behavior id="solid" />
+                    </behavior-type>
+                </behaviors>
+                <texture original-source="C:\Users\PC\Downloads\32rogues\tiles.png" />
             </object-type>
         </object-folder>
         <object-folder name="Player">
@@ -651,6 +721,54 @@
                     </animation>
                 </animation-folder>
             </object-type>
+            <object-type name="Cursor_Default" sid="984682634167559">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="918078782711662" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\cursor_idle.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Cursor_Select" sid="311110703452645">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="789695704409751" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\cursor_select.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Tutorial_Message" sid="933284363925347">
+                <plugin id="Text" />
+                <instance-variables>
+                    <instance-variable name="Associated_Enemy" sid="255361622049910" type="number" />
+                </instance-variables>
+            </object-type>
+            <object-type name="Victory_Text" sid="595608563988661">
+                <plugin id="Text" />
+                <instance-variables>
+                    <instance-variable name="Name" sid="474421367286165" type="number" />
+                </instance-variables>
+                <behaviors>
+                    <behavior-type name="Fade" sid="946040603970308">
+                        <behavior id="Fade" />
+                    </behavior-type>
+                </behaviors>
+                <effects>
+                    <effect-type name="Warp">
+                        <effect id="warp" />
+                    </effect-type>
+                    <effect-type name="Sharpen">
+                        <effect id="sharpen" />
+                    </effect-type>
+                </effects>
+            </object-type>
+            <object-type name="PanelTextoTutorial" sid="438454512848433">
+                <plugin id="NinePatch" />
+                <instance-variables>
+                    <instance-variable name="Assigned_Text" sid="945298802603141" type="number" />
+                </instance-variables>
+                <texture original-source="C:\Users\PC\Downloads\panel.png" />
+            </object-type>
         </object-folder>
         <object-folder name="VFX">
             <object-type name="Dust_Particle" sid="402623488970005">
@@ -719,6 +837,130 @@
                                 <point x="0" y="0.5" />
                             </collision-poly>
                         </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="DragonFire" sid="534940281576120">
+                <plugin id="Sprite" />
+                <behaviors>
+                    <behavior-type name="Fade" sid="440206783209747">
+                        <behavior id="Fade" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="4" loop="0" name="Default" pingpong="0" repeatcount="3" repeatto="0" sid="141350715209725" speed="10">
+                        <frame duration="1" hotspotX="0.521739" hotspotY="0.5" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                        <frame duration="1" hotspotX="0.521739" hotspotY="0.515152" original-source="C:\Users\PC\Downloads\Roguelike\Free Effect Bullet Impact Explosion 32x32 V1\Red Effect Bullet Impact Explosion 32x32.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="0.969697" />
+                                <point x="1" y="0.969697" />
+                                <point x="0" y="0.969697" />
+                                <point x="0" y="0.969697" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="VFX_Arrow" sid="257130411620674">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="5" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="341842372549218" speed="30">
+                        <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\SP400_nyknck\SP402_nyknck\SP402_01.png">
+                            <collision-poly>
+                                <point x="0.671875" y="1" />
+                                <point x="0.328125" y="1" />
+                                <point x="0.328125" y="0" />
+                                <point x="0.671875" y="0" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\SP400_nyknck\SP402_nyknck\SP402_02.png">
+                            <collision-poly>
+                                <point x="0.671875" y="1" />
+                                <point x="0.328125" y="1" />
+                                <point x="0.328125" y="0" />
+                                <point x="0.671875" y="0" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\SP400_nyknck\SP402_nyknck\SP402_03.png">
+                            <collision-poly>
+                                <point x="0.671875" y="1" />
+                                <point x="0.328125" y="1" />
+                                <point x="0.328125" y="0" />
+                                <point x="0.671875" y="0" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\SP400_nyknck\SP402_nyknck\SP402_04.png">
+                            <collision-poly>
+                                <point x="0.671875" y="1" />
+                                <point x="0.328125" y="1" />
+                                <point x="0.328125" y="0" />
+                                <point x="0.671875" y="0" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\SP400_nyknck\SP402_nyknck\SP402_05.png">
+                            <collision-poly>
+                                <point x="0.5375" y="1" />
+                                <point x="0.2625" y="1" />
+                                <point x="0.2625" y="0" />
+                                <point x="0.5375" y="0" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="VFX_Explosion" sid="527300538410097">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="4" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="149677892211884" speed="30">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\FE1001\FE1001_01.png" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\FE1001\FE1001_02.png" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\FE1001\FE1001_03.png" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\FE1001\FE1001_04.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="TorchLight" sid="516126217582820">
+                <plugin id="Sprite" />
+                <behaviors>
+                    <behavior-type name="Sine" sid="836127144276091">
+                        <behavior id="Sin" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="571281620645170" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="VFX_Fireball" sid="876254697636473">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="5" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="247790201147187" speed="30">
+                        <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\VFX_Fireball\Default\000.png" />
+                        <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\VFX_Fireball\Default\001.png" />
+                        <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\VFX_Fireball\Default\002.png" />
+                        <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\VFX_Fireball\Default\003.png" />
+                        <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\VFX_Fireball\Default\004.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="PointLight" sid="472386339316364">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="Persist" sid="829252009959327" type="boolean" />
+                </instance-variables>
+                <behaviors>
+                    <behavior-type name="Pin" sid="608404976149184">
+                        <behavior id="Pin" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="787265097973805" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
                     </animation>
                 </animation-folder>
             </object-type>
@@ -794,6 +1036,20 @@
                 </instance-variables>
                 <texture original-source="C:\Users\Alumno\Downloads\RogueLike\RogueLike\Game\Textures\Room_Data.png" />
                 <tiles />
+            </object-type>
+            <object-type name="TriggerTextoTutorial" sid="774812826347712">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="Texto_A_Habilitar" sid="676364653099177" type="number" />
+                </instance-variables>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="937660534238053" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type global="1" name="PickedupItems" sid="952993771324474">
+                <plugin id="Dictionary" />
             </object-type>
         </object-folder>
         <object-folder name="Pickups">
@@ -1032,635 +1288,29 @@
                 </animation-folder>
             </object-type>
         </object-folder>
-        <object-type name="Moneda" sid="685354592575505">
+        <object-type name="Torch_Marker" sid="223767868132215">
             <plugin id="Sprite" />
             <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="499043564875501" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Alumno\Downloads\Roguelike-main\Game\Files\Super_Mario_Bros._coin_edited.png">
-                        <collision-poly>
-                            <point x="0.0980392" y="0.0909091" />
-                            <point x="0.490196" y="0" />
-                            <point x="0.901961" y="0.0909091" />
-                            <point x="1" y="0.490909" />
-                            <point x="0.901961" y="0.909091" />
-                            <point x="0.490196" y="1" />
-                            <point x="0.0980392" y="0.909091" />
-                            <point x="0" y="0.490909" />
-                        </collision-poly>
-                    </frame>
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Sprite2" sid="817496924500069">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="364407576252726" speed="5">
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="591482636169952" speed="5">
                     <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
                 </animation>
             </animation-folder>
         </object-type>
-        <object-type name="Victory_Text" sid="595608563988661">
-            <plugin id="Text" />
-            <instance-variables>
-                <instance-variable name="Name" sid="474421367286165" type="number" />
-            </instance-variables>
-            <behaviors>
-                <behavior-type name="Fade" sid="946040603970308">
-                    <behavior id="Fade" />
-                </behavior-type>
-            </behaviors>
-        </object-type>
-        <object-type name="Gatito_Bailando" sid="207449542444792">
+        <object-type name="Dragon_Trigger" sid="567476826353953">
             <plugin id="Sprite" />
             <animation-folder>
-                <animation framecount="145" loop="1" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="354437224947420" speed="40">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\cool-fun.gif" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="833422376917398" speed="5">
                     <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
                 </animation>
             </animation-folder>
         </object-type>
-        <object-type name="Gatito_Rebotando" sid="266603003284836">
+        <object-type name="Dragon_Marker" sid="699660236968414">
             <plugin id="Sprite" />
             <animation-folder>
-                <animation framecount="73" loop="1" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="722557616647011" speed="40">
-                    <frame duration="1" hotspotX="0.369565" hotspotY="0.173913" original-source="C:\Users\Maria\Downloads\transparent-cat.gif">
-                        <collision-poly>
-                            <point x="0.304348" y="0.0724638" />
-                            <point x="0.369565" y="0.057971" />
-                            <point x="0.456522" y="0.057971" />
-                            <point x="0.630435" y="0.173913" />
-                            <point x="0.891304" y="0.57971" />
-                            <point x="0.369565" y="0.985507" />
-                            <point x="0.0869565" y="0.42029" />
-                            <point x="0.0652174" y="0.173913" />
-                        </collision-poly>
-                    </frame>
-                    <frame duration="1" hotspotX="0.369565" hotspotY="0.173913" />
-                    <frame duration="1" hotspotX="0.428571" hotspotY="0.359551" />
-                    <frame duration="1" hotspotX="0.486842" hotspotY="0.40625" />
-                    <frame duration="1" hotspotX="0.428571" hotspotY="0.47" />
-                    <frame duration="1" hotspotX="0.423729" hotspotY="0.474227" />
-                    <frame duration="1" hotspotX="0.520548" hotspotY="0.408602" />
-                    <frame duration="1" hotspotX="0.528302" hotspotY="0.329114" />
-                    <frame duration="1" hotspotX="0.631579" hotspotY="0.324675" />
-                    <frame duration="1" hotspotX="0.609756" hotspotY="0.361446" />
-                    <frame duration="1" hotspotX="0.531646" hotspotY="0.454545" />
-                    <frame duration="1" hotspotX="0.521739" hotspotY="0.484848" />
-                    <frame duration="1" hotspotX="0.490196" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.480519" hotspotY="0.472527" />
-                    <frame duration="1" hotspotX="0.469388" hotspotY="0.368421" />
-                    <frame duration="1" hotspotX="0.526316" hotspotY="0.367089" />
-                    <frame duration="1" hotspotX="0.530303" hotspotY="0.421687" />
-                    <frame duration="1" hotspotX="0.487805" hotspotY="0.473118" />
-                    <frame duration="1" hotspotX="0.4" hotspotY="0.55" />
-                    <frame duration="1" hotspotX="0.383333" hotspotY="0.595745" />
-                    <frame duration="1" hotspotX="0.409639" hotspotY="0.552083" />
-                    <frame duration="1" hotspotX="0.343284" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.307692" hotspotY="0.45679" />
-                    <frame duration="1" hotspotX="0.203704" hotspotY="0.4625" />
-                    <frame duration="1" hotspotX="0.32" hotspotY="0.55914" />
-                    <frame duration="1" hotspotX="0.38961" hotspotY="0.565657" />
-                    <frame duration="1" hotspotX="0.211538" hotspotY="0.6" />
-                    <frame duration="1" hotspotX="0.2" hotspotY="0.595745" />
-                    <frame duration="1" hotspotX="0.287879" hotspotY="0.506024" />
-                    <frame duration="1" hotspotX="0.2" hotspotY="0.4875" />
-                    <frame duration="1" hotspotX="0.304348" hotspotY="0.523256" />
-                    <frame duration="1" hotspotX="0.361446" hotspotY="0.568421" />
-                    <frame duration="1" hotspotX="0.352941" hotspotY="0.575758" />
-                    <frame duration="1" hotspotX="0.282609" hotspotY="0.619565" />
-                    <frame duration="1" hotspotX="0.224138" hotspotY="0.581395" />
-                    <frame duration="1" hotspotX="0.292308" hotspotY="0.525" />
-                    <frame duration="1" hotspotX="0.225" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.292683" hotspotY="0.544304" />
-                    <frame duration="1" hotspotX="0.225" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.292308" hotspotY="0.525" />
-                    <frame duration="1" hotspotX="0.224138" hotspotY="0.581395" />
-                    <frame duration="1" hotspotX="0.282609" hotspotY="0.619565" />
-                    <frame duration="1" hotspotX="0.352941" hotspotY="0.575758" />
-                    <frame duration="1" hotspotX="0.361446" hotspotY="0.568421" />
-                    <frame duration="1" hotspotX="0.304348" hotspotY="0.523256" />
-                    <frame duration="1" hotspotX="0.2" hotspotY="0.4875" />
-                    <frame duration="1" hotspotX="0.287879" hotspotY="0.506024" />
-                    <frame duration="1" hotspotX="0.2" hotspotY="0.595745" />
-                    <frame duration="1" hotspotX="0.211538" hotspotY="0.6" />
-                    <frame duration="1" hotspotX="0.38961" hotspotY="0.565657" />
-                    <frame duration="1" hotspotX="0.32" hotspotY="0.55914" />
-                    <frame duration="1" hotspotX="0.203704" hotspotY="0.4625" />
-                    <frame duration="1" hotspotX="0.307692" hotspotY="0.45679" />
-                    <frame duration="1" hotspotX="0.343284" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.409639" hotspotY="0.552083" />
-                    <frame duration="1" hotspotX="0.383333" hotspotY="0.595745" />
-                    <frame duration="1" hotspotX="0.4" hotspotY="0.55" />
-                    <frame duration="1" hotspotX="0.487805" hotspotY="0.473118" />
-                    <frame duration="1" hotspotX="0.530303" hotspotY="0.421687" />
-                    <frame duration="1" hotspotX="0.526316" hotspotY="0.367089" />
-                    <frame duration="1" hotspotX="0.469388" hotspotY="0.368421" />
-                    <frame duration="1" hotspotX="0.480519" hotspotY="0.472527" />
-                    <frame duration="1" hotspotX="0.490196" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.521739" hotspotY="0.484848" />
-                    <frame duration="1" hotspotX="0.531646" hotspotY="0.454545" />
-                    <frame duration="1" hotspotX="0.609756" hotspotY="0.361446" />
-                    <frame duration="1" hotspotX="0.631579" hotspotY="0.324675" />
-                    <frame duration="1" hotspotX="0.528302" hotspotY="0.329114" />
-                    <frame duration="1" hotspotX="0.520548" hotspotY="0.408602" />
-                    <frame duration="1" hotspotX="0.423729" hotspotY="0.474227" />
-                    <frame duration="1" hotspotX="0.428571" hotspotY="0.47" />
-                    <frame duration="1" hotspotX="0.486842" hotspotY="0.40625" />
-                    <frame duration="1" hotspotX="0.428571" hotspotY="0.359551" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Cucaratsita" sid="499329427198297">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="35" loop="1" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="777937986809259" speed="30">
-                    <frame duration="1" hotspotX="0.662162" hotspotY="0.658537" />
-                    <frame duration="1" hotspotX="0.7" hotspotY="0.66129" />
-                    <frame duration="1" hotspotX="0.705882" hotspotY="0.661417" />
-                    <frame duration="1" hotspotX="0.628571" hotspotY="0.632813" />
-                    <frame duration="1" hotspotX="0.584416" hotspotY="0.604839" />
-                    <frame duration="1" hotspotX="0.54321" hotspotY="0.568" />
-                    <frame duration="1" hotspotX="0.510417" hotspotY="0.476923" />
-                    <frame duration="1" hotspotX="0.509804" hotspotY="0.439394" />
-                    <frame duration="1" hotspotX="0.509434" hotspotY="0.409091" />
-                    <frame duration="1" hotspotX="0.544643" hotspotY="0.366412" />
-                    <frame duration="1" hotspotX="0.567568" hotspotY="0.394161" />
-                    <frame duration="1" hotspotX="0.590909" hotspotY="0.410072" />
-                    <frame duration="1" hotspotX="0.520325" hotspotY="0.453237" />
-                    <frame duration="1" hotspotX="0.504065" hotspotY="0.470588" />
-                    <frame duration="1" hotspotX="0.491525" hotspotY="0.503759" />
-                    <frame duration="1" hotspotX="0.462264" hotspotY="0.557377" />
-                    <frame duration="1" hotspotX="0.442105" hotspotY="0.578947" />
-                    <frame duration="1" hotspotX="0.395349" hotspotY="0.59633" />
-                    <frame duration="1" hotspotX="0.272727" hotspotY="0.594595" />
-                    <frame duration="1" hotspotX="0.234375" hotspotY="0.573913" />
-                    <frame duration="1" hotspotX="0.246154" hotspotY="0.546219" />
-                    <frame duration="1" hotspotX="0.294872" hotspotY="0.479339" />
-                    <frame duration="1" hotspotX="0.333333" hotspotY="0.455285" />
-                    <frame duration="1" hotspotX="0.366667" hotspotY="0.429752" />
-                    <frame duration="1" hotspotX="0.417476" hotspotY="0.408333" />
-                    <frame duration="1" hotspotX="0.429907" hotspotY="0.385246" />
-                    <frame duration="1" hotspotX="0.4375" hotspotY="0.370968" />
-                    <frame duration="1" hotspotX="0.429825" hotspotY="0.388889" />
-                    <frame duration="1" hotspotX="0.419643" hotspotY="0.404762" />
-                    <frame duration="1" hotspotX="0.401869" hotspotY="0.419355" />
-                    <frame duration="1" hotspotX="0.449541" hotspotY="0.503876" />
-                    <frame duration="1" hotspotX="0.486239" hotspotY="0.538462" />
-                    <frame duration="1" hotspotX="0.518868" hotspotY="0.576923" />
-                    <frame duration="1" hotspotX="0.580645" hotspotY="0.635659" />
-                    <frame duration="1" hotspotX="0.614458" hotspotY="0.653543" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Sprite6" sid="935372731117304">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="411410053767567" speed="5">
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="791569074563551" speed="5">
                     <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
                 </animation>
             </animation-folder>
-        </object-type>
-        <object-type name="Sprite7" sid="340153154351610">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="721926517732199" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type global="1" name="PickedupItems" sid="952993771324474">
-            <plugin id="Dictionary" />
-        </object-type>
-        <object-type name="Merchant" sid="711003663871522">
-            <plugin id="Sprite" />
-            <behaviors>
-                <behavior-type name="Solid" sid="836981125168925">
-                    <behavior id="solid" />
-                </behavior-type>
-            </behaviors>
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="722693652093496" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\rogues.png" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="TorchLight" sid="516126217582820">
-            <plugin id="Sprite" />
-            <behaviors>
-                <behavior-type name="Sine" sid="836127144276091">
-                    <behavior id="Sin" />
-                </behavior-type>
-            </behaviors>
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="571281620645170" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="PointLight" sid="472386339316364">
-            <plugin id="Sprite" />
-            <instance-variables>
-                <instance-variable name="Persist" sid="829252009959327" type="boolean" />
-            </instance-variables>
-            <behaviors>
-                <behavior-type name="Pin" sid="608404976149184">
-                    <behavior id="Pin" />
-                </behavior-type>
-            </behaviors>
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="787265097973805" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Torch" sid="914879896495297">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="6" loop="1" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="486792064057618" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.6" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\animated-tiles.png">
-                        <image-point name="Light" x="0.5" y="0.3" />
-                    </frame>
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.636364" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.666667" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.652174" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.578947" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.555556" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="VFX_Arrow" sid="257130411620674">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="5" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="341842372549218" speed="30">
-                    <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\SP400_nyknck\SP402_nyknck\SP402_01.png">
-                        <collision-poly>
-                            <point x="0.671875" y="1" />
-                            <point x="0.328125" y="1" />
-                            <point x="0.328125" y="0" />
-                            <point x="0.671875" y="0" />
-                        </collision-poly>
-                    </frame>
-                    <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\SP400_nyknck\SP402_nyknck\SP402_02.png">
-                        <collision-poly>
-                            <point x="0.671875" y="1" />
-                            <point x="0.328125" y="1" />
-                            <point x="0.328125" y="0" />
-                            <point x="0.671875" y="0" />
-                        </collision-poly>
-                    </frame>
-                    <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\SP400_nyknck\SP402_nyknck\SP402_03.png">
-                        <collision-poly>
-                            <point x="0.671875" y="1" />
-                            <point x="0.328125" y="1" />
-                            <point x="0.328125" y="0" />
-                            <point x="0.671875" y="0" />
-                        </collision-poly>
-                    </frame>
-                    <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\SP400_nyknck\SP402_nyknck\SP402_04.png">
-                        <collision-poly>
-                            <point x="0.671875" y="1" />
-                            <point x="0.328125" y="1" />
-                            <point x="0.328125" y="0" />
-                            <point x="0.671875" y="0" />
-                        </collision-poly>
-                    </frame>
-                    <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\SP400_nyknck\SP402_nyknck\SP402_05.png">
-                        <collision-poly>
-                            <point x="0.5375" y="1" />
-                            <point x="0.2625" y="1" />
-                            <point x="0.2625" y="0" />
-                            <point x="0.5375" y="0" />
-                        </collision-poly>
-                    </frame>
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="VFX_Fireball" sid="876254697636473">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="5" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="247790201147187" speed="30">
-                    <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\VFX_Fireball\Default\000.png" />
-                    <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\VFX_Fireball\Default\001.png" />
-                    <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\VFX_Fireball\Default\002.png" />
-                    <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\VFX_Fireball\Default\003.png" />
-                    <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\VFX_Fireball\Default\004.png" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Sprite3" sid="957218249991092">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="933777391927449" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="VFX_Explosion" sid="527300538410097">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="4" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="149677892211884" speed="30">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\FE1001\FE1001_01.png" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\FE1001\FE1001_02.png" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\FE1001\FE1001_03.png" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\FE1001\FE1001_04.png" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="DragonFire" sid="534940281576120">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="4" loop="0" name="Default" pingpong="0" repeatcount="3" repeatto="0" sid="141350715209725" speed="10">
-                    <frame duration="1" hotspotX="0.521739" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                    <frame duration="1" hotspotX="0.521739" hotspotY="0.515152" original-source="C:\Users\PC\Downloads\Roguelike\Free Effect Bullet Impact Explosion 32x32 V1\Red Effect Bullet Impact Explosion 32x32.png">
-                        <collision-poly>
-                            <point x="0" y="0" />
-                            <point x="1" y="0" />
-                            <point x="1" y="0.969697" />
-                            <point x="1" y="0.969697" />
-                            <point x="0" y="0.969697" />
-                            <point x="0" y="0.969697" />
-                        </collision-poly>
-                    </frame>
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Sprite4" sid="352680131713760">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="774049986824004" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Sprite8" sid="944696929492074">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="649408409819566" speed="5">
-                    <frame duration="1" hotspotX="8.5" hotspotY="9" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\tiles.png">
-                        <collision-poly>
-                            <point x="0" y="0" />
-                            <point x="1" y="1" />
-                            <point x="1" y="1" />
-                            <point x="1" y="1" />
-                            <point x="1" y="1" />
-                            <point x="1" y="1" />
-                            <point x="0.34375" y="1" />
-                        </collision-poly>
-                    </frame>
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Sprite9" sid="716087619472987">
-            <plugin id="Sprite" />
-            <effects>
-                <effect-type name="BlurHorizontal">
-                    <effect id="blurhorizontal" />
-                </effect-type>
-                <effect-type name="Pixellate">
-                    <effect id="pixellate" />
-                </effect-type>
-            </effects>
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="483486413513100" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Sprite10" sid="475606574624347">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="322299508872083" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Tutorial_Message" sid="933284363925347">
-            <plugin id="Text" />
-            <instance-variables>
-                <instance-variable name="Associated_Enemy" sid="255361622049910" type="number" />
-            </instance-variables>
-        </object-type>
-        <object-type name="TriggerTextoTutorial" sid="774812826347712">
-            <plugin id="Sprite" />
-            <instance-variables>
-                <instance-variable name="Texto_A_Habilitar" sid="676364653099177" type="number" />
-            </instance-variables>
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="937660534238053" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Cursor_Default" sid="984682634167559">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="918078782711662" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\cursor_idle.png" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Cursor_Select" sid="311110703452645">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="789695704409751" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\cursor_select.png" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Sprite11" sid="844732936371675">
-            <plugin id="Sprite" />
-            <animation-folder>
-                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="457954837599736" speed="5">
-                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
-                </animation>
-            </animation-folder>
-        </object-type>
-        <object-type name="Fake_Door" sid="249787263217221">
-            <plugin id="TiledBg" />
-            <instance-variables>
-                <instance-variable name="Associated_Enemy" sid="160546266719461" type="number" />
-            </instance-variables>
-            <behaviors>
-                <behavior-type name="Solid" sid="377030068187774">
-                    <behavior id="solid" />
-                </behavior-type>
-            </behaviors>
-            <texture original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\tiles.png" />
-        </object-type>
-        <object-type name="PanelTextoTutorial" sid="438454512848433">
-            <plugin id="NinePatch" />
-            <instance-variables>
-                <instance-variable name="Assigned_Text" sid="945298802603141" type="number" />
-            </instance-variables>
-            <texture original-source="C:\Users\PC\Downloads\panel.png" />
-        </object-type>
-        <object-type name="MainMenuBackground" sid="910736063660841">
-            <plugin id="TiledBg" />
-            <behaviors>
-                <behavior-type name="Bullet" sid="739404373663846">
-                    <behavior id="Bullet" />
-                </behavior-type>
-            </behaviors>
-            <effects>
-                <effect-type name="Tint">
-                    <effect id="tint" />
-                </effect-type>
-                <effect-type name="Brightness">
-                    <effect id="brightness" />
-                </effect-type>
-                <effect-type name="Vignette">
-                    <effect id="vignette" />
-                </effect-type>
-                <effect-type name="Bulge">
-                    <effect id="bulge" />
-                </effect-type>
-            </effects>
-            <texture original-source="C:\Users\PC\Downloads\32rogues\tiles.png" />
         </object-type>
     </object-folder>
     <families>
@@ -1792,6 +1442,7 @@
                 <instance-variable name="Pickup_Text" sid="788423869605593" type="string" />
                 <instance-variable name="Price" sid="457592749870194" type="number" />
                 <instance-variable name="Must_Be_Bought" sid="640072935986910" type="boolean" />
+                <instance-variable name="Is_Equipment" sid="666478454155741" type="boolean" />
             </instance-variables>
             <behaviors>
                 <behavior-type name="Solid" sid="926497839308637">
@@ -1922,9 +1573,10 @@
         <file name="game_start.ogg" />
     </sounds-folder>
     <music-folder>
-        <file name="musiquita-bailando.ogg" />
-        <file name="02.-King_s-Field-IV-Title-Theme.ogg" />
-        <file name="04.-The-Shop.ogg" />
+        <file name="main_menu.ogg" />
+        <file name="main_level.ogg" />
+        <file name="victory.ogg" />
+        <file name="final_zone.ogg" />
     </music-folder>
     <files-folder>
         <file-folder name="Icons">

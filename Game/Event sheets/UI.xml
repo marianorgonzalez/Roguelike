@@ -13,7 +13,7 @@
             </conditions>
             <actions>
                 <action id="0" name="Play" sid="708549083812298" type="Audio">
-                    <param id="0" name="Audio file">click-1</param>
+                    <param id="0" name="Audio file">game_start</param>
                     <param id="2" name="Loop">0</param>
                     <param id="3" name="Volume">0</param>
                     <param id="1" name="Tag (optional)">&quot;&quot;</param>
@@ -76,6 +76,98 @@
                 <action id="0" name="Call function" sid="420633759348073" type="Function">
                     <param id="0" name="Name">&quot;DrawCoinsUI&quot;</param>
                     <param id="1" name="Parameter {n}"></param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="688642720446875">
+            <conditions>
+                <condition id="6" name="On object clicked" sid="317974210687380" type="Mouse">
+                    <param id="0" name="Mouse button">0</param>
+                    <param id="1" name="Click type">0</param>
+                    <param id="2" name="Object clicked">Pixel_Font_Text</param>
+                </condition>
+                <condition id="-7" name="Compare instance variable" sid="931524942956795" type="Pixel_Font_Text">
+                    <param id="0" name="Instance variable">Target_Layout</param>
+                    <param id="1" name="Comparison">1</param>
+                    <param id="2" name="Value">&quot;&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="0" name="Play" sid="673501301513028" type="Audio">
+                    <param id="0" name="Audio file">game_start</param>
+                    <param id="2" name="Loop">0</param>
+                    <param id="3" name="Volume">0</param>
+                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                </action>
+                <action id="0" name="Call function" sid="299181169228527" type="Function">
+                    <param id="0" name="Name">&quot;FadeOutAudio&quot;</param>
+                    <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}1</param>
+                </action>
+                <action id="0" name="Call function" sid="277646416827338" type="Function">
+                    <param id="0" name="Name">&quot;BlackScreenTransition&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+                <action id="-41" name="Wait for signal" sid="504349558406025" type="System">
+                    <param id="0" name="Tag">&quot;TransitionFinished&quot;</param>
+                </action>
+                <action id="-25" name="Go to layout (by name)" sid="271683548026034" type="System">
+                    <param id="0" name="Layout">Pixel_Font_Text.Target_Layout</param>
+                </action>
+                <action id="0" name="Set cursor style" sid="604346136659133" type="Mouse">
+                    <param id="0" name="Cursor style">7</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="155005527014523">
+            <conditions>
+                <condition id="-8" name="Is boolean instance variable set" sid="495469875971170" type="Pixel_Font_Text">
+                    <param id="0" name="Instance variable">Glow_On_Hover</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="879102550462086">
+                    <conditions>
+                        <condition id="7" name="Cursor is over object" sid="533355824093023" type="Mouse">
+                            <param id="0" name="Object">Pixel_Font_Text</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-28" name="Set effect parameter" sid="275400687784063" type="Pixel_Font_Text">
+                            <param id="0" name="Effect">&quot;GlowHorizontal&quot;</param>
+                            <param id="1" name="Parameter index">0</param>
+                            <param id="2" name="Value">90</param>
+                        </action>
+                        <action id="1" name="Set cursor from sprite" sid="764800146725134" type="Mouse">
+                            <param id="0" name="Sprite">Cursor_Select</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="276948834300107">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="969350505649997" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-28" name="Set effect parameter" sid="127805333401176" type="Pixel_Font_Text">
+                            <param id="0" name="Effect">&quot;GlowHorizontal&quot;</param>
+                            <param id="1" name="Parameter index">0</param>
+                            <param id="2" name="Value">0</param>
+                        </action>
+                        <action id="1" name="Set cursor from sprite" sid="345709796994115" type="Mouse">
+                            <param id="0" name="Sprite">Cursor_Default</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="581406870090102">
+            <conditions>
+                <condition id="-18" name="On created" sid="703320597728299" type="Victory_Text" />
+            </conditions>
+            <actions>
+                <action id="5" name="Set web font" sid="856218576946266" type="Pixel_Font_Text">
+                    <param id="0" name="Family name">&quot;dungeon_moderegular&quot;</param>
+                    <param id="1" name="CSS URL">&quot;stylesheet.css&quot;</param>
                 </action>
             </actions>
         </event-block>

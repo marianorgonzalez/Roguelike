@@ -9,8 +9,14 @@
                 <condition id="-2" name="On start of layout" sid="266118144248079" type="System" />
             </conditions>
             <actions>
+                <action id="-9" name="Set value" sid="748142549467462" type="System">
+                    <param id="0" name="Variable">Current_Floor</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action id="-21" name="Reset global variables" sid="651493812320325" type="System" />
+                <action id="3" name="Clear" sid="477905598826871" type="PickedupItems" />
                 <action id="0" name="Play" sid="710840301150826" type="Audio">
-                    <param id="0" name="Audio file">04.-The-Shop</param>
+                    <param id="0" name="Audio file">main_level</param>
                     <param id="2" name="Loop">1</param>
                     <param id="3" name="Volume">0</param>
                     <param id="1" name="Tag (optional)">&quot;BGM&quot;</param>
@@ -103,6 +109,12 @@
                 </condition>
             </conditions>
             <actions>
+                <action id="11" name="Set collisions enabled" sid="685022640894290" type="Level_End">
+                    <param id="0" name="Collisions">0</param>
+                </action>
+                <action id="11" name="Set collisions enabled" sid="230208681641263" type="Player">
+                    <param id="0" name="Collisions">0</param>
+                </action>
                 <action id="-16" name="Set opacity" sid="519369116737843" type="Player_Visuals">
                     <param id="0" name="Opacity">0</param>
                 </action>
@@ -142,6 +154,13 @@
                         </condition>
                     </conditions>
                     <actions>
+                        <action id="0" name="Call function" sid="335565760661712" type="Function">
+                            <param id="0" name="Name">&quot;FadeOutAudio&quot;</param>
+                            <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}1</param>
+                        </action>
+                        <action id="-16" name="Wait" sid="684533454265981" type="System">
+                            <param id="0" name="Seconds">1.0</param>
+                        </action>
                         <action id="-2" name="Go to layout" sid="116819131389680" type="System">
                             <param id="0" name="Layout">End Level</param>
                         </action>
@@ -165,6 +184,12 @@
                         </action>
                         <action id="-16" name="Set opacity" sid="178972912779512" type="Player_Visuals">
                             <param id="0" name="Opacity">100</param>
+                        </action>
+                        <action id="11" name="Set collisions enabled" sid="692815787985432" type="Level_End">
+                            <param id="0" name="Collisions">1</param>
+                        </action>
+                        <action id="11" name="Set collisions enabled" sid="715236045270337" type="Player">
+                            <param id="0" name="Collisions">1</param>
                         </action>
                         <action id="0" name="Call function" sid="846164409518066" type="Function">
                             <param id="0" name="Name">&quot;BlackScreenDetransition&quot;</param>
@@ -249,6 +274,9 @@
                     <param id="2" name="X">ViewportRight(&quot;UI_Fixed_To_Screen&quot;)/2</param>
                     <param id="3" name="Y">ViewportBottom(&quot;UI_Fixed_To_Screen&quot;) - 150</param>
                 </action>
+                <action id="0" name="Set text" sid="701256424768921" type="Pixel_Font_Text">
+                    <param id="0" name="Text">&quot;Volver al Menu Principal&quot;</param>
+                </action>
                 <action id="-7" name="Set size" sid="337034873141346" type="Pixel_Font_Text">
                     <param id="0" name="Width">400</param>
                     <param id="1" name="Height">50</param>
@@ -256,14 +284,15 @@
                 <action id="3" name="Set font size" sid="887860766695512" type="Pixel_Font_Text">
                     <param id="0" name="Size (pt)">12</param>
                 </action>
+                <action id="-10" name="Set value" sid="992837775265163" type="Pixel_Font_Text">
+                    <param id="0" name="Instance variable">Target_Layout</param>
+                    <param id="1" name="Value">&quot;MainMenu&quot;</param>
+                </action>
                 <action id="-3" name="Create object" sid="470358959338060" type="System">
                     <param id="0" name="Object to create">Pixel_Font_Text</param>
                     <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
                     <param id="2" name="X">ViewportRight(&quot;UI_Fixed_To_Screen&quot;)/2</param>
                     <param id="3" name="Y">ViewportTop(&quot;UI_Fixed_To_Screen&quot;) + 150</param>
-                </action>
-                <action id="0" name="Set text" sid="701256424768921" type="Pixel_Font_Text">
-                    <param id="0" name="Text">&quot;Volver al Menu Principal&quot;</param>
                 </action>
                 <action id="0" name="Set text" sid="437151336087063" type="Pixel_Font_Text">
                     <param id="0" name="Text">&quot;Has Muerto&quot;</param>
@@ -274,6 +303,12 @@
                 </action>
                 <action id="3" name="Set font size" sid="172698182544857" type="Pixel_Font_Text">
                     <param id="0" name="Size (pt)">12</param>
+                </action>
+                <action id="0" name="Set cursor style" sid="219032564223572" type="Mouse">
+                    <param id="0" name="Cursor style">0</param>
+                </action>
+                <action id="1" name="Set cursor from sprite" sid="131147323238429" type="Mouse">
+                    <param id="0" name="Sprite">Cursor_Default</param>
                 </action>
             </actions>
         </event-block>
