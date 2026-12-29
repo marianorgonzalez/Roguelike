@@ -37,8 +37,7 @@
                         <collisions>Enabled</collisions>
                     </properties>
                     <instance-variables>
-                        <Follow_Speed>0.03</Follow_Speed>
-                        <Camera_Follow_Threshold>0.1</Camera_Follow_Threshold>
+                        <Follow_Speed>0.1</Follow_Speed>
                     </instance-variables>
                     <behavior-instances>
                         <behavior-instance type="ScrollTo">
