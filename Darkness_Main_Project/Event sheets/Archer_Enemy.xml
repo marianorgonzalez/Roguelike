@@ -1,0 +1,240 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>Archer_Enemy</name>
+    <events>
+        <event-block sid="753706796668242">
+            <conditions>
+                <condition id="0" name="On function" sid="650089062157710" type="Function">
+                    <param id="0" name="Name">&quot;ArcherNormalTurn&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="515052116649526">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="876319908756825" type="Archer_Enemy">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="641700209978159">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="219863858311468" type="System">
+                                    <param id="0" name="First value">Archer_Enemy.Angle_Of_Enemy_To_Player % 90</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Second value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block any="1" sid="207617472776788">
+                                    <conditions>
+                                        <condition id="-7" name="Compare instance variable" sid="690356687146943" type="Archer_Enemy">
+                                            <param id="0" name="Instance variable">Angle_Of_Enemy_To_Player</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">0</param>
+                                        </condition>
+                                        <condition id="-7" name="Compare instance variable" sid="234639930807081" type="Archer_Enemy">
+                                            <param id="0" name="Instance variable">Angle_Of_Enemy_To_Player</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">180</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="0" name="Call function" sid="647907039858480" type="Function">
+                                            <param id="0" name="Name">&quot;MoveHorizontallyTowardPlayer&quot;</param>
+                                            <param id="1" name="Parameter {n}">Archer_Enemy.UID</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block any="1" sid="486022700169805">
+                                    <conditions>
+                                        <condition id="-7" name="Compare instance variable" sid="961782895881910" type="Archer_Enemy">
+                                            <param id="0" name="Instance variable">Angle_Of_Enemy_To_Player</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">90</param>
+                                        </condition>
+                                        <condition id="-7" name="Compare instance variable" sid="964090021577181" type="Archer_Enemy">
+                                            <param id="0" name="Instance variable">Angle_Of_Enemy_To_Player</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">-90</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="0" name="Call function" sid="660874477218884" type="Function">
+                                            <param id="0" name="Name">&quot;MoveVerticallyTowardPlayer&quot;</param>
+                                            <param id="1" name="Parameter {n}">Archer_Enemy.UID</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                        <event-block sid="268032070127536">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="354104700507863" type="System" />
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block any="1" sid="924375414577921">
+                                    <conditions>
+                                        <condition id="-7" name="Compare instance variable" sid="127789630612976" type="Archer_Enemy">
+                                            <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">0</param>
+                                        </condition>
+                                        <condition id="-7" name="Compare instance variable" sid="846057063063663" type="Archer_Enemy">
+                                            <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">180</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="0" name="Call function" sid="472378681067973" type="Function">
+                                            <param id="0" name="Name">&quot;MoveVerticallyTowardPlayer&quot;</param>
+                                            <param id="1" name="Parameter {n}">Archer_Enemy.UID</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block any="1" sid="807902999569213">
+                                    <conditions>
+                                        <condition id="-7" name="Compare instance variable" sid="193752619085436" type="Archer_Enemy">
+                                            <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">90</param>
+                                        </condition>
+                                        <condition id="-7" name="Compare instance variable" sid="703152896428027" type="Archer_Enemy">
+                                            <param id="0" name="Instance variable">Closest_Aimable_Angle</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">-90</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="0" name="Call function" sid="180392500056684" type="Function">
+                                            <param id="0" name="Name">&quot;MoveHorizontallyTowardPlayer&quot;</param>
+                                            <param id="1" name="Parameter {n}">Archer_Enemy.UID</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="994078636943540">
+            <conditions>
+                <condition id="0" name="On function" sid="727302828091790" type="Function">
+                    <param id="0" name="Name">&quot;ArcherAimAtPlayerIfInRange&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="302182438386722">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="126713657596293" type="Archer_Enemy">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="958304994036953" type="System">
+                            <param id="0" name="First value">Archer_Enemy.Angle_Of_Enemy_To_Player %  90</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Second value">0</param>
+                        </condition>
+                        <condition id="-8" name="Compare two values" sid="347292207004886" type="System">
+                            <param id="0" name="First value">distance(Archer_Enemy.X, Archer_Enemy.Y, Player.X, Player.Y)</param>
+                            <param id="1" name="Comparison">3</param>
+                            <param id="2" name="Second value">Archer_Enemy.Range * 32</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-13" name="Set boolean" sid="318131630065133" type="Archer_Enemy">
+                            <param id="0" name="Instance variable">Is_Aiming</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="773440327777105">
+                            <conditions>
+                                <condition id="-12" name="Repeat" sid="539480532910478" type="System">
+                                    <param id="0" name="Count">Archer_Enemy.Range</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-3" name="Create object" sid="197412979291772" type="System">
+                                    <param id="0" name="Object to create">Warning</param>
+                                    <param id="1" name="Layer">&quot;Warnings&quot;</param>
+                                    <param id="2" name="X">Archer_Enemy.X</param>
+                                    <param id="3" name="Y">Archer_Enemy.Y</param>
+                                </action>
+                                <action id="-23" name="Move at angle" sid="402311279882893" type="Warning">
+                                    <param id="0" name="Angle">Archer_Enemy.Angle_Of_Enemy_To_Player</param>
+                                    <param id="1" name="Distance">32 * (1 + loopindex)</param>
+                                </action>
+                                <action id="-10" name="Set value" sid="366876606106154" type="Warning">
+                                    <param id="0" name="Instance variable">Enemy_Parent</param>
+                                    <param id="1" name="Value">Archer_Enemy.UID</param>
+                                </action>
+                            </actions>
+                            <sub-events>
+                                <event-block sid="341736473675777">
+                                    <conditions>
+                                        <condition id="1" name="Is overlapping another object" sid="953935616395061" type="Warning">
+                                            <param id="0" name="Object">32xSolid</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-9" name="Destroy" sid="585442263547629" type="Warning" />
+                                        <action id="-24" name="Stop loop" sid="959654962308077" type="System" />
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="652696417789505">
+            <conditions>
+                <condition id="0" name="On function" sid="169728678288314" type="Function">
+                    <param id="0" name="Name">&quot;ArcherAttackEffect&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="736779025767374">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="963633310384565" type="Archer_Enemy">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="752662358501466" type="Audio">
+                            <param id="0" name="Audio file">arrow</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">-10</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                        <action id="-3" name="Create object" sid="262729134559177" type="System">
+                            <param id="0" name="Object to create">VFX_Arrow</param>
+                            <param id="1" name="Layer">Archer_Enemy.LayerName</param>
+                            <param id="2" name="X">Archer_Enemy.X</param>
+                            <param id="3" name="Y">Archer_Enemy.Y</param>
+                        </action>
+                        <action id="-8" name="Set angle" sid="316167385309339" type="VFX_Arrow">
+                            <param id="0" name="Angle">Archer_Enemy.Angle_Of_Enemy_To_Player</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="513950216627653">
+            <conditions>
+                <condition id="5" name="On any finished" sid="542389980484796" type="VFX_Arrow" />
+            </conditions>
+            <actions>
+                <action id="-9" name="Destroy" sid="425773718968508" type="VFX_Arrow" />
+            </actions>
+        </event-block>
+    </events>
+</c2eventsheet>

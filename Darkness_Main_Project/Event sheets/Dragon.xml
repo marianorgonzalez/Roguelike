@@ -1,0 +1,702 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>Dragon</name>
+    <events>
+        <event-block sid="491389075663162">
+            <conditions>
+                <condition id="-18" name="On created" sid="574880600347142" type="Dragon" />
+            </conditions>
+            <actions>
+                <action behavior="Vision" id="2" name="Add obstacle" sid="829397343925150" type="Dragon">
+                    <param id="0" name="Obstacle">32xSolid</param>
+                </action>
+                <action behavior="Vision" id="2" name="Add obstacle" sid="406127829913292" type="Dragon">
+                    <param id="0" name="Obstacle">Fake_Door2</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="546023284588493">
+            <conditions>
+                <condition id="-18" name="On created" sid="818272215470027" type="Turn" />
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="703421948967614">
+                    <conditions>
+                        <condition id="-11" name="For Each" sid="736773386474032" type="System">
+                            <param id="0" name="Object">Dragon</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="315457323229305">
+                            <conditions>
+                                <condition id="-8" name="Is boolean instance variable set" sid="181993658934491" type="Dragon">
+                                    <param id="0" name="Instance variable">Should_Attack</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-13" name="Set boolean" sid="978184574075720" type="Dragon">
+                                    <param id="0" name="Instance variable">Should_Attack</param>
+                                    <param id="1" name="Value">0</param>
+                                </action>
+                                <action id="0" name="Play" sid="557291796308573" type="Audio">
+                                    <param id="0" name="Audio file">dragon_attack_fire</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">-15</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
+                            </actions>
+                            <sub-events>
+                                <event-block sid="323461446567294">
+                                    <conditions>
+                                        <condition id="-11" name="For Each" sid="298116249176024" type="System">
+                                            <param id="0" name="Object">Warning</param>
+                                        </condition>
+                                        <condition id="-7" name="Compare instance variable" sid="873742136095487" type="Warning">
+                                            <param id="0" name="Instance variable">Enemy_Parent</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Value">Dragon.UID</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions />
+                                    <sub-events>
+                                        <event-block sid="428772970876764">
+                                            <conditions>
+                                                <condition id="1" name="Is overlapping another object" sid="539548108096402" type="Warning">
+                                                    <param id="0" name="Object">Player</param>
+                                                </condition>
+                                                <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="589856174306838" type="Player">
+                                                    <param id="0" name="Instance variable">Is_Invincible</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="-12" name="Subtract from" sid="371423577463741" type="Player">
+                                                    <param id="0" name="Instance variable">Current_Health</param>
+                                                    <param id="1" name="Value">Dragon.Damage</param>
+                                                </action>
+                                                <action id="0" name="Call function" sid="801976829705825" type="Function">
+                                                    <param id="0" name="Name">&quot;OnPlayerHit&quot;</param>
+                                                    <param id="1" name="Parameter {n}"></param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="143452961615803">
+                                            <conditions />
+                                            <actions>
+                                                <action id="-3" name="Create object" sid="768532160154831" type="System">
+                                                    <param id="0" name="Object to create">DragonFire</param>
+                                                    <param id="1" name="Layer">Dragon.LayerName</param>
+                                                    <param id="2" name="X">Warning.X</param>
+                                                    <param id="3" name="Y">Warning.Y</param>
+                                                </action>
+                                                <action id="-9" name="Destroy" sid="505904921672068" type="Warning" />
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                        <event-block sid="470559814908425">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="629717955203342" type="System" />
+                                <condition id="-7" name="Compare instance variable" sid="970514875487672" type="Dragon">
+                                    <param id="0" name="Instance variable">Wait_Timer</param>
+                                    <param id="1" name="Comparison">4</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-12" name="Subtract from" sid="812024123280132" type="Dragon">
+                                    <param id="0" name="Instance variable">Wait_Timer</param>
+                                    <param id="1" name="Value">1</param>
+                                </action>
+                                <action behavior="Fade" id="1" name="Start fade" sid="951234143439222" type="DragonFire" />
+                            </actions>
+                        </event-block>
+                        <event-block sid="657542543379338">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="381272700329182" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="-10" name="Set value" sid="540132132030196" type="Dragon">
+                                    <param id="0" name="Instance variable">Angle_Of_Dragon_To_Player</param>
+                                    <param id="1" name="Value">angle(Dragon.X, Dragon.Y, Player.X, Player.Y)</param>
+                                </action>
+                            </actions>
+                            <sub-events>
+                                <event-block sid="701709829504813">
+                                    <conditions>
+                                        <condition id="-8" name="Compare two values" sid="531227432886871" type="System">
+                                            <param id="0" name="First value">distance(Dragon.X, Dragon.Y, Player.X, Player.Y)</param>
+                                            <param id="1" name="Comparison">3</param>
+                                            <param id="2" name="Second value">Dragon.Attack_Range</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-13" name="Set boolean" sid="998906878244869" type="Dragon">
+                                            <param id="0" name="Instance variable">Should_Attack</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                        <action id="0" name="Play" sid="259156463438202" type="Audio">
+                                            <param id="0" name="Audio file">dragon_attack_prefire</param>
+                                            <param id="2" name="Loop">0</param>
+                                            <param id="3" name="Volume">-15</param>
+                                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                        </action>
+                                    </actions>
+                                    <sub-events>
+                                        <event-block sid="847669321076697">
+                                            <conditions>
+                                                <condition id="-23" name="While" sid="781806786952732" type="System" />
+                                                <condition id="-7" name="Compare instance variable" sid="657739121820494" type="Dragon">
+                                                    <param id="0" name="Instance variable">Last_Used_Attack</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">Dragon.Chosen_Attack</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="-10" name="Set value" sid="303042731377362" type="Dragon">
+                                                    <param id="0" name="Instance variable">Chosen_Attack</param>
+                                                    <param id="1" name="Value">choose(1, 2, 3, 4)</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="864761567579449">
+                                            <conditions />
+                                            <actions>
+                                                <action id="-10" name="Set value" sid="250525410973629" type="Dragon">
+                                                    <param id="0" name="Instance variable">Last_Used_Attack</param>
+                                                    <param id="1" name="Value">Dragon.Chosen_Attack</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="698665808343627">
+                                            <conditions>
+                                                <condition id="-7" name="Compare instance variable" sid="957815806195263" type="Dragon">
+                                                    <param id="0" name="Instance variable">Chosen_Attack</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">1</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions />
+                                            <sub-events>
+                                                <event-block sid="390762473896031">
+                                                    <conditions>
+                                                        <condition id="-21" name="Is between values" sid="758369334490174" type="System">
+                                                            <param id="0" name="Value">Dragon.Angle_Of_Dragon_To_Player</param>
+                                                            <param id="1" name="Lower bound">-45</param>
+                                                            <param id="2" name="Upper bound">45</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="0" name="Call function" sid="408353402418090" type="Function">
+                                                            <param id="0" name="Name">&quot;HorizontalFireBreath&quot;</param>
+                                                            <param id="1" name="Parameter {n}">Dragon.UID{###}1</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="850945453117185">
+                                                    <conditions>
+                                                        <condition id="-22" name="Else" sid="332948963447481" type="System" />
+                                                        <condition id="-21" name="Is between values" sid="915208542748007" type="System">
+                                                            <param id="0" name="Value">Dragon.Angle_Of_Dragon_To_Player</param>
+                                                            <param id="1" name="Lower bound">45</param>
+                                                            <param id="2" name="Upper bound">135</param>
+                                                        </condition>
+                                                    </conditions>
+                                                    <actions>
+                                                        <action id="0" name="Call function" sid="273631223373858" type="Function">
+                                                            <param id="0" name="Name">&quot;VerticalFireBreath&quot;</param>
+                                                            <param id="1" name="Parameter {n}">Dragon.UID{###}1</param>
+                                                        </action>
+                                                    </actions>
+                                                </event-block>
+                                                <event-block sid="422886371414011">
+                                                    <conditions>
+                                                        <condition id="-22" name="Else" sid="983373031734534" type="System" />
+                                                    </conditions>
+                                                    <actions />
+                                                    <sub-events>
+                                                        <event-block any="1" sid="962623851637978">
+                                                            <conditions>
+                                                                <condition id="-21" name="Is between values" sid="192204521793675" type="System">
+                                                                    <param id="0" name="Value">Dragon.Angle_Of_Dragon_To_Player</param>
+                                                                    <param id="1" name="Lower bound">-180</param>
+                                                                    <param id="2" name="Upper bound">-135</param>
+                                                                </condition>
+                                                                <condition id="-21" name="Is between values" sid="653338729128153" type="System">
+                                                                    <param id="0" name="Value">Dragon.Angle_Of_Dragon_To_Player</param>
+                                                                    <param id="1" name="Lower bound">135</param>
+                                                                    <param id="2" name="Upper bound">225</param>
+                                                                </condition>
+                                                            </conditions>
+                                                            <actions>
+                                                                <action id="0" name="Call function" sid="625496226947894" type="Function">
+                                                                    <param id="0" name="Name">&quot;HorizontalFireBreath&quot;</param>
+                                                                    <param id="1" name="Parameter {n}">Dragon.UID{###}-1</param>
+                                                                </action>
+                                                            </actions>
+                                                        </event-block>
+                                                        <event-block sid="848262342030019">
+                                                            <conditions>
+                                                                <condition id="-22" name="Else" sid="439101915885102" type="System" />
+                                                            </conditions>
+                                                            <actions>
+                                                                <action id="0" name="Call function" sid="603691203193586" type="Function">
+                                                                    <param id="0" name="Name">&quot;VerticalFireBreath&quot;</param>
+                                                                    <param id="1" name="Parameter {n}">Dragon.UID{###}-1</param>
+                                                                </action>
+                                                            </actions>
+                                                        </event-block>
+                                                    </sub-events>
+                                                </event-block>
+                                            </sub-events>
+                                        </event-block>
+                                        <event-block sid="721427093342493">
+                                            <conditions>
+                                                <condition id="-22" name="Else" sid="758400491639704" type="System" />
+                                                <condition id="-7" name="Compare instance variable" sid="652902211303743" type="Dragon">
+                                                    <param id="0" name="Instance variable">Chosen_Attack</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">2</param>
+                                                </condition>
+                                                <condition id="-8" name="Compare two values" sid="414556851954900" type="System">
+                                                    <param id="0" name="First value">distance(Dragon.X, Dragon.Y, Player.X, Player.Y)</param>
+                                                    <param id="1" name="Comparison">3</param>
+                                                    <param id="2" name="Second value">128</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="0" name="Call function" sid="635354876408357" type="Function">
+                                                    <param id="0" name="Name">&quot;FireShower&quot;</param>
+                                                    <param id="1" name="Parameter {n}">Dragon.UID</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="864057993828359">
+                                            <conditions>
+                                                <condition id="-22" name="Else" sid="368485617639908" type="System" />
+                                                <condition id="-7" name="Compare instance variable" sid="588006393308163" type="Dragon">
+                                                    <param id="0" name="Instance variable">Chosen_Attack</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Value">3</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="0" name="Call function" sid="990487391583268" type="Function">
+                                                    <param id="0" name="Name">&quot;FireWall&quot;</param>
+                                                    <param id="1" name="Parameter {n}">Dragon.UID</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                        <event-block sid="621455333740917">
+                                            <conditions>
+                                                <condition id="-22" name="Else" sid="960521377722481" type="System" />
+                                            </conditions>
+                                            <actions>
+                                                <action id="0" name="Call function" sid="188166566177456" type="Function">
+                                                    <param id="0" name="Name">&quot;FireGrid&quot;</param>
+                                                    <param id="1" name="Parameter {n}">Dragon.UID</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
+                                <event-block sid="356383468644318">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="884375947796807" type="System" />
+                                    </conditions>
+                                    <actions>
+                                        <action id="0" name="Call function" sid="636524879603941" type="Function">
+                                            <param id="0" name="Name">&quot;MoveTowardPlayer&quot;</param>
+                                            <param id="1" name="Parameter {n}">Dragon.UID</param>
+                                        </action>
+                                        <action id="0" name="Play" sid="324289133861780" type="Audio">
+                                            <param id="0" name="Audio file">dragon_walk_01</param>
+                                            <param id="2" name="Loop">0</param>
+                                            <param id="3" name="Volume">-15</param>
+                                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="591730082311273">
+            <conditions>
+                <condition id="0" name="On function" sid="250110967785031" type="Function">
+                    <param id="0" name="Name">&quot;HorizontalFireBreath&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="307760629709855">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="901259909645216" type="Dragon">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Set value" sid="562820974816233" type="Dragon">
+                            <param id="0" name="Instance variable">Wait_Timer</param>
+                            <param id="1" name="Value">2</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="464153338580352">
+                            <conditions>
+                                <condition id="-10" name="For" sid="739197480302531" type="System">
+                                    <param id="0" name="Name">&quot;horizontal_range&quot;</param>
+                                    <param id="1" name="Start index">0</param>
+                                    <param id="2" name="End index">Dragon.Fire_Breath_Range * Function.Param(1)</param>
+                                </condition>
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="450424391257838">
+                                    <conditions>
+                                        <condition id="-10" name="For" sid="139680926692988" type="System">
+                                            <param id="0" name="Name">&quot;vertical_range&quot;</param>
+                                            <param id="1" name="Start index">-loopindex(&quot;horizontal_range&quot;)</param>
+                                            <param id="2" name="End index">loopindex(&quot;horizontal_range&quot;)</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions />
+                                    <sub-events>
+                                        <event-block sid="660746085919095">
+                                            <conditions>
+                                                <condition behavior="Vision" id="1" name="Has LOS to position" sid="886930330170120" type="Dragon">
+                                                    <param id="0" name="X">Dragon.X + 32 * loopindex(&quot;horizontal_range&quot;)</param>
+                                                    <param id="1" name="Y">Enemy.Y + 32 * loopindex(&quot;vertical_range&quot;)</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="-3" name="Create object" sid="279089239040605" type="System">
+                                                    <param id="0" name="Object to create">Warning</param>
+                                                    <param id="1" name="Layer">Dragon.LayerName</param>
+                                                    <param id="2" name="X">Dragon.X + 32 * loopindex(&quot;horizontal_range&quot;)</param>
+                                                    <param id="3" name="Y">Dragon.Y + 32 * loopindex(&quot;vertical_range&quot;)</param>
+                                                </action>
+                                                <action id="-10" name="Set value" sid="232495509498803" type="Warning">
+                                                    <param id="0" name="Instance variable">Enemy_Parent</param>
+                                                    <param id="1" name="Value">Dragon.UID</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="564992978374083">
+            <conditions>
+                <condition id="0" name="On function" sid="497978456298119" type="Function">
+                    <param id="0" name="Name">&quot;VerticalFireBreath&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="245388892238035">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="898305127846618" type="Dragon">
+                            <param id="0" name="Unique ID">Dragon.UID</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Set value" sid="957023057512851" type="Dragon">
+                            <param id="0" name="Instance variable">Wait_Timer</param>
+                            <param id="1" name="Value">2</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="365725928530574">
+                            <conditions>
+                                <condition id="-10" name="For" sid="127426153134091" type="System">
+                                    <param id="0" name="Name">&quot;vertical_range&quot;</param>
+                                    <param id="1" name="Start index">0</param>
+                                    <param id="2" name="End index">Dragon.Fire_Breath_Range * Function.Param(1)</param>
+                                </condition>
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="234802362526515">
+                                    <conditions>
+                                        <condition id="-10" name="For" sid="873901561022674" type="System">
+                                            <param id="0" name="Name">&quot;horizontal_range&quot;</param>
+                                            <param id="1" name="Start index">-loopindex(&quot;vertical_range&quot;)</param>
+                                            <param id="2" name="End index">loopindex(&quot;vertical_range&quot;)</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions />
+                                    <sub-events>
+                                        <event-block sid="665731981463759">
+                                            <conditions>
+                                                <condition behavior="Vision" id="1" name="Has LOS to position" sid="717395461568381" type="Dragon">
+                                                    <param id="0" name="X">Dragon.X + 32 * loopindex(&quot;horizontal_range&quot;)</param>
+                                                    <param id="1" name="Y">Dragon.Y + 32 * loopindex(&quot;vertical_range&quot;)</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="-3" name="Create object" sid="152422342713265" type="System">
+                                                    <param id="0" name="Object to create">Warning</param>
+                                                    <param id="1" name="Layer">Dragon.LayerName</param>
+                                                    <param id="2" name="X">Dragon.X + 32 * loopindex(&quot;horizontal_range&quot;)</param>
+                                                    <param id="3" name="Y">Dragon.Y + 32 * loopindex(&quot;vertical_range&quot;)</param>
+                                                </action>
+                                                <action id="-10" name="Set value" sid="496185118365986" type="Warning">
+                                                    <param id="0" name="Instance variable">Enemy_Parent</param>
+                                                    <param id="1" name="Value">Dragon.UID</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="624295254879825">
+            <conditions>
+                <condition id="0" name="On function" sid="864297319830560" type="Function">
+                    <param id="0" name="Name">&quot;FireShower&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="202852329659068">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="528542924485426" type="Dragon">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Set value" sid="504611408073263" type="Dragon">
+                            <param id="0" name="Instance variable">Wait_Timer</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="362398150968796">
+                            <conditions>
+                                <condition id="-10" name="For" sid="593719359668181" type="System">
+                                    <param id="0" name="Name">&quot;horizontal&quot;</param>
+                                    <param id="1" name="Start index">-3</param>
+                                    <param id="2" name="End index">3</param>
+                                </condition>
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="405977851655327">
+                                    <conditions>
+                                        <condition id="-10" name="For" sid="268381387198770" type="System">
+                                            <param id="0" name="Name">&quot;vertical&quot;</param>
+                                            <param id="1" name="Start index">-3</param>
+                                            <param id="2" name="End index">3</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions />
+                                    <sub-events>
+                                        <event-block sid="763099653355868">
+                                            <conditions>
+                                                <condition behavior="Vision" id="1" name="Has LOS to position" sid="436784089912638" type="Dragon">
+                                                    <param id="0" name="X">Dragon.X + 32 * loopindex(&quot;horizontal&quot;)</param>
+                                                    <param id="1" name="Y">Dragon.Y + 32 * loopindex(&quot;vertical&quot;)</param>
+                                                </condition>
+                                                <condition id="-8" name="Compare two values" sid="649557862578030" type="System">
+                                                    <param id="0" name="First value">abs(loopindex(&quot;horizontal&quot;) % 2)</param>
+                                                    <param id="1" name="Comparison">0</param>
+                                                    <param id="2" name="Second value">abs(loopindex(&quot;vertical&quot;) % 2)</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="-3" name="Create object" sid="606208041448960" type="System">
+                                                    <param id="0" name="Object to create">Warning</param>
+                                                    <param id="1" name="Layer">Dragon.LayerName</param>
+                                                    <param id="2" name="X">Dragon.X + 32 * loopindex(&quot;horizontal&quot;)</param>
+                                                    <param id="3" name="Y">Dragon.Y + 32 * loopindex(&quot;vertical&quot;)</param>
+                                                </action>
+                                                <action id="-10" name="Set value" sid="263864083069760" type="Warning">
+                                                    <param id="0" name="Instance variable">Enemy_Parent</param>
+                                                    <param id="1" name="Value">Dragon.UID</param>
+                                                </action>
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="526361261227833">
+            <conditions>
+                <condition id="0" name="On function" sid="301409142130294" type="Function">
+                    <param id="0" name="Name">&quot;FireWall&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="138007375512044">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="800758923616388" type="Dragon">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Set value" sid="808114264466792" type="Dragon">
+                            <param id="0" name="Instance variable">Wait_Timer</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="887735483314835">
+                            <conditions>
+                                <condition id="-10" name="For" sid="659225722354300" type="System">
+                                    <param id="0" name="Name">&quot;horizontal&quot;</param>
+                                    <param id="1" name="Start index">-10</param>
+                                    <param id="2" name="End index">10</param>
+                                </condition>
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="188367972598870">
+                                    <conditions>
+                                        <condition id="-10" name="For" sid="201966333844556" type="System">
+                                            <param id="0" name="Name">&quot;vertical&quot;</param>
+                                            <param id="1" name="Start index">-1</param>
+                                            <param id="2" name="End index">1</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-3" name="Create object" sid="104868778194073" type="System">
+                                            <param id="0" name="Object to create">Warning</param>
+                                            <param id="1" name="Layer">Dragon.LayerName</param>
+                                            <param id="2" name="X">Player.X + 32 * loopindex(&quot;horizontal&quot;)</param>
+                                            <param id="3" name="Y">Player.Y + 32 * loopindex(&quot;vertical&quot;)</param>
+                                        </action>
+                                        <action id="-10" name="Set value" sid="283270020819222" type="Warning">
+                                            <param id="0" name="Instance variable">Enemy_Parent</param>
+                                            <param id="1" name="Value">Dragon.UID</param>
+                                        </action>
+                                    </actions>
+                                    <sub-events>
+                                        <event-block sid="674724703701603">
+                                            <conditions>
+                                                <condition id="1" name="Is overlapping another object" sid="831474459940481" type="Warning">
+                                                    <param id="0" name="Object">32xSolid</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="-9" name="Destroy" sid="244207011583832" type="Warning" />
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="471709408288914">
+            <conditions>
+                <condition id="0" name="On function" sid="530451745324185" type="Function">
+                    <param id="0" name="Name">&quot;FireGrid&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="304017399098165">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="739762915248690" type="Dragon">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Set value" sid="410131236321051" type="Dragon">
+                            <param id="0" name="Instance variable">Wait_Timer</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="635637943578059">
+                            <conditions>
+                                <condition id="-10" name="For" sid="582313049725952" type="System">
+                                    <param id="0" name="Name">&quot;horizontal&quot;</param>
+                                    <param id="1" name="Start index">-10</param>
+                                    <param id="2" name="End index">10</param>
+                                </condition>
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="784734115288813">
+                                    <conditions>
+                                        <condition id="-10" name="For" sid="470658551628072" type="System">
+                                            <param id="0" name="Name">&quot;vertical&quot;</param>
+                                            <param id="1" name="Start index">-10</param>
+                                            <param id="2" name="End index">10</param>
+                                        </condition>
+                                        <condition behavior="Vision" id="1" name="Has LOS to position" sid="264643905572515" type="Dragon">
+                                            <param id="0" name="X">Dragon.X + 32 * loopindex(&quot;horizontal&quot;)</param>
+                                            <param id="1" name="Y">Dragon.Y + 32 * loopindex(&quot;vertical&quot;)</param>
+                                        </condition>
+                                        <condition id="-8" name="Compare two values" sid="282088890427172" type="System">
+                                            <param id="0" name="First value">abs(loopindex(&quot;horizontal&quot;) % 2)</param>
+                                            <param id="1" name="Comparison">0</param>
+                                            <param id="2" name="Second value">0</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-3" name="Create object" sid="522608929686328" type="System">
+                                            <param id="0" name="Object to create">Warning</param>
+                                            <param id="1" name="Layer">Dragon.LayerName</param>
+                                            <param id="2" name="X">Player.X + 32 * loopindex(&quot;horizontal&quot;)</param>
+                                            <param id="3" name="Y">Player.Y + 32 * loopindex(&quot;vertical&quot;)</param>
+                                        </action>
+                                        <action id="-10" name="Set value" sid="797902439152555" type="Warning">
+                                            <param id="0" name="Instance variable">Enemy_Parent</param>
+                                            <param id="1" name="Value">Dragon.UID</param>
+                                        </action>
+                                    </actions>
+                                    <sub-events>
+                                        <event-block sid="190281760434747">
+                                            <conditions>
+                                                <condition id="1" name="Is overlapping another object" sid="181944534889890" type="Warning">
+                                                    <param id="0" name="Object">32xSolid</param>
+                                                </condition>
+                                            </conditions>
+                                            <actions>
+                                                <action id="-9" name="Destroy" sid="534409956274952" type="Warning" />
+                                            </actions>
+                                        </event-block>
+                                    </sub-events>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="389684052540382">
+            <conditions>
+                <condition id="4" name="On finished" sid="592446537068752" type="DragonFire">
+                    <param id="0" name="Animation">&quot;Default&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action behavior="Fade" id="1" name="Start fade" sid="776609828583615" type="DragonFire" />
+            </actions>
+        </event-block>
+    </events>
+</c2eventsheet>

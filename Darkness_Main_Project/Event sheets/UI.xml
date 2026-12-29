@@ -1,0 +1,231 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>UI</name>
+    <events>
+        <event-block sid="521590755330877">
+            <conditions>
+                <condition id="6" name="On object clicked" sid="369474082834089" type="Mouse">
+                    <param id="0" name="Mouse button">0</param>
+                    <param id="1" name="Click type">0</param>
+                    <param id="2" name="Object clicked">Button</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="0" name="Play" sid="708549083812298" type="Audio">
+                    <param id="0" name="Audio file">game_start</param>
+                    <param id="2" name="Loop">0</param>
+                    <param id="3" name="Volume">0</param>
+                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="659023032576216">
+            <conditions>
+                <condition id="7" name="Cursor is over object" sid="962594802678257" type="Mouse">
+                    <param id="0" name="Object">Button</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="4" name="Set animation" sid="551491596338946" type="Button">
+                    <param id="0" name="Animation">&quot;Hover&quot;</param>
+                    <param id="1" name="From">1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="406686712622972">
+            <conditions>
+                <condition id="-22" name="Else" sid="173495075510055" type="System" />
+            </conditions>
+            <actions>
+                <action id="4" name="Set animation" sid="179240599940754" type="Button">
+                    <param id="0" name="Animation">&quot;Default&quot;</param>
+                    <param id="1" name="From">1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="253096615339134">
+            <conditions>
+                <condition id="0" name="On function" sid="760374124575936" type="Function">
+                    <param id="0" name="Name">&quot;DrawFullUI&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="0" name="Call function" sid="666291854567624" type="Function">
+                    <param id="0" name="Name">&quot;DrawPlayerHealthDisplay&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+                <action id="0" name="Call function" sid="270598918487803" type="Function">
+                    <param id="0" name="Name">&quot;DrawShieldUI&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+                <action id="0" name="Call function" sid="420633759348073" type="Function">
+                    <param id="0" name="Name">&quot;DrawCoinsUI&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="688642720446875">
+            <conditions>
+                <condition id="6" name="On object clicked" sid="317974210687380" type="Mouse">
+                    <param id="0" name="Mouse button">0</param>
+                    <param id="1" name="Click type">0</param>
+                    <param id="2" name="Object clicked">Pixel_Font_Text</param>
+                </condition>
+                <condition id="-7" name="Compare instance variable" sid="931524942956795" type="Pixel_Font_Text">
+                    <param id="0" name="Instance variable">Target_Layout</param>
+                    <param id="1" name="Comparison">1</param>
+                    <param id="2" name="Value">&quot;&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="0" name="Play" sid="673501301513028" type="Audio">
+                    <param id="0" name="Audio file">game_start</param>
+                    <param id="2" name="Loop">0</param>
+                    <param id="3" name="Volume">0</param>
+                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                </action>
+                <action id="0" name="Call function" sid="299181169228527" type="Function">
+                    <param id="0" name="Name">&quot;FadeOutAudio&quot;</param>
+                    <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}1</param>
+                </action>
+                <action id="0" name="Call function" sid="277646416827338" type="Function">
+                    <param id="0" name="Name">&quot;BlackScreenTransition&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+                <action id="-41" name="Wait for signal" sid="504349558406025" type="System">
+                    <param id="0" name="Tag">&quot;TransitionFinished&quot;</param>
+                </action>
+                <action id="-25" name="Go to layout (by name)" sid="271683548026034" type="System">
+                    <param id="0" name="Layout">Pixel_Font_Text.Target_Layout</param>
+                </action>
+                <action id="0" name="Set cursor style" sid="604346136659133" type="Mouse">
+                    <param id="0" name="Cursor style">7</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="155005527014523">
+            <conditions>
+                <condition id="-8" name="Is boolean instance variable set" sid="495469875971170" type="Pixel_Font_Text">
+                    <param id="0" name="Instance variable">Glow_On_Hover</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="879102550462086">
+                    <conditions>
+                        <condition id="7" name="Cursor is over object" sid="533355824093023" type="Mouse">
+                            <param id="0" name="Object">Pixel_Font_Text</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-28" name="Set effect parameter" sid="275400687784063" type="Pixel_Font_Text">
+                            <param id="0" name="Effect">&quot;GlowHorizontal&quot;</param>
+                            <param id="1" name="Parameter index">0</param>
+                            <param id="2" name="Value">90</param>
+                        </action>
+                        <action id="1" name="Set cursor from sprite" sid="764800146725134" type="Mouse">
+                            <param id="0" name="Sprite">Cursor_Select</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="276948834300107">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="969350505649997" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-28" name="Set effect parameter" sid="127805333401176" type="Pixel_Font_Text">
+                            <param id="0" name="Effect">&quot;GlowHorizontal&quot;</param>
+                            <param id="1" name="Parameter index">0</param>
+                            <param id="2" name="Value">0</param>
+                        </action>
+                        <action id="1" name="Set cursor from sprite" sid="345709796994115" type="Mouse">
+                            <param id="0" name="Sprite">Cursor_Default</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-group description="" sid="735245124770488" title="Fonts">
+            <sub-events>
+                <variable constant="1" name="PATH_FUENTE_ABADDON" sid="506981701869559" static="1" type="text">abaddon.css</variable>
+                <variable constant="1" name="PATH_FUENTE_DUNGEON_MODE" sid="215729744563218" static="1" type="text">dungeon-mode.css</variable>
+                <variable constant="1" name="NOMBRE_FUENTE_DUNGEON_MODE" sid="501357855206834" static="1" type="text">dungeon_moderegular</variable>
+                <variable constant="1" name="NOMBRE_FUENTE_ABADDON" sid="741499849048491" static="1" type="text">abaddon_boldregular</variable>
+                <event-block sid="356870297467180">
+                    <conditions>
+                        <condition id="-18" name="On created" sid="879067216720591" type="Pixel_Font_Text" />
+                        <condition id="-8" name="Is boolean instance variable set" sid="352878748406977" type="Pixel_Font_Text">
+                            <param id="0" name="Instance variable">Use_Pixel_Font</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="669269724066368">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="328130620164355" type="System">
+                                    <param id="0" name="First value">LayoutName</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Second value">&quot;Main Menu&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="5" name="Set web font" sid="718872582070826" type="Pixel_Font_Text">
+                                    <param id="0" name="Family name">NOMBRE_FUENTE_DUNGEON_MODE</param>
+                                    <param id="1" name="CSS URL">PATH_FUENTE_DUNGEON_MODE</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="698417227999457">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="144290532285862" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="5" name="Set web font" sid="571307418741719" type="Pixel_Font_Text">
+                                    <param id="0" name="Family name">NOMBRE_FUENTE_ABADDON</param>
+                                    <param id="1" name="CSS URL">PATH_FUENTE_ABADDON</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block any="1" sid="806788168001958">
+                    <conditions>
+                        <condition id="-18" name="On created" sid="637881974201856" type="Coin_Counter" />
+                    </conditions>
+                    <actions>
+                        <action id="5" name="Set web font" sid="184796661799314" type="Coin_Counter">
+                            <param id="0" name="Family name">NOMBRE_FUENTE_DUNGEON_MODE</param>
+                            <param id="1" name="CSS URL">PATH_FUENTE_DUNGEON_MODE</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="297166894470578">
+                    <conditions>
+                        <condition id="-18" name="On created" sid="226871741919529" type="Tutorial_Message" />
+                    </conditions>
+                    <actions>
+                        <action id="-15" name="Set visible" sid="918122080898673" type="Tutorial_Message">
+                            <param id="0" name="Visibility">0</param>
+                        </action>
+                        <action id="5" name="Set web font" sid="843614515221149" type="Tutorial_Message">
+                            <param id="0" name="Family name">NOMBRE_FUENTE_ABADDON</param>
+                            <param id="1" name="CSS URL">PATH_FUENTE_ABADDON</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="363676077756050">
+                    <conditions>
+                        <condition id="-18" name="On created" sid="552993989310912" type="ShieldCooldownText" />
+                    </conditions>
+                    <actions>
+                        <action id="5" name="Set web font" sid="854210380859689" type="ShieldCooldownText">
+                            <param id="0" name="Family name">NOMBRE_FUENTE_DUNGEON_MODE</param>
+                            <param id="1" name="CSS URL">PATH_FUENTE_DUNGEON_MODE</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-group>
+    </events>
+</c2eventsheet>

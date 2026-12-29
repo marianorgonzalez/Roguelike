@@ -1,0 +1,1609 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2project>
+    <name>Darkness</name>
+    <description></description>
+    <version>1.0.0.0</version>
+    <author></author>
+    <author-email></author-email>
+    <author-website>http://</author-website>
+    <app-id>com.mycompany.myapp</app-id>
+    <unique-id>16xzxxicya0po</unique-id>
+    <saved-with-version>28000</saved-with-version>
+    <used-plugins>
+        <plugin author="Scirra" id="AJAX" version="1">AJAX</plugin>
+        <plugin author="Scirra" id="Arr" version="1">Array</plugin>
+        <plugin author="Scirra" id="Audio" version="1">Audio</plugin>
+        <plugin author="Scirra" id="Browser" version="1">Browser</plugin>
+        <plugin author="Scirra" id="Dictionary" version="1">Dictionary</plugin>
+        <plugin author="Scirra" id="Function" version="1">Function</plugin>
+        <plugin author="Scirra" id="Keyboard" version="1">Keyboard</plugin>
+        <plugin author="Scirra" id="Mouse" version="1">Mouse</plugin>
+        <plugin author="Scirra" id="NinePatch" version="1">9-patch</plugin>
+        <plugin author="Scirra" id="Sprite" version="1">Sprite</plugin>
+        <plugin author="Scirra" id="Text" version="1">Text</plugin>
+        <plugin author="Scirra" id="TiledBg" version="1">Tiled Background</plugin>
+        <plugin author="Scirra" id="Tilemap" version="1">Tilemap</plugin>
+    </used-plugins>
+    <used-behaviors>
+        <behavior author="Scirra" id="Bullet" version="1">Bullet</behavior>
+        <behavior author="Scirra" id="Fade" version="1">Fade</behavior>
+        <behavior author="Scirra" id="Flash" version="1">Flash</behavior>
+        <behavior author="Scirra" id="LOS" version="1">Line Of Sight</behavior>
+        <behavior author="Scirra" id="Pin" version="1">Pin</behavior>
+        <behavior author="Scirra" id="Sin" version="1">Sine</behavior>
+        <behavior author="Scirra" id="bound" version="1">Bound to layout</behavior>
+        <behavior author="Scirra" id="scrollto" version="1">Scroll To</behavior>
+        <behavior author="Scirra" id="solid" version="1">Solid</behavior>
+    </used-behaviors>
+    <used-effects>
+        <effect author="Scirra" id="brightness">Brightness</effect>
+        <effect author="Brad Larson" id="bulge">Bulge</effect>
+        <effect author="Anata" id="crt shader">CRT shader</effect>
+        <effect author="Scirra" id="glowhorizontal">Glow Horizontal</effect>
+        <effect author="Scirra" id="noise">Noise</effect>
+        <effect author="R0J0hound" id="outline">Outline</effect>
+        <effect author="Brad Larson" id="sharpen">Sharpen</effect>
+        <effect author="Scirra" id="tint">Tint</effect>
+        <effect author="Brad Larson" id="vignette">Vignette</effect>
+        <effect author="Scirra" id="warp">Warp</effect>
+    </used-effects>
+    <configurations>
+        <configuration exporter-descname="HTML5" exporter-id="html5" name="HTML5" />
+    </configurations>
+    <window-size>
+        <width>854</width>
+        <height>480</height>
+    </window-size>
+    <pixel-rounding>1</pixel-rounding>
+    <preview-effects>1</preview-effects>
+    <first-layout>Main Menu</first-layout>
+    <use-loader-layout>0</use-loader-layout>
+    <configuration-settings>
+        <prop name="Clear background">Yes</prop>
+        <prop name="Downscaling">Medium quality</prop>
+        <prop name="Enable WebGL">On</prop>
+        <prop name="Fullscreen in browser">Letterbox scale</prop>
+        <prop name="Fullscreen scaling">High quality</prop>
+        <prop name="Loader style">Construct 2 splash</prop>
+        <prop name="Orientations">Any</prop>
+        <prop name="Pause on unfocus">No</prop>
+        <prop name="Physics engine">Box2D asm.js</prop>
+        <prop name="Preload sounds">Yes</prop>
+        <prop name="Preview browser">(default)</prop>
+        <prop name="Sampling">Point</prop>
+        <prop name="Use high-DPI display">Yes</prop>
+    </configuration-settings>
+    <object-folder>
+        <object-folder name="Enemies">
+            <object-type name="Left_Right_Enemy" sid="634151021906893">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="Moving_Right" sid="257218170547776" type="boolean" />
+                </instance-variables>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="288292283630062" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\monsters.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Up_Down_Enemy" sid="827720026993374">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="Moving_Up" sid="988701562642927" type="boolean" />
+                </instance-variables>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="766779039834755" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\monsters.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Archer_Enemy" sid="291775634538540">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="358748353154527" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\monsters.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Pursuer_Enemy" sid="313671843328146">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="Is_Aiming" sid="549387530164325" type="boolean" />
+                    <instance-variable name="CoolDown_Turns" sid="817584532160565" type="number" />
+                    <instance-variable name="Turn_Timer" sid="373524379079259" type="number" />
+                    <instance-variable name="Angle_Of_Enemy_To_Player" sid="368374028783951" type="number" />
+                    <instance-variable name="Closest_Multiple_Of_90" sid="387319232513665" type="number" />
+                    <instance-variable name="Range" sid="826403614243240" type="number" />
+                </instance-variables>
+                <behaviors>
+                    <behavior-type name="Vision" sid="937519334615476">
+                        <behavior id="LOS" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="956364217452889" speed="5">
+                        <frame duration="1" hotspotX="0.52381" hotspotY="0.545455" original-source="C:\Users\Maria\Downloads\32rogues\monsters.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="1" />
+                                <point x="1" y="1" />
+                                <point x="1" y="1" />
+                                <point x="0" y="1" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Mage_Enemy" sid="776613216571968">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="562810929240680" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\monsters.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Cultist_Enemy" sid="751520150479692">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="845748042348653" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\monsters.png">
+                            <collision-poly>
+                                <point x="0.03125" y="0.03125" />
+                                <point x="0.96875" y="0.03125" />
+                                <point x="0.96875" y="0.96875" />
+                                <point x="0.03125" y="0.96875" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Dragon" sid="620101601962182">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="Should_Attack" sid="527918491312789" type="boolean" />
+                    <instance-variable name="Wait_Timer" sid="913706614785722" type="number" />
+                    <instance-variable name="Fire_Breath_Range" sid="275465261740594" type="number" />
+                    <instance-variable name="Angle_Of_Dragon_To_Player" sid="325763555172778" type="number" />
+                    <instance-variable name="Attack_Range" sid="700123393030891" type="number" />
+                    <instance-variable name="Last_Used_Attack" sid="668986376684881" type="number" />
+                    <instance-variable name="Chosen_Attack" sid="142070324896115" type="number" />
+                </instance-variables>
+                <behaviors>
+                    <behavior-type name="Vision" sid="710104826286025">
+                        <behavior id="LOS" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="507987734609423" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\32rogues\monsters.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+        </object-folder>
+        <object-folder name="Singletons">
+            <object-type name="AJAX" sid="822643574974725">
+                <plugin id="AJAX" />
+            </object-type>
+            <object-type name="Audio" sid="804338967940757">
+                <plugin id="Audio" />
+            </object-type>
+            <object-type name="Browser" sid="216032549472588">
+                <plugin id="Browser" />
+            </object-type>
+            <object-type name="Function" sid="196629527092253">
+                <plugin id="Function" />
+            </object-type>
+            <object-type name="Keyboard" sid="265268132664362">
+                <plugin id="Keyboard" />
+            </object-type>
+            <object-type name="Mouse" sid="766275208717856">
+                <plugin id="Mouse" />
+            </object-type>
+        </object-folder>
+        <object-folder name="Environment">
+            <object-folder name="Level_Generation">
+                <object-type global="1" name="Level_Data" sid="400708841514071">
+                    <plugin id="Dictionary" />
+                </object-type>
+                <object-type name="Level_End" sid="160532353701402">
+                    <plugin id="Sprite" />
+                    <animation-folder>
+                        <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="803507725945438" speed="5">
+                            <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Alumno\Downloads\32rogues\tiles.png">
+                                <collision-poly>
+                                    <point x="0.0919117" y="0.107143" />
+                                    <point x="0.904412" y="0.111607" />
+                                    <point x="0.908088" y="0.857143" />
+                                    <point x="0.0955881" y="0.892857" />
+                                </collision-poly>
+                            </frame>
+                        </animation>
+                    </animation-folder>
+                </object-type>
+                <object-type global="1" name="PossibleEndPositions" sid="787785761005808">
+                    <plugin id="Arr" />
+                </object-type>
+                <object-type global="1" name="PossibleStartPositions" sid="577466233050271">
+                    <plugin id="Arr" />
+                </object-type>
+                <object-type global="1" name="Room_Directions" sid="504447027112377">
+                    <plugin id="Arr" />
+                </object-type>
+                <object-type name="Room_Floor" sid="854226183562351">
+                    <plugin id="Tilemap" />
+                    <texture original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\tiles.png" />
+                    <tiles />
+                </object-type>
+                <object-type global="1" name="PossibleEnemyPositions" sid="941593740087715">
+                    <plugin id="Arr" />
+                </object-type>
+                <object-type name="Room_Walls" sid="629166048057174">
+                    <plugin id="Tilemap" />
+                    <texture original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\tiles.png" />
+                    <tiles />
+                </object-type>
+            </object-folder>
+            <object-type name="SpikeTrap" sid="148654394006255">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="143597553129714" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\tiles.png">
+                            <collision-poly>
+                                <point x="0.9375" y="0.09375" />
+                                <point x="0.09375" y="0.09375" />
+                                <point x="0.09375" y="0.90625" />
+                                <point x="0.9375" y="0.90625" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Merchant" sid="711003663871522">
+                <plugin id="Sprite" />
+                <behaviors>
+                    <behavior-type name="Solid" sid="836981125168925">
+                        <behavior id="solid" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="722693652093496" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\rogues.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Torch" sid="914879896495297">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="6" loop="1" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="486792064057618" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.6" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\animated-tiles.png">
+                            <image-point name="Light" x="0.5" y="0.3" />
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.636364" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.666667" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.652174" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.578947" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.555556" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="MainMenuBackground" sid="910736063660841">
+                <plugin id="TiledBg" />
+                <behaviors>
+                    <behavior-type name="Bullet" sid="739404373663846">
+                        <behavior id="Bullet" />
+                    </behavior-type>
+                </behaviors>
+                <effects>
+                    <effect-type name="Vignette">
+                        <effect id="vignette" />
+                    </effect-type>
+                    <effect-type name="Bulge">
+                        <effect id="bulge" />
+                    </effect-type>
+                    <effect-type name="Brightness">
+                        <effect id="brightness" />
+                    </effect-type>
+                </effects>
+                <texture original-source="C:\Users\PC\Downloads\32rogues\tiles.png" />
+            </object-type>
+            <object-type name="Fake_Door" sid="249787263217221">
+                <plugin id="TiledBg" />
+                <instance-variables>
+                    <instance-variable name="Associated_Enemy" sid="160546266719461" type="number" />
+                </instance-variables>
+                <behaviors>
+                    <behavior-type name="Solid" sid="377030068187774">
+                        <behavior id="solid" />
+                    </behavior-type>
+                </behaviors>
+                <texture original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\tiles.png" />
+            </object-type>
+            <object-type name="Fake_Door2" sid="640867027292574">
+                <plugin id="TiledBg" />
+                <instance-variables>
+                    <instance-variable name="Associated_Enemy" sid="190980167420180" type="number" />
+                </instance-variables>
+                <behaviors>
+                    <behavior-type name="Solid" sid="583770782263698">
+                        <behavior id="solid" />
+                    </behavior-type>
+                </behaviors>
+                <texture original-source="C:\Users\PC\Downloads\32rogues\tiles.png" />
+            </object-type>
+        </object-folder>
+        <object-folder name="Player">
+            <object-type name="Attack_Effect" sid="261009884381952">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="8" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="945210187342240" speed="30">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\FXPack_nyknck\Smoke\FX002\FX002_01.png">
+                            <collision-poly>
+                                <point x="0" y="1" />
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="1" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\FXPack_nyknck\Smoke\FX002\FX002_02.png">
+                            <collision-poly>
+                                <point x="0.3125" y="0.5" />
+                                <point x="0.4375" y="0.4375" />
+                                <point x="0.5" y="0.5" />
+                                <point x="0.5" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\FXPack_nyknck\Smoke\FX002\FX002_03.png">
+                            <collision-poly>
+                                <point x="0.53125" y="0.46875" />
+                                <point x="0.375" y="0.5" />
+                                <point x="0.5625" y="0.4375" />
+                                <point x="0.875" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\FXPack_nyknck\Smoke\FX002\FX002_04.png">
+                            <collision-poly>
+                                <point x="0.5" y="0.5" />
+                                <point x="0.46875" y="0.5" />
+                                <point x="0.46875" y="0.46875" />
+                                <point x="0.53125" y="0.46875" />
+                                <point x="1" y="0.5" />
+                                <point x="0.5" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\FXPack_nyknck\Smoke\FX002\FX002_05.png">
+                            <collision-poly>
+                                <point x="0" y="1" />
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="1" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\FXPack_nyknck\Smoke\FX002\FX002_06.png">
+                            <collision-poly>
+                                <point x="0.8125" y="0.1875" />
+                                <point x="0.78125" y="0.78125" />
+                                <point x="0.90625" y="0.09375" />
+                                <point x="0.875" y="0.875" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\FXPack_nyknck\Smoke\FX002\FX002_07.png">
+                            <collision-poly>
+                                <point x="0.75" y="0.25" />
+                                <point x="0.75" y="0.75" />
+                                <point x="0.78125" y="0.21875" />
+                                <point x="0.8125" y="0.8125" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\FXPack_nyknck\Smoke\FX002\FX002_08.png">
+                            <collision-poly>
+                                <point x="0" y="1" />
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Camera_Follow" sid="722408887406840">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="Follow_Speed" sid="416826516375361" type="number" />
+                </instance-variables>
+                <behaviors>
+                    <behavior-type name="ScrollTo" sid="815706568447074">
+                        <behavior id="scrollto" />
+                    </behavior-type>
+                </behaviors>
+                <container>
+                    <type>Player</type>
+                    <type>Camera_Follow</type>
+                    <type>Player_Visuals</type>
+                </container>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="269164879910587" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Player" sid="750286798593202">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="Damage" sid="925784416216013" type="number" />
+                    <instance-variable name="Max_Health" sid="845594046318432" type="number" />
+                    <instance-variable name="Current_Health" sid="922305180814983" type="number" />
+                    <instance-variable name="Invincibility_Turns" sid="754472553804217" type="number" />
+                    <instance-variable name="Is_Invincible" sid="245693613350192" type="boolean" />
+                    <instance-variable name="Accepts_Input" sid="562828567781608" type="number" />
+                    <instance-variable name="Shielded_This_Tick" sid="409073051647050" type="boolean" />
+                    <instance-variable name="Player_Shield_Cooldown" sid="391237898388147" type="number" />
+                </instance-variables>
+                <behaviors>
+                    <behavior-type name="BoundToLayout" sid="686772377767337">
+                        <behavior id="bound" />
+                    </behavior-type>
+                    <behavior-type name="Solid" sid="649281641172386">
+                        <behavior id="solid" />
+                    </behavior-type>
+                </behaviors>
+                <container>
+                    <type>Player</type>
+                    <type>Camera_Follow</type>
+                    <type>Player_Visuals</type>
+                </container>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="140057961667447" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                            <collision-poly>
+                                <point x="0.03125" y="0.03125" />
+                                <point x="0.96875" y="0.03125" />
+                                <point x="0.96875" y="0.96875" />
+                                <point x="0.03125" y="0.96875" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Player_Visuals" sid="275915061151433">
+                <plugin id="Sprite" />
+                <behaviors>
+                    <behavior-type name="Pin" sid="434013247749285">
+                        <behavior id="Pin" />
+                    </behavior-type>
+                    <behavior-type name="LineOfSight" sid="251293043097569">
+                        <behavior id="LOS" />
+                    </behavior-type>
+                    <behavior-type name="Flash" sid="618573865015328">
+                        <behavior id="Flash" />
+                    </behavior-type>
+                </behaviors>
+                <container>
+                    <type>Player</type>
+                    <type>Camera_Follow</type>
+                    <type>Player_Visuals</type>
+                </container>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="222947902444595" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike-main\Game\Animations\Player_Visuals\Default\000.png">
+                            <image-point name="Feet" x="0.5" y="0.9375" />
+                            <collision-poly>
+                                <point x="0.333333" y="0.0606061" />
+                                <point x="0.818182" y="0.0606061" />
+                                <point x="0.818182" y="0.939394" />
+                                <point x="0.818182" y="0.939394" />
+                                <point x="0.818182" y="0.939394" />
+                                <point x="0.818182" y="0.939394" />
+                                <point x="0.212121" y="0.939394" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                    <animation framecount="1" loop="0" name="Shield" pingpong="0" repeatcount="1" repeatto="0" sid="592459141233563" speed="5">
+                        <frame duration="1" hotspotX="0.484848" hotspotY="0.484848">
+                            <image-point name="Feet" x="0.484848" y="0.909091" />
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+        </object-folder>
+        <object-folder name="UI">
+            <object-type name="Enemy_Health_Display" sid="878617636630779">
+                <plugin id="TiledBg" />
+                <instance-variables>
+                    <instance-variable name="ParentEnemyUID" sid="494383148589871" type="number" />
+                </instance-variables>
+                <behaviors>
+                    <behavior-type name="Pin" sid="518410667729624">
+                        <behavior id="Pin" />
+                    </behavior-type>
+                </behaviors>
+                <texture />
+            </object-type>
+            <object-type name="Pixel_Font_Text" sid="300275139577594">
+                <plugin id="Text" />
+                <instance-variables>
+                    <instance-variable name="Glow_On_Hover" sid="447868404461794" type="boolean" />
+                    <instance-variable name="Target_Layout" sid="949910964913415" type="string" />
+                    <instance-variable name="Use_Pixel_Font" sid="803273081480399" type="boolean" />
+                </instance-variables>
+                <behaviors>
+                    <behavior-type name="Fade" sid="465620574613924">
+                        <behavior id="Fade" />
+                    </behavior-type>
+                </behaviors>
+                <effects>
+                    <effect-type name="GlowHorizontal">
+                        <effect id="glowhorizontal" />
+                    </effect-type>
+                    <effect-type name="Sharpen">
+                        <effect id="sharpen" />
+                    </effect-type>
+                    <effect-type name="Warp">
+                        <effect id="warp" />
+                    </effect-type>
+                </effects>
+            </object-type>
+            <object-type name="Player_Health_Container" sid="869860871963520">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="Health_ID" sid="135848765956687" type="number" />
+                </instance-variables>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Full" pingpong="0" repeatcount="1" repeatto="0" sid="343526197462492" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\RogueLike\Game\Textures\Health_Display.png">
+                            <collision-poly>
+                                <point x="0.34375" y="0.34375" />
+                                <point x="0.65625" y="0.34375" />
+                                <point x="0.6875" y="0.5" />
+                                <point x="0.5" y="0.6875" />
+                                <point x="0.3125" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                    <animation framecount="1" loop="0" name="Empty" pingpong="0" repeatcount="1" repeatto="0" sid="540144022922421" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\RogueLike\Game\Textures\Health_Display.png">
+                            <collision-poly>
+                                <point x="0.1875" y="0.1875" />
+                                <point x="0.8125" y="0.1875" />
+                                <point x="0.875" y="0.5" />
+                                <point x="0.5" y="0.875" />
+                                <point x="0.125" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Warning" sid="254048595731443">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="Enemy_Parent" sid="797126511940690" type="number" />
+                </instance-variables>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="452080966971559" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Sprite" sid="787191788736888">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="963195700200907" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="TiledBackground" sid="721188318048101">
+                <plugin id="TiledBg" />
+                <behaviors>
+                    <behavior-type name="Bullet" sid="838185109009068">
+                        <behavior id="Bullet" />
+                    </behavior-type>
+                </behaviors>
+                <texture original-source="C:\Users\Alumno\Downloads\32rogues\tiles.png" />
+            </object-type>
+            <object-type name="Button" sid="994274622671308">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="Button_Name" sid="355550693120004" type="string" />
+                </instance-variables>
+                <behaviors>
+                    <behavior-type name="Fade" sid="619356800592648">
+                        <behavior id="Fade" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="362108150956014" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                    <animation framecount="1" loop="0" name="Hover" pingpong="0" repeatcount="1" repeatto="0" sid="989713321182767" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Credits_Panel" sid="781832406706324">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="375827306378805" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Sprite5" sid="966330014766312">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="934694042556685" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="9patch" sid="519133248966094">
+                <plugin id="NinePatch" />
+                <texture original-source="C:\Users\Maria\Downloads\ui_big_pieces.png" />
+            </object-type>
+            <object-type name="ShieldIcon" sid="878704667965582">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="ShieldCooldown" sid="659300841822745" type="number" />
+                    <instance-variable name="CooldownTimer" sid="764743231220969" type="number" />
+                </instance-variables>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="158781327414867" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png">
+                            <image-point name="Cooldown_Icon_Position" x="0.85" y="0.818182" />
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="1" />
+                                <point x="1" y="1" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                    <animation framecount="1" loop="0" name="OnCooldown" pingpong="0" repeatcount="1" repeatto="0" sid="327927885525073" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="1" />
+                                <point x="1" y="1" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="ShieldCooldownText" sid="666791531709023">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="CooldownTimerBackground" sid="853837480119989">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="559725947033231" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\Cooldown_Background.png">
+                            <collision-poly>
+                                <point x="0.15625" y="0.15625" />
+                                <point x="0.5" y="0" />
+                                <point x="0.84375" y="0.15625" />
+                                <point x="1" y="0.5" />
+                                <point x="0.84375" y="0.84375" />
+                                <point x="0.5" y="1" />
+                                <point x="0.15625" y="0.84375" />
+                                <point x="0" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Coins_UI_Icon" sid="148866335294082">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="789890526604802" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.529412" original-source="C:\Users\Maria\Downloads\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="0" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Coin_Counter" sid="118720611633115">
+                <plugin id="Text" />
+            </object-type>
+            <object-type name="CoinBackground" sid="469719866191631">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="515867460473060" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                            <image-point name="Coin_Bag_Icon " x="0.2" y="0.5" />
+                            <image-point name="Counter" x="0.375" y="0.5" />
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Cursor_Default" sid="984682634167559">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="918078782711662" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\cursor_idle.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Cursor_Select" sid="311110703452645">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="789695704409751" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\cursor_select.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Tutorial_Message" sid="933284363925347">
+                <plugin id="Text" />
+                <instance-variables>
+                    <instance-variable name="Associated_Enemy" sid="255361622049910" type="number" />
+                </instance-variables>
+            </object-type>
+            <object-type name="Victory_Text" sid="595608563988661">
+                <plugin id="Text" />
+                <instance-variables>
+                    <instance-variable name="Name" sid="474421367286165" type="number" />
+                </instance-variables>
+                <behaviors>
+                    <behavior-type name="Fade" sid="946040603970308">
+                        <behavior id="Fade" />
+                    </behavior-type>
+                </behaviors>
+                <effects>
+                    <effect-type name="Warp">
+                        <effect id="warp" />
+                    </effect-type>
+                    <effect-type name="Sharpen">
+                        <effect id="sharpen" />
+                    </effect-type>
+                </effects>
+            </object-type>
+            <object-type name="PanelTextoTutorial" sid="438454512848433">
+                <plugin id="NinePatch" />
+                <instance-variables>
+                    <instance-variable name="Assigned_Text" sid="945298802603141" type="number" />
+                </instance-variables>
+                <texture original-source="C:\Users\PC\Downloads\panel.png" />
+            </object-type>
+        </object-folder>
+        <object-folder name="VFX">
+            <object-type name="Dust_Particle" sid="402623488970005">
+                <plugin id="Sprite" />
+                <behaviors>
+                    <behavior-type name="Bullet" sid="357737864067860">
+                        <behavior id="Bullet" />
+                    </behavior-type>
+                    <behavior-type name="Fade" sid="536012941212627">
+                        <behavior id="Fade" />
+                    </behavior-type>
+                    <behavior-type name="Sine" sid="913550929820266">
+                        <behavior id="Sin" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="568378039152090" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\Descargas Viejas\Proyecto Final\Animations\Polvo\Default\000.png">
+                            <collision-poly>
+                                <point x="0.125" y="0.125" />
+                                <point x="0.5" y="0" />
+                                <point x="0.875" y="0.125" />
+                                <point x="1" y="0.5" />
+                                <point x="0.875" y="0.875" />
+                                <point x="0.5" y="1" />
+                                <point x="0.125" y="0.875" />
+                                <point x="0" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Floor_Transition" sid="413384540077644">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="Transitioning" sid="947107434241845" type="boolean" />
+                    <instance-variable name="Detransitioning" sid="295403915669729" type="boolean" />
+                </instance-variables>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="662092876881461" speed="5">
+                        <frame duration="1" hotspotX="-0" hotspotY="-0" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Blood_Particle" sid="288000526199963">
+                <plugin id="Sprite" />
+                <behaviors>
+                    <behavior-type name="Bullet" sid="516683162331305">
+                        <behavior id="Bullet" />
+                    </behavior-type>
+                    <behavior-type name="Fade" sid="349487545305081">
+                        <behavior id="Fade" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="354508435012661" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\Descargas Viejas\Proyecto Final\Animations\Polvo\Default\000.png">
+                            <collision-poly>
+                                <point x="0.125" y="0.125" />
+                                <point x="0.5" y="0" />
+                                <point x="0.875" y="0.125" />
+                                <point x="1" y="0.5" />
+                                <point x="0.875" y="0.875" />
+                                <point x="0.5" y="1" />
+                                <point x="0.125" y="0.875" />
+                                <point x="0" y="0.5" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="DragonFire" sid="534940281576120">
+                <plugin id="Sprite" />
+                <behaviors>
+                    <behavior-type name="Fade" sid="440206783209747">
+                        <behavior id="Fade" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="4" loop="0" name="Default" pingpong="0" repeatcount="3" repeatto="0" sid="141350715209725" speed="10">
+                        <frame duration="1" hotspotX="0.521739" hotspotY="0.5" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                        <frame duration="1" hotspotX="0.521739" hotspotY="0.515152" original-source="C:\Users\PC\Downloads\Roguelike\Free Effect Bullet Impact Explosion 32x32 V1\Red Effect Bullet Impact Explosion 32x32.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="0.969697" />
+                                <point x="1" y="0.969697" />
+                                <point x="0" y="0.969697" />
+                                <point x="0" y="0.969697" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="VFX_Arrow" sid="257130411620674">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="5" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="341842372549218" speed="30">
+                        <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\SP400_nyknck\SP402_nyknck\SP402_01.png">
+                            <collision-poly>
+                                <point x="0.671875" y="1" />
+                                <point x="0.328125" y="1" />
+                                <point x="0.328125" y="0" />
+                                <point x="0.671875" y="0" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\SP400_nyknck\SP402_nyknck\SP402_02.png">
+                            <collision-poly>
+                                <point x="0.671875" y="1" />
+                                <point x="0.328125" y="1" />
+                                <point x="0.328125" y="0" />
+                                <point x="0.671875" y="0" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\SP400_nyknck\SP402_nyknck\SP402_03.png">
+                            <collision-poly>
+                                <point x="0.671875" y="1" />
+                                <point x="0.328125" y="1" />
+                                <point x="0.328125" y="0" />
+                                <point x="0.671875" y="0" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\SP400_nyknck\SP402_nyknck\SP402_04.png">
+                            <collision-poly>
+                                <point x="0.671875" y="1" />
+                                <point x="0.328125" y="1" />
+                                <point x="0.328125" y="0" />
+                                <point x="0.671875" y="0" />
+                            </collision-poly>
+                        </frame>
+                        <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\SP400_nyknck\SP402_nyknck\SP402_05.png">
+                            <collision-poly>
+                                <point x="0.5375" y="1" />
+                                <point x="0.2625" y="1" />
+                                <point x="0.2625" y="0" />
+                                <point x="0.5375" y="0" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="VFX_Explosion" sid="527300538410097">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="4" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="149677892211884" speed="30">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\FE1001\FE1001_01.png" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\FE1001\FE1001_02.png" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\FE1001\FE1001_03.png" />
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\FE1001\FE1001_04.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="TorchLight" sid="516126217582820">
+                <plugin id="Sprite" />
+                <behaviors>
+                    <behavior-type name="Sine" sid="836127144276091">
+                        <behavior id="Sin" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="571281620645170" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="VFX_Fireball" sid="876254697636473">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="5" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="247790201147187" speed="30">
+                        <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\VFX_Fireball\Default\000.png" />
+                        <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\VFX_Fireball\Default\001.png" />
+                        <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\VFX_Fireball\Default\002.png" />
+                        <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\VFX_Fireball\Default\003.png" />
+                        <frame duration="1" hotspotX="0" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\VFX_Fireball\Default\004.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="PointLight" sid="472386339316364">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="Persist" sid="829252009959327" type="boolean" />
+                </instance-variables>
+                <behaviors>
+                    <behavior-type name="Pin" sid="608404976149184">
+                        <behavior id="Pin" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="787265097973805" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+        </object-folder>
+        <object-folder name="Invisible_Gameplay_Objects">
+            <object-type name="Victory_Trigger" sid="886923802356409">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="130316326528098" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Turn" sid="524095070099768">
+                <plugin id="Sprite" />
+                <behaviors>
+                    <behavior-type name="Fade" sid="790322500212649">
+                        <behavior id="Fade" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="922792092382885" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="32xSolid" sid="297248500298988">
+                <plugin id="Sprite" />
+                <behaviors>
+                    <behavior-type name="Solid" sid="527875433133604">
+                        <behavior id="solid" />
+                    </behavior-type>
+                </behaviors>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="902692371090746" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5">
+                            <collision-poly>
+                                <point x="0.03125" y="0.03125" />
+                                <point x="0.96875" y="0.03125" />
+                                <point x="0.96875" y="0.96875" />
+                                <point x="0.03125" y="0.96875" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Room_Data" sid="913391151329008">
+                <plugin id="Tilemap" />
+                <instance-variables>
+                    <instance-variable name="Left_Open" sid="386085073324130" type="boolean" />
+                    <instance-variable name="Right_Open" sid="800811626849496" type="boolean" />
+                    <instance-variable name="Top_Open" sid="621990239664946" type="boolean" />
+                    <instance-variable name="Bottom_Open" sid="325082838121341" type="boolean" />
+                    <instance-variable name="Row" sid="523992987623577" type="number" />
+                    <instance-variable name="Column" sid="448412568499107" type="number" />
+                    <instance-variable name="Start_Room" sid="947462320310793" type="boolean" />
+                    <instance-variable name="End_Room" sid="201360410888887" type="boolean" />
+                </instance-variables>
+                <texture original-source="C:\Users\Alumno\Downloads\RogueLike\RogueLike\Game\Textures\Room_Data.png" />
+                <tiles />
+            </object-type>
+            <object-type name="Tutorial_Room_Data" sid="699802452995643">
+                <plugin id="Tilemap" />
+                <instance-variables>
+                    <instance-variable name="Left_Open" sid="268118614305330" type="boolean" />
+                    <instance-variable name="Right_Open" sid="661557212162160" type="boolean" />
+                    <instance-variable name="Top_Open" sid="732432404115177" type="boolean" />
+                    <instance-variable name="Bottom_Open" sid="955415467494359" type="boolean" />
+                    <instance-variable name="Row" sid="862726508547720" type="number" />
+                    <instance-variable name="Column" sid="530318943392187" type="number" />
+                    <instance-variable name="Start_Room" sid="937572050368363" type="boolean" />
+                    <instance-variable name="End_Room" sid="684037568570083" type="boolean" />
+                </instance-variables>
+                <texture original-source="C:\Users\Alumno\Downloads\RogueLike\RogueLike\Game\Textures\Room_Data.png" />
+                <tiles />
+            </object-type>
+            <object-type name="TriggerTextoTutorial" sid="774812826347712">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="Texto_A_Habilitar" sid="676364653099177" type="number" />
+                </instance-variables>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="937660534238053" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type global="1" name="PickedupItems" sid="952993771324474">
+                <plugin id="Dictionary" />
+            </object-type>
+            <object-type name="Dragon_Marker" sid="699660236968414">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="791569074563551" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Dragon_Trigger" sid="567476826353953">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="833422376917398" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Torch_Marker" sid="223767868132215">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="591482636169952" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+        </object-folder>
+        <object-folder name="Pickups">
+            <object-type name="Coin_Pickup" sid="993049961939484">
+                <plugin id="Sprite" />
+                <instance-variables>
+                    <instance-variable name="Amount" sid="210855611382707" type="number" />
+                </instance-variables>
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Small" pingpong="0" repeatcount="1" repeatto="0" sid="720902430715296" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.571429" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\Coins3\Default\000.png" />
+                    </animation>
+                    <animation framecount="1" loop="0" name="Medium" pingpong="0" repeatcount="1" repeatto="0" sid="701323319574680" speed="5">
+                        <frame duration="1" hotspotX="0.538462" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\Coins2\Default\000.png" />
+                    </animation>
+                    <animation framecount="1" loop="0" name="Large" pingpong="0" repeatcount="1" repeatto="0" sid="926876868665630" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\Roguelike\Game\Animations\Coins1\Default\000.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Gauntlets" sid="327611401625746">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="658961709744663" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.47619" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="1" />
+                                <point x="1" y="1" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Greaves" sid="429823338743581">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="715729130993300" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Helmet" sid="933808392192754">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="116184353066467" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.526316" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="StrongShield" sid="889761501446449">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="834645593312203" speed="5">
+                        <frame duration="1" hotspotX="0.526316" hotspotY="0.516129" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Plate_Armor" sid="715185785701650">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="605480641587125" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.52" original-source="C:\Users\Maria\Downloads\32rogues\items.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="HealthPotion" sid="837769901155033">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="544381919699562" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.526316" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png" />
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="HealthPendant" sid="897112086335845">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="765107773848338" speed="5">
+                        <frame duration="1" hotspotX="0.484848" hotspotY="0.518519" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="0.969697" y="0" />
+                                <point x="0.969697" y="1" />
+                                <point x="0.969697" y="1" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="LifeRing" sid="108529266460632">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="853436866971467" speed="5">
+                        <frame duration="1" hotspotX="0.529412" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="1" />
+                                <point x="0.529412" y="1" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="DamageRing" sid="274363250361636">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="339742235941748" speed="5">
+                        <frame duration="1" hotspotX="0.470588" hotspotY="0.526316" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0.294118" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="0.947368" />
+                                <point x="1" y="0.947368" />
+                                <point x="0.176471" y="0.947368" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="BlockPendant" sid="651460395443411">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="483164808999209" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="1" />
+                                <point x="1" y="1" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="DamageAmulet" sid="672484903101812">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="403318687060875" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0.321429" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="1" />
+                                <point x="1" y="1" />
+                                <point x="0.25" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="1UpAnkh" sid="974573506275206">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="607032077587895" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.52" original-source="C:\Users\PC\Downloads\32rogues-0.5.0\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="1" />
+                                <point x="0" y="1" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Item_Text" sid="528804554054976">
+                <plugin id="Text" />
+                <instance-variables>
+                    <instance-variable name="Parent_Item_UID" sid="136862598771020" type="number" />
+                </instance-variables>
+            </object-type>
+            <object-type name="Item_Price" sid="185647672437344">
+                <plugin id="Text" />
+                <instance-variables>
+                    <instance-variable name="Parent_Item_UID" sid="691746023970444" type="number" />
+                </instance-variables>
+                <effects>
+                    <effect-type name="Outline">
+                        <effect id="outline" />
+                    </effect-type>
+                </effects>
+            </object-type>
+            <object-type name="Coins1" sid="691588686067149">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="665884117006675" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="0" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Coins2" sid="679846060867462">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="541355121211493" speed="5">
+                        <frame duration="1" hotspotX="0.461538" hotspotY="0.5" original-source="C:\Users\Maria\Downloads\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="0" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+            <object-type name="Coins3" sid="797459767683564">
+                <plugin id="Sprite" />
+                <animation-folder>
+                    <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="160113153683757" speed="5">
+                        <frame duration="1" hotspotX="0.5" hotspotY="0.428571" original-source="C:\Users\Maria\Downloads\32rogues\items.png">
+                            <collision-poly>
+                                <point x="0" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="0" />
+                                <point x="1" y="0" />
+                                <point x="0" y="1" />
+                            </collision-poly>
+                        </frame>
+                    </animation>
+                </animation-folder>
+            </object-type>
+        </object-folder>
+    </object-folder>
+    <families>
+        <family name="TileMovableSprites" plugin-id="Sprite" sid="507460995887860">
+            <members>
+                <member>Archer_Enemy</member>
+                <member>Cultist_Enemy</member>
+                <member>Dragon</member>
+                <member>Left_Right_Enemy</member>
+                <member>Mage_Enemy</member>
+                <member>Player</member>
+                <member>Pursuer_Enemy</member>
+                <member>Up_Down_Enemy</member>
+            </members>
+            <instance-variables>
+                <instance-variable name="New_X" sid="625074653307174" type="number" />
+                <instance-variable name="New_Y" sid="348060877155793" type="number" />
+                <instance-variable name="Collided_This_Tick" sid="790599690947176" type="boolean" />
+                <instance-variable name="Moved_This_Tick" sid="508048070512818" type="boolean" />
+                <instance-variable name="Last_Collision_X" sid="318448710491638" type="number" />
+                <instance-variable name="Last_Collision_Y" sid="906473581468541" type="number" />
+                <instance-variable name="Last_Movement_Angle" sid="926995620138265" type="number" />
+                <instance-variable name="Is_Mirrored" sid="876890709775450" type="boolean" />
+                <instance-variable name="Squash_And_Stretch_Magnitude" sid="998944266434918" type="number" />
+                <instance-variable name="Tiles_Per_Move" sid="229603560306525" type="number" />
+                <instance-variable name="Horizontal_Direction" sid="802178351056985" type="number" />
+                <instance-variable name="Vertical_Direction" sid="210181459211658" type="number" />
+            </instance-variables>
+            <behaviors>
+                <behavior-type name="CollisionRaycast" sid="540402499441687">
+                    <behavior id="LOS" />
+                </behavior-type>
+            </behaviors>
+        </family>
+        <family name="Enemy" plugin-id="Sprite" sid="215352548309856">
+            <members>
+                <member>Archer_Enemy</member>
+                <member>Cultist_Enemy</member>
+                <member>Dragon</member>
+                <member>Left_Right_Enemy</member>
+                <member>Mage_Enemy</member>
+                <member>Pursuer_Enemy</member>
+                <member>Up_Down_Enemy</member>
+            </members>
+            <instance-variables>
+                <instance-variable name="Health" sid="697622690820504" type="number" />
+                <instance-variable name="Damage" sid="204689706705652" type="number" />
+                <instance-variable name="Damages_On_Contact" sid="639255534386549" type="boolean" />
+                <instance-variable name="Min_Floor" sid="699303161096510" type="number" />
+                <instance-variable name="Is_Dying" sid="473919553613082" type="boolean" />
+            </instance-variables>
+            <behaviors>
+                <behavior-type name="Solid" sid="824018969671197">
+                    <behavior id="solid" />
+                </behavior-type>
+                <behavior-type name="Fade" sid="357352690528802">
+                    <behavior id="Fade" />
+                </behavior-type>
+            </behaviors>
+            <effects>
+                <effect-type name="Tint2">
+                    <effect id="tint" />
+                </effect-type>
+            </effects>
+        </family>
+        <family name="SquashAndStretch" plugin-id="Sprite" sid="719748927984616">
+            <members>
+                <member>Archer_Enemy</member>
+                <member>Cultist_Enemy</member>
+                <member>Dragon</member>
+                <member>Left_Right_Enemy</member>
+                <member>Mage_Enemy</member>
+                <member>Player_Visuals</member>
+                <member>Pursuer_Enemy</member>
+                <member>Up_Down_Enemy</member>
+            </members>
+            <instance-variables>
+                <instance-variable name="Magnitude" sid="979646208695501" type="number" />
+            </instance-variables>
+            <behaviors>
+                <behavior-type name="Squash" sid="593751799433555">
+                    <behavior id="Sin" />
+                </behavior-type>
+                <behavior-type name="Stretch" sid="957811641745788">
+                    <behavior id="Sin" />
+                </behavior-type>
+            </behaviors>
+        </family>
+        <family name="RangedEnemy" plugin-id="Sprite" sid="401402479613683">
+            <members>
+                <member>Archer_Enemy</member>
+                <member>Cultist_Enemy</member>
+                <member>Mage_Enemy</member>
+            </members>
+            <instance-variables>
+                <instance-variable name="Turn_Timer" sid="160902604385518" type="number" />
+                <instance-variable name="Is_Aiming" sid="906320269141611" type="boolean" />
+                <instance-variable name="Angle_Of_Enemy_To_Player" sid="127439381594569" type="number" />
+                <instance-variable name="Closest_Aimable_Angle" sid="951516738301341" type="number" />
+                <instance-variable name="Aimable_Angle" sid="550411468180480" type="number" />
+                <instance-variable name="Attack_CoolDown_Turns" sid="920008013606007" type="number" />
+                <instance-variable name="Enemy_Name" sid="314431923782050" type="string" />
+                <instance-variable name="Range" sid="474253452883183" type="number" />
+            </instance-variables>
+            <behaviors>
+                <behavior-type name="Vision" sid="372581333777475">
+                    <behavior id="LOS" />
+                </behavior-type>
+            </behaviors>
+        </family>
+        <family name="Pickups" plugin-id="Sprite" sid="582502028224094">
+            <members>
+                <member>1UpAnkh</member>
+                <member>BlockPendant</member>
+                <member>Coin_Pickup</member>
+                <member>DamageAmulet</member>
+                <member>DamageRing</member>
+                <member>Gauntlets</member>
+                <member>Greaves</member>
+                <member>HealthPendant</member>
+                <member>HealthPotion</member>
+                <member>Helmet</member>
+                <member>LifeRing</member>
+                <member>Plate_Armor</member>
+                <member>StrongShield</member>
+            </members>
+            <instance-variables>
+                <instance-variable name="Pickup_Name" sid="361567038057231" type="string" />
+                <instance-variable name="Pickup_Text" sid="788423869605593" type="string" />
+                <instance-variable name="Price" sid="457592749870194" type="number" />
+                <instance-variable name="Must_Be_Bought" sid="640072935986910" type="boolean" />
+                <instance-variable name="Is_Equipment" sid="666478454155741" type="boolean" />
+            </instance-variables>
+            <behaviors>
+                <behavior-type name="Solid" sid="926497839308637">
+                    <behavior id="solid" />
+                </behavior-type>
+            </behaviors>
+        </family>
+    </families>
+    <layout-folder>
+        <layout>Main Level.xml</layout>
+        <layout>Layout for Instantiating Objects.xml</layout>
+        <layout>Tests.xml</layout>
+        <layout>Level Generation Test.xml</layout>
+        <layout>Level Transition Tests.xml</layout>
+        <layout>Main Menu.xml</layout>
+        <layout>End Level.xml</layout>
+        <layout>Layout 1.xml</layout>
+        <layout>Tutorial.xml</layout>
+        <layout>FinalBoss.xml</layout>
+    </layout-folder>
+    <event-folder>
+        <event-folder name="Enemies">
+            <event-sheet>Left_Right_Enemy.xml</event-sheet>
+            <event-sheet>Up_Down_Enemy.xml</event-sheet>
+            <event-sheet>Archer_Enemy.xml</event-sheet>
+            <event-sheet>Pursuer_Enemy.xml</event-sheet>
+            <event-sheet>Mage_Enemy.xml</event-sheet>
+            <event-sheet>Ranged_Enemies.xml</event-sheet>
+            <event-sheet>Cultist_Enemy.xml</event-sheet>
+            <event-sheet>Dragon.xml</event-sheet>
+        </event-folder>
+        <event-folder name="Tests">
+            <event-sheet>LevelGenerationTests.xml</event-sheet>
+            <event-sheet>LevelTransitionTests.xml</event-sheet>
+            <event-sheet>Tests.xml</event-sheet>
+        </event-folder>
+        <event-sheet>LevelGeneration.xml</event-sheet>
+        <event-sheet>Player.xml</event-sheet>
+        <event-sheet>MainLevel.xml</event-sheet>
+        <event-sheet>TileMovement.xml</event-sheet>
+        <event-sheet>Enemies.xml</event-sheet>
+        <event-sheet>LevelTransitions.xml</event-sheet>
+        <event-sheet>MainMenu.xml</event-sheet>
+        <event-sheet>GlobalBehaviours.xml</event-sheet>
+        <event-sheet>EndLevel.xml</event-sheet>
+        <event-sheet>UI.xml</event-sheet>
+        <event-sheet>Traps.xml</event-sheet>
+        <event-sheet>Pickups.xml</event-sheet>
+        <event-sheet>Tutorial.xml</event-sheet>
+    </event-folder>
+    <global-instances>
+        <global-instance type="AJAX" uid="1" />
+        <global-instance type="Browser" uid="2" />
+        <global-instance type="Function" uid="4" />
+        <global-instance type="Keyboard" uid="10" />
+        <global-instance type="Audio" uid="34">
+            <properties>
+                <timescale-audio>Off</timescale-audio>
+                <saveload>All</saveload>
+                <play-in-background>No</play-in-background>
+                <positioned-audio></positioned-audio>
+                <panning-model>HRTF</panning-model>
+                <distance-model>Inverse</distance-model>
+                <listener-z-height>600</listener-z-height>
+                <reference-distance>600</reference-distance>
+                <maximum-distance>10000</maximum-distance>
+                <roll-off-factor>1</roll-off-factor>
+            </properties>
+        </global-instance>
+        <global-instance type="Mouse" uid="48" />
+    </global-instances>
+    <sounds-folder>
+        <file name="Slash_2.ogg" />
+        <file name="Wall_Hit.ogg" />
+        <file name="Step-01.ogg" />
+        <file name="Step-02.ogg" />
+        <file name="going-down-stair.ogg" />
+        <file name="kids-cheering-fnaf-1-sound-effects-made-with-Voicemod.ogg" />
+        <file name="click-1.ogg" />
+        <file name="click-2.ogg" />
+        <file name="shiel.m4a" />
+        <file name="shiel.ogg" />
+        <file name="arrow.ogg" />
+        <file name="dragon_attack_fire.ogg" />
+        <file name="dragon_attack_melee.ogg" />
+        <file name="dragon_attack_prefire.ogg" />
+        <file name="dragon_cry.ogg" />
+        <file name="dragon_death.ogg" />
+        <file name="dragon_hit_01.ogg" />
+        <file name="dragon_hit_02.ogg" />
+        <file name="dragon_hit_03.ogg" />
+        <file name="dragon_walk_01.ogg" />
+        <file name="dragon_walk_02.ogg" />
+        <file name="dragon_walk_03.ogg" />
+        <file name="enemy_death.ogg" />
+        <file name="enemy_hit.ogg" />
+        <file name="floor_end.ogg" />
+        <file name="item_general.ogg" />
+        <file name="item_gold.ogg" />
+        <file name="item_potion.ogg" />
+        <file name="orc_attack.ogg" />
+        <file name="orc_chase_1.ogg" />
+        <file name="orc_chase_2.ogg" />
+        <file name="orc_chase_3.ogg" />
+        <file name="orc_chase_4.ogg" />
+        <file name="orc_chase_5.ogg" />
+        <file name="orc_chase_6.ogg" />
+        <file name="orc_chase_7.ogg" />
+        <file name="orc_death.ogg" />
+        <file name="orc_hurt.ogg" />
+        <file name="player_attack.ogg" />
+        <file name="player_death.ogg" />
+        <file name="player_shield.ogg" />
+        <file name="player_walk_1.ogg" />
+        <file name="player_walk_2.ogg" />
+        <file name="skeleton_death.ogg" />
+        <file name="skeleton_hurt.ogg" />
+        <file name="skeleton_melee_attack.ogg" />
+        <file name="skeleton_shoot.ogg" />
+        <file name="warlock_attack.ogg" />
+        <file name="warlock_death.ogg" />
+        <file name="warlock_hit.ogg" />
+        <file name="zombie_attack.ogg" />
+        <file name="zombie_death.ogg" />
+        <file name="player_hurt.ogg" />
+        <file name="fire.ogg" />
+        <file name="game_start.m4a" />
+        <file name="game_start.ogg" />
+    </sounds-folder>
+    <music-folder>
+        <file name="main_menu.ogg" />
+        <file name="first_zone.ogg" />
+        <file name="victory.ogg" />
+        <file name="final_zone.ogg" />
+        <file name="second_zone.ogg" />
+        <file name="third_zone.ogg" />
+    </music-folder>
+    <files-folder>
+        <file-folder name="Icons">
+            <file name="icon-16.png" />
+            <file name="icon-32.png" />
+            <file name="icon-114.png" />
+            <file name="icon-128.png" />
+            <file name="icon-256.png" />
+            <file name="loading-logo.png" />
+        </file-folder>
+        <file-folder name="Fonts">
+            <file-folder name="Abaddon">
+                <file name="abaddon.woff" />
+                <file name="abaddon.woff2" />
+                <file name="abaddon.css" />
+            </file-folder>
+            <file-folder name="DUNGEON.mode">
+                <file name="dungeon-mode-webfont.woff" />
+                <file name="dungeon-mode-webfont.woff2" />
+                <file name="dungeon-mode.css" />
+            </file-folder>
+        </file-folder>
+        <file name="Level_Data.json" />
+    </files-folder>
+</c2project>

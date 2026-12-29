@@ -1,0 +1,799 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>Enemies</name>
+    <events>
+        <include>Dragon</include>
+        <include>Cultist_Enemy</include>
+        <include>Ranged_Enemies</include>
+        <include>Mage_Enemy</include>
+        <include>Pursuer_Enemy</include>
+        <include>Archer_Enemy</include>
+        <include>TileMovement</include>
+        <include>Left_Right_Enemy</include>
+        <include>Up_Down_Enemy</include>
+        <variable constant="0" name="Play_Enemy_Death_Sound" sid="231774093159762" static="0" type="number">1</variable>
+        <event-block sid="335982160095659">
+            <conditions>
+                <condition id="-18" name="On created" sid="569724078175265" type="Turn" />
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="540572747678916">
+                    <conditions>
+                        <condition id="-11" name="For Each" sid="575676116272020" type="System">
+                            <param id="0" name="Object">Enemy</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="831313350962165">
+                            <conditions>
+                                <condition id="-8" name="Is boolean instance variable set" sid="496020948130500" type="Enemy">
+                                    <param id="0" name="Instance variable">Is_Dying</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Destroy" sid="446655073202842" type="Enemy" />
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-group description="" sid="255607456067525" title="Collision_With_Player">
+            <sub-events>
+                <event-block sid="809090133964130">
+                    <conditions>
+                        <condition id="0" name="On function" sid="913526945333646" type="Function">
+                            <param id="0" name="Name">&quot;OnCollision&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="702902679126907">
+                            <conditions>
+                                <condition id="-14" name="Pick by unique ID" sid="863595052067133" type="Enemy">
+                                    <param id="0" name="Unique ID">Function.Param(0)</param>
+                                </condition>
+                                <condition id="-14" name="Pick by unique ID" sid="872862798360055" type="TileMovableSprites">
+                                    <param id="0" name="Unique ID">Function.Param(0)</param>
+                                </condition>
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="492219898549461">
+                                    <conditions>
+                                        <condition id="9" name="Is overlapping at offset" sid="944081774449313" type="Enemy">
+                                            <param id="0" name="Object">Player</param>
+                                            <param id="1" name="Offset X">TileMovableSprites.Last_Collision_X - Enemy.X</param>
+                                            <param id="2" name="Offset Y">TileMovableSprites.Last_Collision_Y - Enemy.Y</param>
+                                        </condition>
+                                        <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="207820450803036" type="Player">
+                                            <param id="0" name="Instance variable">Is_Invincible</param>
+                                        </condition>
+                                        <condition id="-8" name="Is boolean instance variable set" sid="495463411232728" type="Enemy">
+                                            <param id="0" name="Instance variable">Damages_On_Contact</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-12" name="Subtract from" sid="826989675448876" type="Player">
+                                            <param id="0" name="Instance variable">Current_Health</param>
+                                            <param id="1" name="Value">Enemy.Damage</param>
+                                        </action>
+                                        <action id="0" name="Call function" sid="329153022045816" type="Function">
+                                            <param id="0" name="Name">&quot;OnPlayerHit&quot;</param>
+                                            <param id="1" name="Parameter {n}"></param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-group>
+        <event-block sid="881162170434698">
+            <conditions>
+                <condition id="-19" name="On destroyed" sid="696532355206954" type="Enemy" />
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="704454288595290">
+                    <conditions>
+                        <condition id="-7" name="Compare instance variable" sid="733033289260294" type="Warning">
+                            <param id="0" name="Instance variable">Enemy_Parent</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">Enemy.UID</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Destroy" sid="339066312804539" type="Warning" />
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="290428750704176">
+            <conditions>
+                <condition id="-11" name="For Each" sid="254627286055959" type="System">
+                    <param id="0" name="Object">Enemy</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="159971413452130">
+                    <conditions>
+                        <condition id="-7" name="Compare instance variable" sid="629393049787298" type="Enemy">
+                            <param id="0" name="Instance variable">Health</param>
+                            <param id="1" name="Comparison">3</param>
+                            <param id="2" name="Value">0</param>
+                        </condition>
+                        <condition id="-8" inverted="1" name="Is boolean instance variable set" sid="658852187079931" type="Enemy">
+                            <param id="0" name="Instance variable">Is_Dying</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action behavior="Fade" id="1" name="Start fade" sid="110555524271769" type="Enemy" />
+                        <action id="-13" name="Set boolean" sid="791253647900687" type="Enemy">
+                            <param id="0" name="Instance variable">Is_Dying</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="-13" name="Set boolean" sid="478172935967317" type="Enemy">
+                            <param id="0" name="Instance variable">Damages_On_Contact</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="11" name="Set collisions enabled" sid="413771593472212" type="Enemy">
+                            <param id="0" name="Collisions">0</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="431884538816010">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="635706308144619" type="System">
+                                    <param id="0" name="Variable">Play_Enemy_Death_Sound</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">1</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Play" sid="326496969072997" type="Audio">
+                                    <param id="0" name="Audio file">enemy_death</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">-10</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="449406053217764">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="126931189916234" type="Warning">
+                                    <param id="0" name="Instance variable">Enemy_Parent</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">Enemy.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Destroy" sid="882285585007233" type="Warning" />
+                            </actions>
+                        </event-block>
+                        <event-block sid="574861841028900">
+                            <conditions>
+                                <condition id="-14" name="Pick by unique ID" sid="891493961547416" type="Archer_Enemy">
+                                    <param id="0" name="Unique ID">Enemy.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Play" sid="169752146022547" type="Audio">
+                                    <param id="0" name="Audio file">skeleton_death</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">-10</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="616112648249209">
+                            <conditions>
+                                <condition id="-14" name="Pick by unique ID" sid="186903120816852" type="Left_Right_Enemy">
+                                    <param id="0" name="Unique ID">Enemy.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Play" sid="281471102529889" type="Audio">
+                                    <param id="0" name="Audio file">skeleton_death</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">-10</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="629002589278128">
+                            <conditions>
+                                <condition id="-14" name="Pick by unique ID" sid="460926536404842" type="Pursuer_Enemy">
+                                    <param id="0" name="Unique ID">Enemy.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Play" sid="895115326523619" type="Audio">
+                                    <param id="0" name="Audio file">orc_death</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">-10</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="823591765750861">
+                            <conditions>
+                                <condition id="-14" name="Pick by unique ID" sid="916156841534871" type="Mage_Enemy">
+                                    <param id="0" name="Unique ID">Enemy.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Play" sid="631758352303708" type="Audio">
+                                    <param id="0" name="Audio file">warlock_death</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">-10</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="591995881941751">
+                            <conditions>
+                                <condition id="-14" name="Pick by unique ID" sid="311428329367672" type="Cultist_Enemy">
+                                    <param id="0" name="Unique ID">Enemy.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Play" sid="532085710499282" type="Audio">
+                                    <param id="0" name="Audio file">warlock_death</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">-10</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="163709174071072">
+                            <conditions>
+                                <condition id="-14" name="Pick by unique ID" sid="135903806819333" type="Dragon">
+                                    <param id="0" name="Unique ID">Enemy.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Play" sid="447637231849023" type="Audio">
+                                    <param id="0" name="Audio file">dragon_death</param>
+                                    <param id="2" name="Loop">0</param>
+                                    <param id="3" name="Volume">-10</param>
+                                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-group description="" sid="464799933323179" title="Enemy_Health_UI">
+            <sub-events>
+                <event-block sid="655273116002827">
+                    <conditions>
+                        <condition id="-18" name="On created" sid="781069038529935" type="Enemy" />
+                    </conditions>
+                    <actions>
+                        <action id="-3" name="Create object" sid="211546418247102" type="System">
+                            <param id="0" name="Object to create">Enemy_Health_Display</param>
+                            <param id="1" name="Layer">&quot;UI_Dynamic&quot;</param>
+                            <param id="2" name="X">Enemy.X</param>
+                            <param id="3" name="Y">Enemy.Y  - Enemy.Height / 4* 3</param>
+                        </action>
+                        <action id="-7" name="Set size" sid="770944869684695" type="Enemy_Health_Display">
+                            <param id="0" name="Width">16 * Enemy.Health</param>
+                            <param id="1" name="Height">16</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="560286654148872" type="Enemy_Health_Display">
+                            <param id="0" name="Instance variable">ParentEnemyUID</param>
+                            <param id="1" name="Value">Enemy.UID</param>
+                        </action>
+                        <action behavior="Pin" id="0" name="Pin to object" sid="177187314110783" type="Enemy_Health_Display">
+                            <param id="0" name="Pin to">Enemy</param>
+                            <param id="1" name="Mode">1</param>
+                        </action>
+                        <action id="-15" name="Set visible" sid="143509129437718" type="Enemy_Health_Display">
+                            <param id="0" name="Visibility">0</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <variable constant="1" name="HEALTH_DISPLAY_VISIBILITY_DISTANCE" sid="240864534306039" static="0" type="number">64</variable>
+                <event-block any="1" sid="526138449247089">
+                    <conditions>
+                        <condition id="-18" name="On created" sid="186535679269444" type="Turn" />
+                        <condition id="-18" name="On created" sid="300671532736373" type="Player" />
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="291464334050875">
+                            <conditions>
+                                <condition id="-11" name="For Each" sid="126854518728888" type="System">
+                                    <param id="0" name="Object">Enemy</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="781568974950303" type="Enemy_Health_Display">
+                                    <param id="0" name="Instance variable">ParentEnemyUID</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">Enemy.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-41" name="Wait for signal" sid="911158640518836" type="System">
+                                    <param id="0" name="Tag">&quot;MovementTickFinished&quot; &amp; Enemy.UID</param>
+                                </action>
+                            </actions>
+                            <sub-events>
+                                <event-block any="1" sid="913709141421676">
+                                    <conditions>
+                                        <condition id="-8" name="Compare two values" sid="555330028248909" type="System">
+                                            <param id="0" name="First value">distance(Player.X,Player.Y, Enemy.X, Enemy.Y)</param>
+                                            <param id="1" name="Comparison">3</param>
+                                            <param id="2" name="Second value">HEALTH_DISPLAY_VISIBILITY_DISTANCE</param>
+                                        </condition>
+                                        <condition id="-14" name="Pick by unique ID" sid="303453289910573" type="Dragon">
+                                            <param id="0" name="Unique ID">Enemy.UID</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-15" name="Set visible" sid="231703308716580" type="Enemy_Health_Display">
+                                            <param id="0" name="Visibility">1</param>
+                                        </action>
+                                        <action id="-5" name="Set width" sid="673699745300407" type="Enemy_Health_Display">
+                                            <param id="0" name="Width">max(Enemy.Health, 0) * 16</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="612298138614836">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="185405200937945" type="System" />
+                                    </conditions>
+                                    <actions>
+                                        <action id="-15" name="Set visible" sid="932931037320262" type="Enemy_Health_Display">
+                                            <param id="0" name="Visibility">0</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="308802143156298">
+                    <conditions>
+                        <condition id="-19" name="On destroyed" sid="237352559269143" type="Enemy" />
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="418480584132097">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="500298608058779" type="Enemy_Health_Display">
+                                    <param id="0" name="Instance variable">ParentEnemyUID</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">Enemy.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Destroy" sid="291515779576382" type="Enemy_Health_Display" />
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-group>
+        <event-block sid="447725568301040">
+            <conditions>
+                <condition id="0" name="On function" sid="905764308763003" type="Function">
+                    <param id="0" name="Name">&quot;MoveVerticallyTowardPlayer&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="369946758534324">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="471221608336021" type="Enemy">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="218773447401667">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="558478014275815" type="System">
+                                    <param id="0" name="First value">Enemy.Y</param>
+                                    <param id="1" name="Comparison">2</param>
+                                    <param id="2" name="Second value">Player.Y</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="766090699962087" type="Function">
+                                    <param id="0" name="Name">&quot;MoveDown&quot;</param>
+                                    <param id="1" name="Parameter {n}">Enemy.UID</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="902590569459398">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="529758225867862" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="358908162250310" type="Function">
+                                    <param id="0" name="Name">&quot;MoveUp&quot;</param>
+                                    <param id="1" name="Parameter {n}">Enemy.UID</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="172935505115522">
+            <conditions>
+                <condition id="0" name="On function" sid="185906706684994" type="Function">
+                    <param id="0" name="Name">&quot;MoveHorizontallyTowardPlayer&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="271819726282819">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="753847082593940" type="Enemy">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="733809566971370">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="123385900276817" type="System">
+                                    <param id="0" name="First value">Enemy.X</param>
+                                    <param id="1" name="Comparison">2</param>
+                                    <param id="2" name="Second value">Player.X</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="273619172436081" type="Function">
+                                    <param id="0" name="Name">&quot;MoveRight&quot;</param>
+                                    <param id="1" name="Parameter {n}">Enemy.UID</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="816966947291899">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="910071691358131" type="System" />
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="519712632039124" type="Function">
+                                    <param id="0" name="Name">&quot;MoveLeft&quot;</param>
+                                    <param id="1" name="Parameter {n}">Enemy.UID</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="733358167250494">
+            <conditions>
+                <condition id="0" name="On function" sid="378149829870403" type="Function">
+                    <param id="0" name="Name">&quot;MoveTowardPlayer&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <variable constant="0" name="HasMoved" sid="284377440033165" static="0" type="number">0</variable>
+                <event-block sid="932280973808455">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="401510567385244" type="Enemy">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="584173914120129">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="366035378225530" type="System">
+                                    <param id="0" name="First value">abs(Player.X - Enemy.X)</param>
+                                    <param id="1" name="Comparison">4</param>
+                                    <param id="2" name="Second value">abs(Player.Y - Enemy.Y)</param>
+                                </condition>
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="480304049348255">
+                                    <conditions>
+                                        <condition id="-8" name="Compare two values" sid="848286036738356" type="System">
+                                            <param id="0" name="First value">Enemy.X</param>
+                                            <param id="1" name="Comparison">2</param>
+                                            <param id="2" name="Second value">Player.X</param>
+                                        </condition>
+                                        <condition id="9" inverted="1" name="Is overlapping at offset" sid="263695282585216" type="Enemy">
+                                            <param id="0" name="Object">32xSolid</param>
+                                            <param id="1" name="Offset X">32</param>
+                                            <param id="2" name="Offset Y">0</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="0" name="Call function" sid="730212834953010" type="Function">
+                                            <param id="0" name="Name">&quot;MoveRight&quot;</param>
+                                            <param id="1" name="Parameter {n}">Enemy.UID</param>
+                                        </action>
+                                        <action id="-9" name="Set value" sid="624898014399898" type="System">
+                                            <param id="0" name="Variable">HasMoved</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="243226177783638">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="215498412054548" type="System" />
+                                        <condition id="-8" name="Compare two values" sid="177671862282399" type="System">
+                                            <param id="0" name="First value">Enemy.X</param>
+                                            <param id="1" name="Comparison">4</param>
+                                            <param id="2" name="Second value">Player.X</param>
+                                        </condition>
+                                        <condition id="9" inverted="1" name="Is overlapping at offset" sid="817035866554627" type="Enemy">
+                                            <param id="0" name="Object">32xSolid</param>
+                                            <param id="1" name="Offset X">-32</param>
+                                            <param id="2" name="Offset Y">0</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="0" name="Call function" sid="924590559076022" type="Function">
+                                            <param id="0" name="Name">&quot;MoveLeft&quot;</param>
+                                            <param id="1" name="Parameter {n}">Enemy.UID</param>
+                                        </action>
+                                        <action id="-9" name="Set value" sid="358367675085054" type="System">
+                                            <param id="0" name="Variable">HasMoved</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                        <event-block sid="215900044464482">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="499688570109509" type="System">
+                                    <param id="0" name="First value">abs(Player.Y - Enemy.Y)</param>
+                                    <param id="1" name="Comparison">4</param>
+                                    <param id="2" name="Second value">0</param>
+                                </condition>
+                                <condition id="-14" name="Compare variable" sid="627109009608413" type="System">
+                                    <param id="0" name="Variable">HasMoved</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions />
+                            <sub-events>
+                                <event-block sid="699876283046752">
+                                    <conditions>
+                                        <condition id="-8" name="Compare two values" sid="306142847556255" type="System">
+                                            <param id="0" name="First value">Enemy.Y</param>
+                                            <param id="1" name="Comparison">2</param>
+                                            <param id="2" name="Second value">Player.Y</param>
+                                        </condition>
+                                        <condition id="9" inverted="1" name="Is overlapping at offset" sid="916190616517899" type="Enemy">
+                                            <param id="0" name="Object">32xSolid</param>
+                                            <param id="1" name="Offset X">0</param>
+                                            <param id="2" name="Offset Y">32</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="0" name="Call function" sid="385369164413727" type="Function">
+                                            <param id="0" name="Name">&quot;MoveDown&quot;</param>
+                                            <param id="1" name="Parameter {n}">Enemy.UID</param>
+                                        </action>
+                                        <action id="-9" name="Set value" sid="166483193031089" type="System">
+                                            <param id="0" name="Variable">HasMoved</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="438097877406517">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="307044666576215" type="System" />
+                                        <condition id="-8" name="Compare two values" sid="687361852269198" type="System">
+                                            <param id="0" name="First value">Enemy.Y</param>
+                                            <param id="1" name="Comparison">4</param>
+                                            <param id="2" name="Second value">Player.Y</param>
+                                        </condition>
+                                        <condition id="9" inverted="1" name="Is overlapping at offset" sid="335048933091363" type="Enemy">
+                                            <param id="0" name="Object">32xSolid</param>
+                                            <param id="1" name="Offset X">0</param>
+                                            <param id="2" name="Offset Y">-32</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="0" name="Call function" sid="946729179488307" type="Function">
+                                            <param id="0" name="Name">&quot;MoveUp&quot;</param>
+                                            <param id="1" name="Parameter {n}">Enemy.UID</param>
+                                        </action>
+                                        <action id="-9" name="Set value" sid="110401246331042" type="System">
+                                            <param id="0" name="Variable">HasMoved</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="763141206515076">
+            <conditions>
+                <condition id="0" name="On function" sid="135483556510158" type="Function">
+                    <param id="0" name="Name">&quot;OnEnemyHit&quot;</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <variable constant="0" name="DUST_PARTICLE_ANGLE_VARIATION" sid="879685336040218" static="0" type="number">20</variable>
+                <event-block sid="455561918438662">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="765120671507710" type="Enemy">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="102761421446953">
+                            <conditions>
+                                <condition id="-12" name="Repeat" sid="311328589188432" type="System">
+                                    <param id="0" name="Count">25</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Spawn another object" sid="192169465115251" type="Enemy">
+                                    <param id="0" name="Object">Blood_Particle</param>
+                                    <param id="1" name="Layer">&quot;Particles&quot;</param>
+                                    <param id="2" name="Image point">0</param>
+                                </action>
+                                <action id="-8" name="Set angle" sid="557841906939342" type="Blood_Particle">
+                                    <param id="0" name="Angle">angle(Player.X, Player.Y, Enemy.X, Enemy.Y)  + random(-DUST_PARTICLE_ANGLE_VARIATION, DUST_PARTICLE_ANGLE_VARIATION  + 1)</param>
+                                </action>
+                                <action behavior="Bullet" id="0" name="Set speed" sid="501725231938018" type="Blood_Particle">
+                                    <param id="0" name="Speed">Blood_Particle.Bullet.Speed * random(0.8, 1.2)</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="582784876886722">
+                            <conditions />
+                            <actions>
+                                <action id="-28" name="Set effect parameter" sid="633541283435914" type="Enemy">
+                                    <param id="0" name="Effect">&quot;Tint2&quot;</param>
+                                    <param id="1" name="Parameter index">1</param>
+                                    <param id="2" name="Value">0</param>
+                                </action>
+                                <action id="-28" name="Set effect parameter" sid="804341679141321" type="Enemy">
+                                    <param id="0" name="Effect">&quot;Tint2&quot;</param>
+                                    <param id="1" name="Parameter index">2</param>
+                                    <param id="2" name="Value">0</param>
+                                </action>
+                                <action id="-16" name="Wait" sid="564335945676825" type="System">
+                                    <param id="0" name="Seconds">0.2</param>
+                                </action>
+                                <action id="-28" name="Set effect parameter" sid="705356159178025" type="Enemy">
+                                    <param id="0" name="Effect">&quot;Tint2&quot;</param>
+                                    <param id="1" name="Parameter index">1</param>
+                                    <param id="2" name="Value">100</param>
+                                </action>
+                                <action id="-28" name="Set effect parameter" sid="187053539380051" type="Enemy">
+                                    <param id="0" name="Effect">&quot;Tint2&quot;</param>
+                                    <param id="1" name="Parameter index">2</param>
+                                    <param id="2" name="Value">100</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="849709694276244">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="813617761108740" type="Archer_Enemy">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="600031146752191" type="Audio">
+                            <param id="0" name="Audio file">skeleton_hurt</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">-10</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="606776548886191">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="540572162017823" type="Left_Right_Enemy">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="175168367203976" type="Audio">
+                            <param id="0" name="Audio file">skeleton_hurt</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">-10</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="446790010286921">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="762403576891325" type="Up_Down_Enemy">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="387867037505191" type="Audio">
+                            <param id="0" name="Audio file">zombie_death</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">-10</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="474564690818041">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="805686202435051" type="Pursuer_Enemy">
+                            <param id="0" name="Unique ID">Enemy.UID</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="181263637279518" type="Audio">
+                            <param id="0" name="Audio file">orc_hurt</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">-10</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="540887622197719">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="682647286105759" type="Mage_Enemy">
+                            <param id="0" name="Unique ID">Enemy.UID</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="987443160986189" type="Audio">
+                            <param id="0" name="Audio file">warlock_hit</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">-10</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="520050294467160">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="535831418621854" type="Cultist_Enemy">
+                            <param id="0" name="Unique ID">Enemy.UID</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="771841233353042" type="Audio">
+                            <param id="0" name="Audio file">warlock_hit</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">-10</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="200998139822911">
+                    <conditions>
+                        <condition id="-14" name="Pick by unique ID" sid="927811614682108" type="Dragon">
+                            <param id="0" name="Unique ID">Enemy.UID</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="234453858357469" type="Audio">
+                            <param id="0" name="Audio file">dragon_hit_01</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">-10</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+    </events>
+</c2eventsheet>

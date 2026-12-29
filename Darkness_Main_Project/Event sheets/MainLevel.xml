@@ -1,0 +1,336 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>MainLevel</name>
+    <events>
+        <variable constant="0" name="Current_Floor" sid="919710908364956" static="0" type="number">1</variable>
+        <event-block sid="917738057365739">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="266118144248079" type="System" />
+            </conditions>
+            <actions>
+                <action id="-9" name="Set value" sid="748142549467462" type="System">
+                    <param id="0" name="Variable">Current_Floor</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action id="-21" name="Reset global variables" sid="651493812320325" type="System" />
+                <action id="3" name="Clear" sid="477905598826871" type="PickedupItems" />
+                <action id="0" name="Play" sid="710840301150826" type="Audio">
+                    <param id="0" name="Audio file">first_zone</param>
+                    <param id="2" name="Loop">1</param>
+                    <param id="3" name="Volume">0</param>
+                    <param id="1" name="Tag (optional)">&quot;BGM&quot;</param>
+                </action>
+                <action id="0" name="Call function" sid="420244230014079" type="Function">
+                    <param id="0" name="Name">&quot;FadeInAudio&quot;</param>
+                    <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}3</param>
+                </action>
+                <action id="-3" name="Create object" sid="674919429362384" type="System">
+                    <param id="0" name="Object to create">Floor_Transition</param>
+                    <param id="1" name="Layer">&quot;Level_Transition&quot;</param>
+                    <param id="2" name="X">ViewportLeft(&quot;Level_Transition&quot;)</param>
+                    <param id="3" name="Y">ViewportTop(&quot;Level_Transition&quot;)</param>
+                </action>
+                <action id="-7" name="Set size" sid="945581933051440" type="Floor_Transition">
+                    <param id="0" name="Width">WindowWidth * 2</param>
+                    <param id="1" name="Height">WindowHeight</param>
+                </action>
+                <action id="-9" name="Set value" sid="630821152012859" type="System">
+                    <param id="0" name="Variable">Play_Enemy_Death_Sound</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="-16" name="Wait" sid="266747203538717" type="System">
+                    <param id="0" name="Seconds">0</param>
+                </action>
+                <action id="0" name="Call function" sid="260139469430727" type="Function">
+                    <param id="0" name="Name">&quot;GenerateLevel&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+                <action id="-41" name="Wait for signal" sid="218558199929233" type="System">
+                    <param id="0" name="Tag">&quot;LevelFinishedGenerating&quot;</param>
+                </action>
+                <action id="0" name="Call function" sid="630007143349851" type="Function">
+                    <param id="0" name="Name">&quot;DrawFullUI&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+                <action id="0" name="Call function" sid="944291296139190" type="Function">
+                    <param id="0" name="Name">&quot;BlackScreenDetransition&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+                <action id="-41" name="Wait for signal" sid="665629435058817" type="System">
+                    <param id="0" name="Tag">&quot;DetransitionFinished&quot;</param>
+                </action>
+                <action id="-16" name="Wait" sid="538696835467484" type="System">
+                    <param id="0" name="Seconds">0</param>
+                </action>
+                <action id="-12" name="Set group active" sid="472344626730261" type="System">
+                    <param id="0" name="Group name">&quot;Player_Movement&quot;</param>
+                    <param id="1" name="State">1</param>
+                </action>
+                <action id="-9" name="Set value" sid="311061453759550" type="System">
+                    <param id="0" name="Variable">Play_Enemy_Death_Sound</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-group description="" sid="368735833885275" title="Turn_Handling">
+            <sub-events>
+                <event-block any="1" sid="993598749476147">
+                    <conditions>
+                        <condition id="-8" name="Is boolean instance variable set" sid="618580548649874" type="Player">
+                            <param id="0" name="Instance variable">Collided_This_Tick</param>
+                        </condition>
+                        <condition id="-8" name="Is boolean instance variable set" sid="173228150584031" type="Player">
+                            <param id="0" name="Instance variable">Moved_This_Tick</param>
+                        </condition>
+                        <condition id="-8" name="Is boolean instance variable set" sid="654174140026750" type="Player">
+                            <param id="0" name="Instance variable">Shielded_This_Tick</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-3" name="Create object" sid="680361127650546" type="System">
+                            <param id="0" name="Object to create">Turn</param>
+                            <param id="1" name="Layer">0</param>
+                            <param id="2" name="X">0</param>
+                            <param id="3" name="Y">0</param>
+                        </action>
+                        <action id="-16" name="Wait" sid="358901961260406" type="System">
+                            <param id="0" name="Seconds">0</param>
+                        </action>
+                        <action id="-9" name="Destroy" sid="896339422435084" type="Turn" />
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-group>
+        <event-block sid="182523160016269">
+            <conditions>
+                <condition id="0" name="On collision with another object" sid="463032243782081" type="Player">
+                    <param id="0" name="Object">Level_End</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="11" name="Set collisions enabled" sid="685022640894290" type="Level_End">
+                    <param id="0" name="Collisions">0</param>
+                </action>
+                <action id="11" name="Set collisions enabled" sid="230208681641263" type="Player">
+                    <param id="0" name="Collisions">0</param>
+                </action>
+                <action id="-16" name="Set opacity" sid="519369116737843" type="Player_Visuals">
+                    <param id="0" name="Opacity">0</param>
+                </action>
+                <action id="-9" name="Set value" sid="820507310306145" type="System">
+                    <param id="0" name="Variable">Play_Enemy_Death_Sound</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="0" name="Play" sid="140557273153429" type="Audio">
+                    <param id="0" name="Audio file">going-down-stair</param>
+                    <param id="2" name="Loop">0</param>
+                    <param id="3" name="Volume">-10</param>
+                    <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                </action>
+                <action id="0" name="Call function" sid="109508739559063" type="Function">
+                    <param id="0" name="Name">&quot;BlackScreenTransition&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+                <action id="-12" name="Set group active" sid="557964538812656" type="System">
+                    <param id="0" name="Group name">&quot;Player_Movement&quot;</param>
+                    <param id="1" name="State">0</param>
+                </action>
+                <action id="-10" name="Add to" sid="226427722673778" type="System">
+                    <param id="0" name="Variable">Current_Floor</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+                <action id="-41" name="Wait for signal" sid="913046338319869" type="System">
+                    <param id="0" name="Tag">&quot;TransitionFinished&quot;</param>
+                </action>
+            </actions>
+            <sub-events>
+                <event-block sid="949988512766274">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="167790642724613" type="System">
+                            <param id="0" name="Variable">Current_Floor</param>
+                            <param id="1" name="Comparison">5</param>
+                            <param id="2" name="Value">FINAL_ZONE_THRESHOLD</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Call function" sid="335565760661712" type="Function">
+                            <param id="0" name="Name">&quot;FadeOutAudio&quot;</param>
+                            <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}1</param>
+                        </action>
+                        <action id="-16" name="Wait" sid="684533454265981" type="System">
+                            <param id="0" name="Seconds">1.0</param>
+                        </action>
+                        <action id="-2" name="Go to layout" sid="116819131389680" type="System">
+                            <param id="0" name="Layout">End Level</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="540190461248221">
+                    <conditions>
+                        <condition id="-22" name="Else" sid="680442418601561" type="System" />
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="472611375442683">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="616740757916067" type="System">
+                                    <param id="0" name="Variable">Current_Floor</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">THIRD_ZONE_FLOOR_THRESHOLD</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="156088894056726" type="Function">
+                                    <param id="0" name="Name">&quot;FadeOutAudio&quot;</param>
+                                    <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}1</param>
+                                </action>
+                                <action id="-16" name="Wait" sid="450759179849117" type="System">
+                                    <param id="0" name="Seconds">1.0</param>
+                                </action>
+                                <action id="0" name="Play" sid="125388060848559" type="Audio">
+                                    <param id="0" name="Audio file">third_zone</param>
+                                    <param id="2" name="Loop">1</param>
+                                    <param id="3" name="Volume">-15</param>
+                                    <param id="1" name="Tag (optional)">&quot;BGM&quot;</param>
+                                </action>
+                                <action id="0" name="Call function" sid="382675529250716" type="Function">
+                                    <param id="0" name="Name">&quot;FadeInAudio&quot;</param>
+                                    <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}3</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="857232095124767">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="622314873823489" type="System" />
+                                <condition id="-14" name="Compare variable" sid="875169882795156" type="System">
+                                    <param id="0" name="Variable">Current_Floor</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">SECOND_ZONE_FLOOR_THRESHOLD</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Call function" sid="468245673161010" type="Function">
+                                    <param id="0" name="Name">&quot;FadeOutAudio&quot;</param>
+                                    <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}1</param>
+                                </action>
+                                <action id="-16" name="Wait" sid="337759640206959" type="System">
+                                    <param id="0" name="Seconds">1.0</param>
+                                </action>
+                                <action id="0" name="Play" sid="664440264094373" type="Audio">
+                                    <param id="0" name="Audio file">second_zone</param>
+                                    <param id="2" name="Loop">1</param>
+                                    <param id="3" name="Volume">-15</param>
+                                    <param id="1" name="Tag (optional)">&quot;BGM&quot;</param>
+                                </action>
+                                <action id="0" name="Call function" sid="464952961079865" type="Function">
+                                    <param id="0" name="Name">&quot;FadeInAudio&quot;</param>
+                                    <param id="1" name="Parameter {n}">&quot;BGM&quot;{###}3</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="668495930056219">
+                            <conditions />
+                            <actions>
+                                <action id="0" name="Call function" sid="240236930695966" type="Function">
+                                    <param id="0" name="Name">&quot;GenerateLevel&quot;</param>
+                                    <param id="1" name="Parameter {n}"></param>
+                                </action>
+                                <action id="-41" name="Wait for signal" sid="601574214459522" type="System">
+                                    <param id="0" name="Tag">&quot;LevelFinishedGenerating&quot;</param>
+                                </action>
+                                <action id="0" name="Call function" sid="662946216654914" type="Function">
+                                    <param id="0" name="Name">&quot;DrawFullUI&quot;</param>
+                                    <param id="1" name="Parameter {n}"></param>
+                                </action>
+                                <action id="-16" name="Set opacity" sid="882963536128717" type="Player_Visuals">
+                                    <param id="0" name="Opacity">100</param>
+                                </action>
+                                <action id="11" name="Set collisions enabled" sid="156284964468360" type="Level_End">
+                                    <param id="0" name="Collisions">1</param>
+                                </action>
+                                <action id="11" name="Set collisions enabled" sid="981413316580934" type="Player">
+                                    <param id="0" name="Collisions">1</param>
+                                </action>
+                                <action id="0" name="Call function" sid="622072278837432" type="Function">
+                                    <param id="0" name="Name">&quot;BlackScreenDetransition&quot;</param>
+                                    <param id="1" name="Parameter {n}"></param>
+                                </action>
+                                <action id="-41" name="Wait for signal" sid="607675867779972" type="System">
+                                    <param id="0" name="Tag">&quot;DetransitionFinished&quot;</param>
+                                </action>
+                                <action id="-12" name="Set group active" sid="696670071403652" type="System">
+                                    <param id="0" name="Group name">&quot;Player_Movement&quot;</param>
+                                    <param id="1" name="State">1</param>
+                                </action>
+                                <action id="-9" name="Set value" sid="557419530006355" type="System">
+                                    <param id="0" name="Variable">Play_Enemy_Death_Sound</param>
+                                    <param id="1" name="Value">1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="998189660565552">
+            <conditions>
+                <condition id="0" name="On key pressed" sid="248911769883446" type="Keyboard">
+                    <param id="0" name="Key">67</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-3" name="Set position" sid="634957082500413" type="Player">
+                    <param id="0" name="X">Level_End.X</param>
+                    <param id="1" name="Y">Level_End.Y + 32</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="143715751930951">
+            <conditions>
+                <condition id="0" name="On key pressed" sid="275165757879769" type="Keyboard">
+                    <param id="0" name="Key">81</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-10" name="Add to" sid="798024107976924" type="System">
+                    <param id="0" name="Variable">Coin_Count</param>
+                    <param id="1" name="Value">50</param>
+                </action>
+                <action id="0" name="Call function" sid="844141480097409" type="Function">
+                    <param id="0" name="Name">&quot;DrawCoinsUI&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="651798863977443">
+            <conditions>
+                <condition id="6" name="On object clicked" sid="528386459055445" type="Mouse">
+                    <param id="0" name="Mouse button">0</param>
+                    <param id="1" name="Click type">0</param>
+                    <param id="2" name="Object clicked">Button</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="0" name="Call function" sid="294230913741332" type="Function">
+                    <param id="0" name="Name">&quot;BlackScreenTransition&quot;</param>
+                    <param id="1" name="Parameter {n}"></param>
+                </action>
+                <action id="-41" name="Wait for signal" sid="336438020834585" type="System">
+                    <param id="0" name="Tag">&quot;TransitionFinished&quot;</param>
+                </action>
+                <action id="-2" name="Go to layout" sid="147273962081891" type="System">
+                    <param id="0" name="Layout">Main Menu</param>
+                </action>
+            </actions>
+        </event-block>
+        <include>UI</include>
+        <include>GlobalBehaviours</include>
+        <include>LevelTransitions</include>
+        <include>Enemies</include>
+        <include>Player</include>
+        <include>LevelGeneration</include>
+        <include>Traps</include>
+        <include>Pickups</include>
+    </events>
+</c2eventsheet>

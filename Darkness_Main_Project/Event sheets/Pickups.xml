@@ -1,0 +1,576 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>Pickups</name>
+    <events>
+        <variable constant="0" name="Pickup_Text_Read_Distance" sid="281373019741769" static="0" type="number">32</variable>
+        <variable constant="0" name="Coin_Count" sid="198278064235351" static="0" type="number">0</variable>
+        <event-block sid="255893655614379">
+            <conditions>
+                <condition id="-19" name="On destroyed" sid="179944539988504" type="Enemy" />
+                <condition id="-14" name="Compare variable" sid="405212624818265" type="System">
+                    <param id="0" name="Variable">Play_Enemy_Death_Sound</param>
+                    <param id="1" name="Comparison">1</param>
+                    <param id="2" name="Value">0</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-3" name="Create object" sid="361620295569134" type="System">
+                    <param id="0" name="Object to create">Coin_Pickup</param>
+                    <param id="1" name="Layer">&quot;Room_Walls&quot;</param>
+                    <param id="2" name="X">Enemy.X</param>
+                    <param id="3" name="Y">Enemy.Y</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="829237888197496">
+            <conditions>
+                <condition id="0" name="On collision with another object" sid="573580183518725" type="Pickups">
+                    <param id="0" name="Object">Player</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="700079493371311">
+                    <conditions>
+                        <condition id="-8" name="Is boolean instance variable set" sid="928071483523249" type="Pickups">
+                            <param id="0" name="Instance variable">Must_Be_Bought</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-11" name="Subtract from" sid="960705229547701" type="System">
+                            <param id="0" name="Variable">Coin_Count</param>
+                            <param id="1" name="Value">Pickups.Price</param>
+                        </action>
+                        <action id="0" name="Call function" sid="853850493001240" type="Function">
+                            <param id="0" name="Name">&quot;DrawCoinsUI&quot;</param>
+                            <param id="1" name="Parameter {n}"></param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="495858162105093">
+                    <conditions />
+                    <actions>
+                        <action id="0" name="Call function" sid="868322821132530" type="Function">
+                            <param id="0" name="Name">&quot;Pickup&quot; &amp; Pickups.Pickup_Name</param>
+                            <param id="1" name="Parameter {n}">Pickups.UID</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="707833837299843">
+                            <conditions>
+                                <condition id="-8" name="Is boolean instance variable set" sid="211643688625428" type="Pickups">
+                                    <param id="0" name="Instance variable">Is_Equipment</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="0" name="Add key" sid="454916490595178" type="PickedupItems">
+                                    <param id="0" name="Key">Pickups.Pickup_Name</param>
+                                    <param id="1" name="Value">0</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="349099740539383">
+                            <conditions />
+                            <actions>
+                                <action id="-16" name="Wait" sid="573003863945133" type="System">
+                                    <param id="0" name="Seconds">0</param>
+                                </action>
+                                <action id="-9" name="Destroy" sid="802240487228167" type="Pickups" />
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="237068688376237">
+                    <conditions>
+                        <condition id="-7" name="Compare instance variable" sid="836251484438296" type="Pickups">
+                            <param id="0" name="Instance variable">Pickup_Name</param>
+                            <param id="1" name="Comparison">1</param>
+                            <param id="2" name="Value">&quot;Coins&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Play" sid="659903386341940" type="Audio">
+                            <param id="0" name="Audio file">item_general</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="742061801208470">
+            <conditions>
+                <condition id="-18" name="On created" sid="775220509178204" type="Pickups" />
+                <condition id="-7" name="Compare instance variable" sid="605154199584801" type="Pickups">
+                    <param id="0" name="Instance variable">Pickup_Text</param>
+                    <param id="1" name="Comparison">1</param>
+                    <param id="2" name="Value">&quot;&quot;</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="0" name="Spawn another object" sid="766972901769058" type="Pickups">
+                    <param id="0" name="Object">Item_Text</param>
+                    <param id="1" name="Layer">&quot;UI_Dynamic&quot;</param>
+                    <param id="2" name="Image point">0</param>
+                </action>
+                <action id="-2" name="Set Y" sid="410244875598938" type="Item_Text">
+                    <param id="0" name="Y">Pickups.Y - Pickups.Height / 2</param>
+                </action>
+                <action id="0" name="Set text" sid="372207149266920" type="Item_Text">
+                    <param id="0" name="Text">Pickups.Pickup_Text</param>
+                </action>
+                <action id="-15" name="Set visible" sid="138643792639980" type="Item_Text">
+                    <param id="0" name="Visibility">0</param>
+                </action>
+                <action id="-10" name="Set value" sid="850216059269199" type="Item_Text">
+                    <param id="0" name="Instance variable">Parent_Item_UID</param>
+                    <param id="1" name="Value">Pickups.UID</param>
+                </action>
+                <action id="5" name="Set web font" sid="525654068312734" type="Item_Text">
+                    <param id="0" name="Family name">&quot;dungeon_moderegular&quot;</param>
+                    <param id="1" name="CSS URL">&quot;stylesheet.css&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="638547612648421">
+            <conditions>
+                <condition id="-18" name="On created" sid="992954989221959" type="Pickups" />
+            </conditions>
+            <actions>
+                <action id="0" name="Spawn another object" sid="628906191745758" type="Pickups">
+                    <param id="0" name="Object">Item_Price</param>
+                    <param id="1" name="Layer">&quot;UI_Dynamic&quot;</param>
+                    <param id="2" name="Image point">0</param>
+                </action>
+                <action id="-2" name="Set Y" sid="952069357526588" type="Item_Price">
+                    <param id="0" name="Y">Pickups.Y + Pickups.Height / 2</param>
+                </action>
+                <action id="0" name="Set text" sid="887017946770671" type="Item_Price">
+                    <param id="0" name="Text">Pickups.Price</param>
+                </action>
+                <action id="-15" name="Set visible" sid="902861515540108" type="Item_Price">
+                    <param id="0" name="Visibility">0</param>
+                </action>
+                <action id="-10" name="Set value" sid="383238859329581" type="Item_Price">
+                    <param id="0" name="Instance variable">Parent_Item_UID</param>
+                    <param id="1" name="Value">Pickups.UID</param>
+                </action>
+                <action id="5" name="Set web font" sid="228718733492829" type="Item_Price">
+                    <param id="0" name="Family name">&quot;dungeon_moderegular&quot;</param>
+                    <param id="1" name="CSS URL">&quot;stylesheet.css&quot;</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="725445240246156">
+            <conditions>
+                <condition id="-19" name="On destroyed" sid="594979635379397" type="Pickups" />
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="318301098955027">
+                    <conditions>
+                        <condition id="-7" name="Compare instance variable" sid="208151080728156" type="Item_Text">
+                            <param id="0" name="Instance variable">Parent_Item_UID</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">Pickups.UID</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Destroy" sid="523663102416319" type="Item_Text" />
+                    </actions>
+                </event-block>
+                <event-block sid="472194231185898">
+                    <conditions>
+                        <condition id="-7" name="Compare instance variable" sid="398525769493096" type="Item_Price">
+                            <param id="0" name="Instance variable">Parent_Item_UID</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">Pickups.UID</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Destroy" sid="996950068244650" type="Item_Price" />
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-block sid="277137459578484">
+            <conditions>
+                <condition id="-11" name="For Each" sid="417661344809558" type="System">
+                    <param id="0" name="Object">Pickups</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="818029963960216">
+                    <conditions>
+                        <condition id="-8" name="Is boolean instance variable set" sid="453086629051790" type="Pickups">
+                            <param id="0" name="Instance variable">Must_Be_Bought</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block any="1" sid="552291108201182">
+                            <conditions>
+                                <condition id="-14" name="Compare variable" sid="915660546902759" type="System">
+                                    <param id="0" name="Variable">Coin_Count</param>
+                                    <param id="1" name="Comparison">5</param>
+                                    <param id="2" name="Value">Pickups.Price</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action behavior="Solid" id="0" name="Set enabled" sid="410520984477370" type="Pickups">
+                                    <param id="0" name="State">0</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="280154014681428">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="939350149540384" type="System" />
+                            </conditions>
+                            <actions>
+                                <action behavior="Solid" id="0" name="Set enabled" sid="355910859196915" type="Pickups">
+                                    <param id="0" name="State">1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="705619165779623">
+                    <conditions>
+                        <condition id="-8" name="Compare two values" sid="570771495909573" type="System">
+                            <param id="0" name="First value">distance(Player.X, Player.Y, Pickups.X, Pickups.Y)</param>
+                            <param id="1" name="Comparison">3</param>
+                            <param id="2" name="Second value">Pickup_Text_Read_Distance</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="659416762273583">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="127453718869347" type="Item_Text">
+                                    <param id="0" name="Instance variable">Parent_Item_UID</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">Pickups.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-15" name="Set visible" sid="484599180305558" type="Item_Text">
+                                    <param id="0" name="Visibility">1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="293207281576009">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="807671532964917" type="Item_Price">
+                                    <param id="0" name="Instance variable">Parent_Item_UID</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">Pickups.UID</param>
+                                </condition>
+                                <condition id="-8" name="Is boolean instance variable set" sid="223889813089359" type="Pickups">
+                                    <param id="0" name="Instance variable">Must_Be_Bought</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-15" name="Set visible" sid="725208146915487" type="Item_Price">
+                                    <param id="0" name="Visibility">1</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="706766277231398">
+                    <conditions>
+                        <condition id="-8" name="Compare two values" sid="938968350790986" type="System">
+                            <param id="0" name="First value">distance(Player.X, Player.Y, Pickups.X, Pickups.Y)</param>
+                            <param id="1" name="Comparison">4</param>
+                            <param id="2" name="Second value">Pickup_Text_Read_Distance</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="323776343566117">
+                            <conditions>
+                                <condition id="-9" name="Is visible" sid="500864706161694" type="Item_Text" />
+                                <condition id="-7" name="Compare instance variable" sid="457862531595468" type="Item_Text">
+                                    <param id="0" name="Instance variable">Parent_Item_UID</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">Pickups.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-15" name="Set visible" sid="878397639538506" type="Item_Text">
+                                    <param id="0" name="Visibility">0</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="730807212087082">
+                            <conditions>
+                                <condition id="-9" name="Is visible" sid="708420908966967" type="Item_Price" />
+                                <condition id="-7" name="Compare instance variable" sid="890931006383079" type="Item_Price">
+                                    <param id="0" name="Instance variable">Parent_Item_UID</param>
+                                    <param id="1" name="Comparison">0</param>
+                                    <param id="2" name="Value">Pickups.UID</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-15" name="Set visible" sid="488883011456200" type="Item_Price">
+                                    <param id="0" name="Visibility">0</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-group description="" sid="701930614367889" title="Coins">
+            <sub-events>
+                <event-block sid="711062096300612">
+                    <conditions>
+                        <condition id="-18" name="On created" sid="707882398832157" type="Coin_Pickup" />
+                    </conditions>
+                    <actions>
+                        <action id="4" name="Set animation" sid="383465147649125" type="Coin_Pickup">
+                            <param id="0" name="Animation">choose(&quot;Small&quot;, &quot;Medium&quot;, &quot;Large&quot;)</param>
+                            <param id="1" name="From">1</param>
+                        </action>
+                    </actions>
+                    <sub-events>
+                        <event-block sid="852120804857796">
+                            <conditions>
+                                <condition id="2" name="Is playing" sid="121883804774423" type="Coin_Pickup">
+                                    <param id="0" name="Animation">&quot;Small&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-10" name="Set value" sid="830220696391759" type="Coin_Pickup">
+                                    <param id="0" name="Instance variable">Amount</param>
+                                    <param id="1" name="Value">round(random(1, 2))</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="868378161848962">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="832940559995364" type="System" />
+                                <condition id="2" name="Is playing" sid="239067705853240" type="Coin_Pickup">
+                                    <param id="0" name="Animation">&quot;Medium&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-10" name="Set value" sid="507485714063583" type="Coin_Pickup">
+                                    <param id="0" name="Instance variable">Amount</param>
+                                    <param id="1" name="Value">round(random(3, 7))</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="617911838759428">
+                            <conditions>
+                                <condition id="-22" name="Else" sid="765971929530197" type="System" />
+                                <condition id="2" name="Is playing" sid="467476764813229" type="Coin_Pickup">
+                                    <param id="0" name="Animation">&quot;Large&quot;</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-10" name="Set value" sid="640272690640392" type="Coin_Pickup">
+                                    <param id="0" name="Instance variable">Amount</param>
+                                    <param id="1" name="Value">round(random(8, 12))</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="878749559760209">
+                    <conditions>
+                        <condition id="0" name="On function" sid="995679286248523" type="Function">
+                            <param id="0" name="Name">&quot;PickupCoins&quot;</param>
+                        </condition>
+                        <condition id="-14" name="Pick by unique ID" sid="837825808698397" type="Coin_Pickup">
+                            <param id="0" name="Unique ID">Function.Param(0)</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Add to" sid="960604712458899" type="System">
+                            <param id="0" name="Variable">Coin_Count</param>
+                            <param id="1" name="Value">Coin_Pickup.Amount</param>
+                        </action>
+                        <action id="0" name="Set text" sid="882560142949320" type="Coin_Counter">
+                            <param id="0" name="Text">Coin_Count</param>
+                        </action>
+                        <action id="0" name="Play" sid="566386616110676" type="Audio">
+                            <param id="0" name="Audio file">item_gold</param>
+                            <param id="2" name="Loop">0</param>
+                            <param id="3" name="Volume">0</param>
+                            <param id="1" name="Tag (optional)">&quot;&quot;</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block any="1" sid="697958545023182">
+                    <conditions>
+                        <condition id="-18" name="On created" sid="328804773748612" type="Coin_Counter" />
+                        <condition id="-2" name="On start of layout" sid="659015328221053" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="0" name="Set text" sid="462111265216482" type="Coin_Counter">
+                            <param id="0" name="Text">Coin_Count</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="881651276531126">
+                    <conditions>
+                        <condition id="0" name="On function" sid="445423929822699" type="Function">
+                            <param id="0" name="Name">&quot;DrawCoinsUI&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Destroy" sid="335329967563032" type="Coins_UI_Icon" />
+                        <action id="-9" name="Destroy" sid="660907801427263" type="Coin_Counter" />
+                        <action id="-9" name="Destroy" sid="653100452930438" type="CoinBackground" />
+                        <action id="-3" name="Create object" sid="543839659556531" type="System">
+                            <param id="0" name="Object to create">CoinBackground</param>
+                            <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
+                            <param id="2" name="X">ViewportRight(&quot;UI_Fixed_To_Screen&quot;)</param>
+                            <param id="3" name="Y">ViewportTop(&quot;UI_Fixed_To_Screen&quot;) + 32</param>
+                        </action>
+                        <action id="-1" name="Set X" sid="820554409766058" type="CoinBackground">
+                            <param id="0" name="X">CoinBackground.X - CoinBackground.Width / 2 - 16</param>
+                        </action>
+                        <action id="-3" name="Create object" sid="715253472458511" type="System">
+                            <param id="0" name="Object to create">Coins_UI_Icon</param>
+                            <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
+                            <param id="2" name="X">CoinBackground.ImagePointX(1)</param>
+                            <param id="3" name="Y">CoinBackground.ImagePointY(1)</param>
+                        </action>
+                        <action id="-7" name="Set size" sid="678415453207453" type="Coins_UI_Icon">
+                            <param id="0" name="Width">25</param>
+                            <param id="1" name="Height">25</param>
+                        </action>
+                        <action id="-3" name="Create object" sid="495411616751204" type="System">
+                            <param id="0" name="Object to create">Coin_Counter</param>
+                            <param id="1" name="Layer">&quot;UI_Fixed_To_Screen&quot;</param>
+                            <param id="2" name="X">CoinBackground.ImagePointX(2)</param>
+                            <param id="3" name="Y">CoinBackground.ImagePointY(2)</param>
+                        </action>
+                        <action id="0" name="Set text" sid="849768723542302" type="Coin_Counter">
+                            <param id="0" name="Text">Coin_Count</param>
+                        </action>
+                        <action id="3" name="Set font size" sid="693824587078497" type="Coin_Counter">
+                            <param id="0" name="Size (pt)">18</param>
+                        </action>
+                        <action id="-7" name="Set size" sid="225807426911199" type="Coin_Counter">
+                            <param id="0" name="Width">CoinBackground.Width - (CoinBackground.ImagePointX(1) - CoinBackground.X)</param>
+                            <param id="1" name="Height">CoinBackground.Height</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-group>
+        <event-group description="" sid="787029315517258" title="ItemEffects">
+            <sub-events>
+                <event-block any="1" sid="844945308110395">
+                    <conditions>
+                        <condition id="0" name="On function" sid="118047496730532" type="Function">
+                            <param id="0" name="Name">&quot;PickupPlateArmor&quot;</param>
+                        </condition>
+                        <condition id="0" name="On function" sid="490571474974015" type="Function">
+                            <param id="0" name="Name">&quot;PickupLifeRing&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-11" name="Add to" sid="859862829288329" type="Player">
+                            <param id="0" name="Instance variable">Max_Health</param>
+                            <param id="1" name="Value">2</param>
+                        </action>
+                        <action id="-11" name="Add to" sid="497697074865485" type="Player">
+                            <param id="0" name="Instance variable">Current_Health</param>
+                            <param id="1" name="Value">2</param>
+                        </action>
+                        <action id="0" name="Call function" sid="872409302844860" type="Function">
+                            <param id="0" name="Name">&quot;DrawPlayerHealthDisplay&quot;</param>
+                            <param id="1" name="Parameter {n}"></param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block any="1" sid="963447715595283">
+                    <conditions>
+                        <condition id="0" name="On function" sid="820680151141736" type="Function">
+                            <param id="0" name="Name">&quot;PickupGreaves&quot;</param>
+                        </condition>
+                        <condition id="0" name="On function" sid="610595314378393" type="Function">
+                            <param id="0" name="Name">&quot;PickupGauntlets&quot;</param>
+                        </condition>
+                        <condition id="0" name="On function" sid="505796153640286" type="Function">
+                            <param id="0" name="Name">&quot;PickupHealthPendant&quot;</param>
+                        </condition>
+                        <condition id="0" name="On function" sid="544955408492856" type="Function">
+                            <param id="0" name="Name">&quot;PickupHelmet&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-11" name="Add to" sid="946825524877749" type="Player">
+                            <param id="0" name="Instance variable">Max_Health</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="-11" name="Add to" sid="440599172064626" type="Player">
+                            <param id="0" name="Instance variable">Current_Health</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="0" name="Call function" sid="248749617614462" type="Function">
+                            <param id="0" name="Name">&quot;DrawPlayerHealthDisplay&quot;</param>
+                            <param id="1" name="Parameter {n}"></param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block any="1" sid="740254969008346">
+                    <conditions>
+                        <condition id="0" name="On function" sid="776331808422010" type="Function">
+                            <param id="0" name="Name">&quot;PickupDamageAmulet&quot;</param>
+                        </condition>
+                        <condition id="0" name="On function" sid="775282652787236" type="Function">
+                            <param id="0" name="Name">&quot;PickupDamageRing&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-11" name="Add to" sid="967649081409033" type="Player">
+                            <param id="0" name="Instance variable">Damage</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block any="1" sid="877822346155087">
+                    <conditions>
+                        <condition id="0" name="On function" sid="757937110057493" type="Function">
+                            <param id="0" name="Name">&quot;PickupBlockPendant&quot;</param>
+                        </condition>
+                        <condition id="0" name="On function" sid="983679494283608" type="Function">
+                            <param id="0" name="Name">&quot;PickupStrongShield&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-12" name="Subtract from" sid="851027017821587" type="Player">
+                            <param id="0" name="Instance variable">Player_Shield_Cooldown</param>
+                            <param id="1" name="Value">2</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block any="1" sid="404630277636744">
+                    <conditions>
+                        <condition id="0" name="On function" sid="932106368884605" type="Function">
+                            <param id="0" name="Name">&quot;PickupHealthPotion&quot;</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Set value" sid="327818658166563" type="Player">
+                            <param id="0" name="Instance variable">Current_Health</param>
+                            <param id="1" name="Value">Player.Max_Health</param>
+                        </action>
+                        <action id="0" name="Call function" sid="794051198617928" type="Function">
+                            <param id="0" name="Name">&quot;DrawPlayerHealthDisplay&quot;</param>
+                            <param id="1" name="Parameter {n}"></param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-group>
+    </events>
+</c2eventsheet>

@@ -1,0 +1,239 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>TileMovement</name>
+    <events>
+        <event-block any="1" sid="251788186627128">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="761454690715693" type="System" />
+                <condition id="-18" name="On created" sid="670278848433155" type="TileMovableSprites" />
+            </conditions>
+            <actions>
+                <action id="-10" name="Set value" sid="961161226868755" type="TileMovableSprites">
+                    <param id="0" name="Instance variable">New_X</param>
+                    <param id="1" name="Value">TileMovableSprites.X</param>
+                </action>
+                <action id="-10" name="Set value" sid="402899327345533" type="TileMovableSprites">
+                    <param id="0" name="Instance variable">New_Y</param>
+                    <param id="1" name="Value">TileMovableSprites.Y</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="282967635525071">
+            <conditions>
+                <condition id="0" name="On function" sid="543879397289924" type="Function">
+                    <param id="0" name="Name">&quot;MoveUp&quot;</param>
+                </condition>
+                <condition id="-14" name="Pick by unique ID" sid="149380984825156" type="TileMovableSprites">
+                    <param id="0" name="Unique ID">Function.Param(0)</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-10" name="Set value" sid="304057473164497" type="TileMovableSprites">
+                    <param id="0" name="Instance variable">Vertical_Direction</param>
+                    <param id="1" name="Value">-1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="423722964408188">
+            <conditions>
+                <condition id="0" name="On function" sid="137700508147197" type="Function">
+                    <param id="0" name="Name">&quot;MoveDown&quot;</param>
+                </condition>
+                <condition id="-14" name="Pick by unique ID" sid="418309276611783" type="TileMovableSprites">
+                    <param id="0" name="Unique ID">Function.Param(0)</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-10" name="Set value" sid="847064642998082" type="TileMovableSprites">
+                    <param id="0" name="Instance variable">Vertical_Direction</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="174573499311652">
+            <conditions>
+                <condition id="0" name="On function" sid="911457815289788" type="Function">
+                    <param id="0" name="Name">&quot;MoveRight&quot;</param>
+                </condition>
+                <condition id="-14" name="Pick by unique ID" sid="857232792067961" type="TileMovableSprites">
+                    <param id="0" name="Unique ID">Function.Param(0)</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-10" name="Set value" sid="375170263194233" type="TileMovableSprites">
+                    <param id="0" name="Instance variable">Horizontal_Direction</param>
+                    <param id="1" name="Value">1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="702020955790913">
+            <conditions>
+                <condition id="0" name="On function" sid="562328740912912" type="Function">
+                    <param id="0" name="Name">&quot;MoveLeft&quot;</param>
+                </condition>
+                <condition id="-14" name="Pick by unique ID" sid="249369174831618" type="TileMovableSprites">
+                    <param id="0" name="Unique ID">Function.Param(0)</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-10" name="Set value" sid="217130814883188" type="TileMovableSprites">
+                    <param id="0" name="Instance variable">Horizontal_Direction</param>
+                    <param id="1" name="Value">-1</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="637487452774726">
+            <conditions>
+                <condition id="-1" name="Every tick" sid="905231202351561" type="System" />
+            </conditions>
+            <actions>
+                <action id="-13" name="Set boolean" sid="196066193630201" type="TileMovableSprites">
+                    <param id="0" name="Instance variable">Collided_This_Tick</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="-13" name="Set boolean" sid="969829995526066" type="TileMovableSprites">
+                    <param id="0" name="Instance variable">Moved_This_Tick</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="112676007798599">
+            <conditions>
+                <condition id="-11" name="For Each" sid="208680518654181" type="System">
+                    <param id="0" name="Object">TileMovableSprites</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="870775471285212">
+                    <conditions>
+                        <condition id="-12" name="Repeat" sid="692138213372317" type="System">
+                            <param id="0" name="Count">TileMovableSprites.Tiles_Per_Move</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="221722034837045">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="914930139590651" type="TileMovableSprites">
+                                    <param id="0" name="Instance variable">Vertical_Direction</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-11" name="Add to" sid="596270166736703" type="TileMovableSprites">
+                                    <param id="0" name="Instance variable">New_Y</param>
+                                    <param id="1" name="Value">32 * TileMovableSprites.Vertical_Direction</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="627250849949658">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="983437786309737" type="TileMovableSprites">
+                                    <param id="0" name="Instance variable">Horizontal_Direction</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Value">0</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-11" name="Add to" sid="220372614349394" type="TileMovableSprites">
+                                    <param id="0" name="Instance variable">New_X</param>
+                                    <param id="1" name="Value">32 * TileMovableSprites.Horizontal_Direction</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block any="1" sid="751221236867706">
+                            <conditions>
+                                <condition id="-7" name="Compare instance variable" sid="287386845513181" type="TileMovableSprites">
+                                    <param id="0" name="Instance variable">New_X</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Value">TileMovableSprites.X</param>
+                                </condition>
+                                <condition id="-7" name="Compare instance variable" sid="601022642279301" type="TileMovableSprites">
+                                    <param id="0" name="Instance variable">New_Y</param>
+                                    <param id="1" name="Comparison">1</param>
+                                    <param id="2" name="Value">TileMovableSprites.Y</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-10" name="Set value" sid="585150135653770" type="TileMovableSprites">
+                                    <param id="0" name="Instance variable">Last_Movement_Angle</param>
+                                    <param id="1" name="Value">angle(TileMovableSprites.X, TileMovableSprites.Y, TileMovableSprites.New_X, TileMovableSprites.New_Y)</param>
+                                </action>
+                            </actions>
+                            <sub-events>
+                                <event-block sid="874538126106705">
+                                    <conditions>
+                                        <condition behavior="CollisionRaycast" id="1" inverted="1" name="Has LOS to position" sid="246879730947259" type="TileMovableSprites">
+                                            <param id="0" name="X">TileMovableSprites.New_X </param>
+                                            <param id="1" name="Y">TileMovableSprites.New_Y</param>
+                                        </condition>
+                                    </conditions>
+                                    <actions>
+                                        <action id="-10" name="Set value" sid="801187084001990" type="TileMovableSprites">
+                                            <param id="0" name="Instance variable">Last_Collision_X</param>
+                                            <param id="1" name="Value">TileMovableSprites.New_X</param>
+                                        </action>
+                                        <action id="-10" name="Set value" sid="632816246888532" type="TileMovableSprites">
+                                            <param id="0" name="Instance variable">Last_Collision_Y</param>
+                                            <param id="1" name="Value">TileMovableSprites.New_Y</param>
+                                        </action>
+                                        <action id="-10" name="Set value" sid="438411287706732" type="TileMovableSprites">
+                                            <param id="0" name="Instance variable">New_X</param>
+                                            <param id="1" name="Value">TileMovableSprites.X</param>
+                                        </action>
+                                        <action id="-10" name="Set value" sid="763821092658125" type="TileMovableSprites">
+                                            <param id="0" name="Instance variable">New_Y</param>
+                                            <param id="1" name="Value">TileMovableSprites.Y</param>
+                                        </action>
+                                        <action id="-13" name="Set boolean" sid="532479827560324" type="TileMovableSprites">
+                                            <param id="0" name="Instance variable">Collided_This_Tick</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                        <action id="0" name="Call function" sid="498995352108421" type="Function">
+                                            <param id="0" name="Name">&quot;OnCollision&quot;</param>
+                                            <param id="1" name="Parameter {n}">TileMovableSprites.UID</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                                <event-block sid="874855516082733">
+                                    <conditions>
+                                        <condition id="-22" name="Else" sid="894009896869992" type="System" />
+                                    </conditions>
+                                    <actions>
+                                        <action id="-3" name="Set position" sid="708407175721733" type="TileMovableSprites">
+                                            <param id="0" name="X">TileMovableSprites.New_X</param>
+                                            <param id="1" name="Y">TileMovableSprites.New_Y</param>
+                                        </action>
+                                        <action id="-13" name="Set boolean" sid="747205283363030" type="TileMovableSprites">
+                                            <param id="0" name="Instance variable">Moved_This_Tick</param>
+                                            <param id="1" name="Value">1</param>
+                                        </action>
+                                    </actions>
+                                </event-block>
+                            </sub-events>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="134714017455646">
+                    <conditions />
+                    <actions>
+                        <action id="-10" name="Set value" sid="697750337488378" type="TileMovableSprites">
+                            <param id="0" name="Instance variable">Horizontal_Direction</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="156287505951098" type="TileMovableSprites">
+                            <param id="0" name="Instance variable">Vertical_Direction</param>
+                            <param id="1" name="Value">0</param>
+                        </action>
+                        <action id="-42" name="Signal" sid="912767338518669" type="System">
+                            <param id="0" name="Tag">&quot;MovementTickFinished&quot; &amp; TileMovableSprites.UID</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+    </events>
+</c2eventsheet>
